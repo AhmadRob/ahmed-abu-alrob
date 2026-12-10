@@ -1320,7 +1320,7 @@ window.SamuraiAudio = function (ac) {
   const P = [
     { k: '心', t: 'Sentient UI', c: 'Research · Flutter · IEEE Xplore', y: '2025', d: 'A privacy-first framework that adapts the interface to emotion, behavior and context in real time. Graduation project, graded A+, now a published paper.', u: 'https://github.com/AhmadRob/sentient_ui' },
     { k: '師', t: 'Rasheed AI Academy', c: 'Production platform · React', y: '2025', d: 'Twelve AI-narrated lessons in several languages, updated without a developer.', u: 'https://rasheed-ai-academy.onrender.com/' },
-    { k: '算', t: 'ICS 553 Notes', c: 'KFUPM graduate algorithms · Course notes', y: '2026', d: 'My notes for KFUPM’s graduate algorithms course: search and sort visualizers, graphs, P vs NP, NP-completeness and nine reductions stepped through visually, plus a proof template.', u: 'https://ahmadrob.github.io/ics553-algorithms/' },
+    { k: '算', t: 'ICS 553 Notes', c: 'KFUPM graduate algorithms · Course notes, retired', y: '2026', d: 'My first notes for KFUPM’s graduate algorithms course: search and sort visualizers, P vs NP and nine reductions stepped through visually, plus a proof template. Now retired in favour of the full guide.', u: 'https://ahmadrob.github.io/ics553-algorithms/' },
     { k: '試', t: 'SWE 539 Exam Kit', c: 'KFUPM software metrics · Course notes, retired', y: '2026', d: 'My first notes for the software metrics course: one page with a formula wall, 80 flashcards, a cohesion calculator and 62 worked problems. Now retired in favour of the full guide.', u: 'https://ahmadrob.github.io/SWE-539-Exam-Kit/' },
     { k: '門', t: 'Rasheed AI Access', c: 'Auth gateway · React', y: '2025', d: 'One gate for a family of products: passwordless, social, role-aware.', u: 'https://rasheed-ai-access-control.onrender.com/' },
     { k: '銭', t: 'Expenses Tracker', c: 'Mobile app · Flutter', y: '2024', d: 'Offline-first finance: Hive for speed, Firebase for safekeeping.', u: 'https://github.com/AhmadRob/expenses_tracker_app' },
@@ -1419,7 +1419,7 @@ window.SamuraiAudio = function (ac) {
   const P_AR = [
     { t: 'Sentient UI', c: 'بحث · Flutter · IEEE Xplore', d: 'إطار يضع الخصوصية أولًا، ويكيّف الواجهة مع المشاعر والسلوك والسياق لحظة بلحظة. مشروع تخرّج بتقدير A+، أصبح ورقة منشورة.' },
     { t: 'أكاديمية رشيد للذكاء الاصطناعي', c: 'منصة فعلية · React', d: 'اثنا عشر درسًا بعدة لغات يرويها الذكاء الاصطناعي، تُحدَّث دون مطوّر.' },
-    { t: 'ملاحظات ICS 553', c: 'خوارزميات الدراسات العليا في KFUPM · ملاحظات مقرّر', d: 'ملاحظاتي لمقرّر الخوارزميات للدراسات العليا في KFUPM: محاكاة مرئية لخوارزميات البحث والترتيب، والـ Graphs، وP مقابل NP، واكتمال NP، وتسعة اختزالات (Reductions) مشروحة خطوة بخطوة، مع قالب لكتابة البراهين.' },
+    { t: 'ملاحظات ICS 553', c: 'خوارزميات الدراسات العليا في KFUPM · ملاحظات مقرّر متقاعدة', d: 'ملاحظاتي الأولى لمقرّر الخوارزميات للدراسات العليا في KFUPM: محاكاة مرئية لخوارزميات البحث والترتيب، وP مقابل NP، وتسعة اختزالات (Reductions) مشروحة خطوة بخطوة، مع قالب لكتابة البراهين. تقاعدت الآن لصالح الدليل الكامل.' },
     { t: 'عُدّة امتحان SWE 539', c: 'مقاييس البرمجيات في KFUPM · ملاحظات مقرّر متقاعدة', d: 'ملاحظاتي الأولى لمقرّر مقاييس البرمجيات: صفحة واحدة فيها جدار المعادلات، و80 بطاقة، وحاسبة للتماسك، و62 مسألة بحلول مفصّلة. تقاعدت الآن لصالح الدليل الكامل.' },
     { t: 'بوابة رشيد للدخول', c: 'بوابة مصادقة · React', d: 'بوابة دخول موحّدة لمجموعة من المنتجات: دخول دون كلمة مرور، أو عبر حسابات التواصل، مع صلاحيات حسب الدور.' },
     { t: 'متتبّع المصروفات', c: 'تطبيق جوّال · Flutter', d: 'تطبيق لإدارة المصروفات يعمل دون إنترنت: Hive للسرعة، وFirebase للنسخ الاحتياطي.' },
@@ -1594,6 +1594,10 @@ window.SamuraiAudio = function (ac) {
   // ───────── Notes: an editorial index of study notes, with a live preview that follows the cursor ─────────
   // To add a note, add one entry here (newest first). The newest one is marked "New".
   const NOTES = [
+    { code: 'ICS 553', k: '算', url: 'https://ahmadrob.github.io/algo-guide/', img: 'img/notes-algo-guide.jpg', date: '2026-12-10',
+      en: { t: 'Algorithms', s: 'The complete guide', d: 'Thirty-four teachings in six parts, from O, Ω and Θ to max flow and matching: thirty step-by-step labs, ten reductions with a proof template, 100 trials with full answers, a 139-term glossary, my course notes as the book and a two-page cheat sheet.', who: 'Sensei · Dr. Sultan Almuhammadi' },
+      ar: { t: 'الخوارزميات', s: 'الدليل الكامل', d: 'أربعة وثلاثون درسًا في ستة أجزاء، من O وΩ وΘ حتى التدفق الأقصى والمطابقة: ثلاثون مختبرًا خطوة بخطوة، وعشرة اختزالات مع قالب للبراهين، و100 نزال بحلول كاملة، ومسرد من 139 مصطلحًا، وملاحظاتي للمقرّر كتابًا، وورقة مراجعة من صفحتين.', who: 'السينسي · د. سلطان المحمدي' },
+      tags: ['Recurrences', 'Sorting', 'NP-completeness', 'Approximation', 'Randomized', 'Max flow'] },
     { code: 'SWE 539', k: '測', url: 'https://ahmadrob.github.io/software-metrics-guide/', img: 'img/notes-metrics-guide.jpg', date: '2026-12-08',
       en: { t: 'Software Metrics', s: 'The complete guide', d: 'Twenty-five teachings in five parts, from what measurement is to detecting smells: every formula explained, twelve tools to try, 62 trials with full answers, a 132-term glossary, a book and a four-page cheat sheet.', who: 'Sensei · Dr. Mohammad Alshayeb' },
       ar: { t: 'مقاييس البرمجيات', s: 'الدليل الكامل', d: 'خمسة وعشرون درسًا في خمسة أجزاء، من معنى القياس حتى كشف روائح الشيفرة: كل معادلة مشروحة، واثنتا عشرة أداة للتجربة، و62 نزالًا بحلول كاملة، ومسرد من 132 مصطلحًا، وكتاب، وورقة مراجعة من أربع صفحات.', who: 'السينسي · د. محمد الشايب' },
@@ -1601,11 +1605,7 @@ window.SamuraiAudio = function (ac) {
     { code: 'ICS 500', k: '験', url: 'https://ahmadrob.github.io/ICS-500-Study-Notes/', img: 'img/notes-ics500.jpg', date: '2026-10-31',
       en: { t: 'Research Methods', s: 'The logic behind the numbers', d: 'Five modules, from the literature review to ANOVA: why each equation holds and how to read a table of results, with 21 charts, 41 flashcards, a CI and t-test calculator, and 13 trials with full answers.', who: 'Sensei · Dr. Moataz Ahmed' },
       ar: { t: 'مناهج البحث وتصميم التجارب', s: 'المنطق خلف الأرقام', d: 'خمس وحدات من مراجعة الأدبيات حتى ANOVA: لماذا تصحّ كل معادلة وكيف تُقرأ جداول النتائج، مع 21 رسمًا، و41 بطاقة، وحاسبة لفترات الثقة واختبار t، و13 نزالًا بحلول كاملة.', who: 'السينسي · د. معتز أحمد' },
-      tags: ['Confidence intervals', 't-tests', 'ANOVA', 'SLR', 'PRISMA', 'Validity'] },
-    { code: 'ICS 553', k: '算', url: 'https://ahmadrob.github.io/ics553-algorithms/', img: 'img/notes-ics553.jpg', date: '2026-10-19',
-      en: { t: 'Algorithms', s: 'Kata, move by move', d: 'Every search and sort in the course, played out step by step like a kata with its pseudocode beside it, then P vs NP, nine reductions and a proof template.', who: 'Sensei · Dr. Sultan Almuhammadi' },
-      ar: { t: 'الخوارزميات', s: 'كاتا، حركةً حركة', d: 'كل خوارزميات البحث والترتيب في المقرّر تُؤدّى خطوة بخطوة ككاتا وبجانبها الكود الوهمي، ثم P مقابل NP وتسعة اختزالات وقالب للبراهين.', who: 'السينسي · د. سلطان المحمدي' },
-      tags: ['Sorting', 'Searching', 'Θ / O / Ω', 'P vs NP', 'Reductions', 'Proofs'] }
+      tags: ['Confidence intervals', 't-tests', 'ANOVA', 'SLR', 'PRISMA', 'Validity'] }
   ];
   const notesList = $('notesList'), npv = $('npv');
   function renderNotes() {
