@@ -806,7 +806,7 @@ html[dir="rtl"] .re-facts > div { grid-template-columns: 96px minmax(0, 1fr); }
     <div class="pin" id="pin">
       <div class="sticky">
         <div class="track" id="track"></div>
-        <div class="progress mono"><span class="n" id="pn">01</span><span class="rail"><b id="pb"></b></span><span>06</span></div>
+        <div class="progress mono"><span class="n" id="pn">01</span><span class="rail"><b id="pb"></b></span><span id="pt">07</span></div>
       </div>
     </div>
   </section>
@@ -1318,12 +1318,12 @@ window.SamuraiAudio = function (ac) {
 
   // ───────── projects ─────────
   const P = [
-    { k: '心', t: 'Sentient UI', c: 'Research · Flutter · IEEE Xplore', y: '2025', d: 'A privacy-first framework that adapts the interface to emotion, behavior and context in real time. Graduation project, graded A+, now a published paper.', u: 'https://github.com/AhmadRob/sentient_ui' },
+    { k: '心', t: 'Sentient UI', c: 'Research · Flutter · IEEE Xplore', y: '2025', fr: 'phone', shots: ['img/proj-sentient-a.jpg', 'img/proj-sentient-b.jpg'], d: 'A privacy-first framework that adapts the interface to emotion, behavior and context in real time. Graduation project, graded A+, now a published paper.', u: 'https://github.com/AhmadRob/sentient_ui' },
     { k: '師', t: 'Rasheed AI Academy', c: 'Production platform · React', y: '2025', d: 'Twelve AI-narrated lessons in several languages, updated without a developer.', u: 'https://rasheed-ai-academy.onrender.com/' },
-    { k: '算', t: 'ICS 553 Notes', c: 'KFUPM graduate algorithms · Course notes, retired', y: '2026', d: 'My first notes for KFUPM’s graduate algorithms course: search and sort visualizers, P vs NP and nine reductions stepped through visually, plus a proof template. Now retired in favour of the full guide.', u: 'https://ahmadrob.github.io/ics553-algorithms/' },
-    { k: '試', t: 'SWE 539 Exam Kit', c: 'KFUPM software metrics · Course notes, retired', y: '2026', d: 'My first notes for the software metrics course: one page with a formula wall, 80 flashcards, a cohesion calculator and 62 worked problems. Now retired in favour of the full guide.', u: 'https://ahmadrob.github.io/SWE-539-Exam-Kit/' },
+    { k: '算', t: 'ICS 553 Notes', c: 'KFUPM graduate algorithms · Course notes, retired', y: '2026', fr: 'web', shots: ['img/notes-ics553.jpg'], d: 'My first notes for KFUPM’s graduate algorithms course: search and sort visualizers, P vs NP and nine reductions stepped through visually, plus a proof template. Now retired in favour of the full guide.', u: 'https://ahmadrob.github.io/ics553-algorithms/' },
+    { k: '試', t: 'SWE 539 Exam Kit', c: 'KFUPM software metrics · Course notes, retired', y: '2026', fr: 'web', shots: ['img/notes-swe539.jpg'], d: 'My first notes for the software metrics course: one page with a formula wall, 80 flashcards, a cohesion calculator and 62 worked problems. Now retired in favour of the full guide.', u: 'https://ahmadrob.github.io/SWE-539-Exam-Kit/' },
     { k: '門', t: 'Rasheed AI Access', c: 'Auth gateway · React', y: '2025', d: 'One gate for a family of products: passwordless, social, role-aware.', u: 'https://rasheed-ai-access-control.onrender.com/' },
-    { k: '銭', t: 'Expenses Tracker', c: 'Mobile app · Flutter', y: '2024', d: 'Offline-first finance: Hive for speed, Firebase for safekeeping.', u: 'https://github.com/AhmadRob/expenses_tracker_app' },
+    { k: '銭', t: 'Expenses Tracker', c: 'Mobile app · Flutter', y: '2024', fr: 'phone', shots: ['img/proj-expenses-a.jpg', 'img/proj-expenses-b.jpg'], d: 'Offline-first finance: Hive for speed, Firebase for safekeeping.', u: 'https://github.com/AhmadRob/expenses_tracker_app' },
     { k: '誦', t: 'Taahad', c: 'Learning app · Flutter', y: '2024', d: 'A Quran memorization companion with revision that adapts to your pace.', u: 'https://github.com/AhmadRob/Taahad' }
   ];
   // ───────── Arabic ─────────
@@ -1426,6 +1426,7 @@ window.SamuraiAudio = function (ac) {
     { t: 'تعاهد', c: 'تطبيق تعليمي · Flutter', d: 'رفيق لحفظ القرآن الكريم بمراجعة تتكيّف مع وتيرتك.' }
   ];
   const track = $('track');
+  { const pt = document.getElementById('pt'); if (pt) pt.textContent = String(P.length).padStart(2, '0'); }
   track.innerHTML = P.map((p, i) => `
     <a class="card" href="${p.u}" target="_blank" rel="noopener noreferrer" data-i="${i}" data-cur="Open ↗" data-cur-ar="افتح ↖">
       <div class="cover"><canvas></canvas></div>
@@ -1447,6 +1448,52 @@ window.SamuraiAudio = function (ac) {
       t.putImageData(im, 0, 0);
     }
     return g.createPattern(noiseTile, 'repeat');
+  }
+  // screenshots: loaded once, then every cover is redrawn with them
+  const SHOT = P.map(p => (p.shots || []).map(src => { const im = new Image(); im.decoding = 'async'; im.src = src; return im; }));
+  let shotsLeft = SHOT.flat().length;
+  SHOT.flat().forEach(im => { const done = () => { if (--shotsLeft === 0 && typeof retexture === 'function') retexture(); }; if (im.complete) done(); else { im.onload = done; im.onerror = done; } });
+  const okImg = im => im.complete && im.naturalWidth > 0;
+  function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  function fitTop(g, im, x, y, w, h) { const s = Math.max(w / im.naturalWidth, h / im.naturalHeight), sw = w / s, sh = h / s; g.drawImage(im, (im.naturalWidth - sw) / 2, 0, sw, sh, x, y, w, h); }
+  function phone(g, im, x, y, h, dim) {
+    const w = Math.min(h * im.naturalWidth / im.naturalHeight, h * .62), b = 12, r = 44;
+    g.save(); g.shadowColor = 'rgba(0,0,0,.65)'; g.shadowBlur = 70; g.shadowOffsetY = 34;
+    rr(g, x, y, w, h, r); g.fillStyle = '#060607'; g.fill(); g.restore();
+    rr(g, x, y, w, h, r); g.strokeStyle = 'rgba(236,235,231,.22)'; g.lineWidth = 2; g.stroke();
+    g.save(); rr(g, x + b, y + b, w - 2 * b, h - 2 * b, r - b); g.clip(); fitTop(g, im, x + b, y + b, w - 2 * b, h - 2 * b);
+    if (dim) { g.fillStyle = 'rgba(11,11,13,' + dim + ')'; g.fillRect(x, y, w, h); }
+    g.restore();
+    return w;
+  }
+  function browser(g, im, x, y, w, url) {
+    const bar = 44, h = bar + w * im.naturalHeight / im.naturalWidth, r = 14;
+    g.save(); g.shadowColor = 'rgba(0,0,0,.65)'; g.shadowBlur = 70; g.shadowOffsetY = 34;
+    rr(g, x, y, w, h, r); g.fillStyle = '#141417'; g.fill(); g.restore();
+    g.save(); rr(g, x, y, w, h, r); g.clip();
+    g.drawImage(im, x, y + bar, w, h - bar);
+    g.fillStyle = '#141417'; g.fillRect(x, y, w, bar);
+    ['#b3001b', 'rgba(236,235,231,.28)', 'rgba(236,235,231,.28)'].forEach((c, k) => { g.beginPath(); g.arc(x + 26 + k * 22, y + bar / 2, 6, 0, 7); g.fillStyle = c; g.fill(); });
+    rr(g, x + 100, y + 10, w - 200, bar - 20, 12); g.fillStyle = 'rgba(236,235,231,.08)'; g.fill();
+    g.fillStyle = 'rgba(236,235,231,.6)'; g.font = "500 15px 'IBM Plex Mono', monospace"; g.textAlign = 'center'; g.direction = 'ltr';
+    g.fillText(url.replace(/^https?:\/\//, '').replace(/\/$/, ''), x + w / 2, y + bar / 2 + 5);
+    g.restore();
+    rr(g, x, y, w, h, r); g.strokeStyle = 'rgba(236,235,231,.22)'; g.lineWidth = 2; g.stroke();
+  }
+  function device(g, i) {
+    const p = P[i], ims = SHOT[i];
+    if (!ims.length || !ims.every(okImg)) return;
+    // the kanji sits right in both languages, so the device stays left
+    if (p.fr === 'web') {
+      const w = 780, x = 110;
+      browser(g, ims[0], x, 190, w, p.u);
+    } else {
+      const h = 640, y = 150, h2 = 560;
+      const w1 = Math.min(h * ims[0].naturalWidth / ims[0].naturalHeight, h * .62);
+      const x1 = 210;
+      if (ims[1]) { const w2 = Math.min(h2 * ims[1].naturalWidth / ims[1].naturalHeight, h2 * .62); phone(g, ims[1], x1 + w1 - w2 * .38, y + 92, h2, .18); }
+      phone(g, ims[0], x1, y, h);
+    }
   }
   function drawCover(i) {
     const p = P[i], c = document.createElement('canvas'); c.width = CW; c.height = CH;
@@ -1470,10 +1517,11 @@ window.SamuraiAudio = function (ac) {
     half(true); half(false);
     g.strokeStyle = 'rgba(236,235,231,.8)'; g.lineWidth = 2;
     g.beginPath(); g.moveTo(0, cy0 - tx * .5); g.lineTo(CW, cy0 + tx * .5); g.stroke();
+    device(g, i);
     const ar = LANG === 'ar', S = ar ? CW - 64 : 64, E = ar ? 64 : CW - 64;
     g.direction = 'ltr'; g.textAlign = ar ? 'right' : 'left';
     g.font = ar ? "500 26px 'IBM Plex Sans Arabic', 'IBM Plex Mono', sans-serif" : "500 22px 'IBM Plex Mono', monospace"; g.fillStyle = 'rgba(236,235,231,.85)';
-    g.fillText(String(i + 1).padStart(2, '0') + ' / 06', S, 96);
+    g.fillText(String(i + 1).padStart(2, '0') + ' / ' + String(P.length).padStart(2, '0'), S, 96);
     g.fillStyle = 'rgba(236,235,231,.42)';
     if (ar) { g.direction = 'rtl'; g.textAlign = 'right'; g.fillText(P_AR[i].c, S, CH - 72); g.direction = 'ltr'; }
     else g.fillText(p.c.toUpperCase(), S, CH - 72);
