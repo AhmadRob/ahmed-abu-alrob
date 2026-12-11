@@ -1643,8 +1643,8 @@ window.SamuraiAudio = function (ac) {
   // To add a note, add one entry here (newest first). The newest one is marked "New".
   const NOTES = [
     { code: 'ICS 553', k: '算', url: 'https://ahmadrob.github.io/algo-guide/', img: 'img/notes-algo-guide.jpg', date: '2026-12-10',
-      en: { t: 'Algorithms', s: 'The complete guide', d: 'Thirty-four teachings in six parts, from O, Ω and Θ to max flow and matching: thirty step-by-step labs, ten reductions with a proof template, 100 trials with full answers, a 139-term glossary, my course notes as the book and a two-page cheat sheet.', who: 'Sensei · Dr. Sultan Almuhammadi' },
-      ar: { t: 'الخوارزميات', s: 'الدليل الكامل', d: 'أربعة وثلاثون درسًا في ستة أجزاء، من O وΩ وΘ حتى التدفق الأقصى والمطابقة: ثلاثون مختبرًا خطوة بخطوة، وعشرة اختزالات مع قالب للبراهين، و100 نزال بحلول كاملة، ومسرد من 139 مصطلحًا، وملاحظاتي للمقرّر كتابًا، وورقة مراجعة من صفحتين.', who: 'السينسي · د. سلطان المحمدي' },
+      en: { t: 'Algorithms', s: 'The complete guide', d: 'Thirty-five teachings in six parts, from O, Ω and Θ to backtracking, max flow and matching: thirty-two step-by-step labs, ten reductions with a proof template, 106 trials with full answers, a 147-term glossary, my course notes as the book and a two-page cheat sheet.', who: 'Sensei · Dr. Sultan Almuhammadi' },
+      ar: { t: 'الخوارزميات', s: 'الدليل الكامل', d: 'خمسة وثلاثون درسًا في ستة أجزاء، من O وΩ وΘ حتى التراجع (Backtracking) والتدفق الأقصى والمطابقة: اثنان وثلاثون مختبرًا خطوة بخطوة، وعشرة اختزالات مع قالب للبراهين، و106 نزالات بحلول كاملة، ومسرد من 147 مصطلحًا، وملاحظاتي للمقرّر كتابًا، وورقة مراجعة من صفحتين.', who: 'السينسي · د. سلطان المحمدي' },
       tags: ['Recurrences', 'Sorting', 'NP-completeness', 'Approximation', 'Randomized', 'Max flow'] },
     { code: 'SWE 539', k: '測', url: 'https://ahmadrob.github.io/software-metrics-guide/', img: 'img/notes-metrics-guide.jpg', date: '2026-12-08',
       en: { t: 'Software Metrics', s: 'The complete guide', d: 'Twenty-five teachings in five parts, from what measurement is to detecting smells: every formula explained, twelve tools to try, 62 trials with full answers, a 132-term glossary, a book and a four-page cheat sheet.', who: 'Sensei · Dr. Mohammad Alshayeb' },
@@ -1686,12 +1686,12 @@ window.SamuraiAudio = function (ac) {
     else show();
     // the preview: one floating frame that follows the cursor and swaps to the hovered note
     const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if (false && fine && npv) {
+    if (fine && npv) {
       const inner = npv.firstElementChild; let tx = 0, ty = 0, x = 0, y = 0, on = false, raf = 0, cur = '';
       const tick = () => { x += (tx - x) * .14; y += (ty - y) * .14; npv.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${((tx - x) * .02).toFixed(2)}deg)`; raf = on || Math.abs(tx - x) > .5 ? requestAnimationFrame(tick) : 0; };
-      notesList.addEventListener('pointermove', e => { tx = e.clientX + 28; ty = e.clientY - 120; if (tx + 330 > innerWidth) tx = e.clientX - 358; if (!raf) raf = requestAnimationFrame(tick); });
+      notesList.addEventListener('pointermove', e => { tx = e.clientX + 64; ty = e.clientY - 120; if (tx + npv.offsetWidth > innerWidth) tx = e.clientX - 64 - npv.offsetWidth; if (!raf) raf = requestAnimationFrame(tick); });
       notesList.addEventListener('pointerover', e => { const a = e.target.closest('.note a'); if (!a) return;
-        if (!on) { x = tx = e.clientX + 28; y = ty = e.clientY - 120; }
+        if (!on) { x = tx = e.clientX + 64; y = ty = e.clientY - 120; }
         on = true; npv.classList.add('on'); if (a.dataset.img !== cur) { cur = a.dataset.img; inner.style.backgroundImage = `url(${cur})`; npv.classList.remove('swap'); void npv.offsetWidth; npv.classList.add('swap'); } });
       notesList.addEventListener('pointerleave', () => { on = false; npv.classList.remove('on'); });
     }
