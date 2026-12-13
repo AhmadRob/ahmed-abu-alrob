@@ -820,6 +820,15 @@ html[lang="ar"] .shead h2 sup { font-size: max(.78rem, .2em); }
   .js .sec h2[data-r]::after { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .js .sec h2[data-r] { opacity: 1; transform: none; } }
+
+/* the name ebbs away now and then so the portrait shows through, then returns */
+.hero-bg .ink { opacity: .23; }
+@media (max-width: 899px) { .hero-bg .ink { opacity: .22; } }
+@keyframes nameTide { 0%, 58%, 100% { opacity: 1; } 70%, 86% { opacity: .14; } }
+@keyframes inkTide { 0%, 58%, 100% { opacity: .23; } 70%, 86% { opacity: .4; } }
+.ready .name { animation: nameTide 11s ease-in-out 3.5s infinite; }
+.ready:not(.cinema) .hero-bg .ink { animation: inkTide 11s ease-in-out 3.5s infinite; }
+@media (prefers-reduced-motion: reduce) { .ready .name, .ready .hero-bg .ink { animation: none; } }
 </style>
 
 </head>
