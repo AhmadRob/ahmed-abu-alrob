@@ -610,6 +610,50 @@ html[dir="rtl"] .note .nshot { clip-path: inset(0 0 0 100%); }
 :root.cinema .note .nshot { box-shadow: 0 0 0 1px rgba(255,255,255,.2), 0 10px 24px -14px rgba(0,0,0,.8); }
 @media (hover: none), (max-width: 899px) { .note .nshot { display: none; } }
 /* compact: a small shelf, not a full chapter */
+/* ───────── scrolls (学): lectures with embedded YouTube ───────── */
+#scrolls { padding-top: clamp(80px, 12vh, 140px); }
+#scrolls .shead { margin-bottom: 18px; align-items: end; }
+#scrolls .shead h2 { font-size: clamp(2rem, 4.4vw, 3.8rem); }
+#scrolls .shead p { font-size: .92rem; }
+.scl { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.scr { border-bottom: 1px solid var(--hair); }
+.scr > button { width: 100%; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: start; position: relative; isolation: isolate; display: grid; grid-template-columns: 56px minmax(0, 1fr) 92px; gap: 24px; align-items: center; padding: clamp(24px, 3.4vh, 36px) 0; }
+.scr > button::before { content: ""; position: absolute; inset: 0 -14px; background: var(--red-soft); transform: scaleY(0); transform-origin: bottom; transition: transform .5s cubic-bezier(.7,0,.2,1); z-index: -1; }
+.scr > button:hover::before, .scr.open > button::before, .scr > button:focus-visible::before { transform: scaleY(1); transform-origin: top; }
+.scr > button:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+.scr .sn { color: var(--red); }
+.scr .st { font-weight: 700; font-stretch: 108%; font-size: clamp(1.2rem, 1.9vw, 1.7rem); line-height: 1.15; letter-spacing: -.02em; transition: color .3s; }
+html[lang="ar"] .scr .st { font-family: var(--f-ar-d); font-stretch: normal; letter-spacing: 0; line-height: 1.5; }
+.scr > button:hover .st, .scr.open .st { color: var(--red); }
+.scr .st small { display: block; margin-top: 8px; color: var(--mid); font-size: .62rem; }
+.scr .sk { justify-self: end; font: 900 clamp(2.4rem, 4.4vw, 4rem)/1 var(--f-jp); color: var(--red); transition: transform .45s; }
+.scr > button:hover .sk, .scr.open .sk { transform: rotate(-8deg); }
+.scb { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s cubic-bezier(.7,0,.2,1); }
+.scr.open .scb { grid-template-rows: 1fr; }
+.scb > div { overflow: hidden; }
+.sci { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px 48px; padding: 10px 0 44px; }
+.scp { position: relative; aspect-ratio: 16/9; background: #141416; overflow: hidden; color: #f6ebe8; }
+.cinema .scp { background: #1a0205; }
+.scp img, .scp iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.scp img { opacity: .55; filter: grayscale(.6) contrast(1.1); }
+.scp .big { position: absolute; inset-inline-end: 4%; bottom: -6%; font: 900 clamp(6rem, 14vw, 11rem)/1 var(--f-jp); color: var(--red); }
+.scp::after { content: ""; position: absolute; left: -10%; right: -10%; top: 58%; height: 1px; background: rgba(246,235,232,.3); transform: rotate(-14deg); }
+.scp .go { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; background: none; border: 0; cursor: pointer; }
+.scp .go span { width: 76px; height: 76px; border-radius: 50%; background: var(--red); display: grid; place-items: center; transition: transform .3s; }
+.scp .go:hover span { transform: scale(1.08); }
+.scp .go svg { width: 24px; margin-inline-start: 4px; }
+.scp .m { position: absolute; top: 14px; inset-inline-start: 16px; z-index: 2; color: rgba(246,235,232,.75); font-size: .62rem; }
+.scn h3 { margin: 0 0 14px; font: 500 .69rem var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.scn ol { margin: 0; padding: 0; list-style: none; counter-reset: t; border-top: 1px solid var(--hair); }
+.scn li { counter-increment: t; position: relative; padding-block: 14px; padding-inline-start: 2.4rem; border-bottom: 1px solid var(--hair); color: var(--soft); }
+.scn li::before { content: counter(t, cjk-ideographic); position: absolute; inset-inline-start: 0; font: 900 1rem var(--f-jp); color: var(--red); }
+.scn figure { margin: 22px 0 0; direction: rtl; text-align: right; }
+.scn blockquote { margin: 0; font: 600 1.2rem/2 'Noto Naskh Arabic', serif; color: var(--ink); }
+.scn figcaption { font: 500 .85rem 'IBM Plex Sans Arabic', sans-serif; color: var(--red); }
+.scn .yt { display: inline-block; margin-top: 18px; padding: 10px 0; color: inherit; text-decoration: none; border-bottom: 1px solid var(--red); }
+.scn .yt:hover { color: var(--red); }
+@media (max-width: 860px) { .sci { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .scr > button { grid-template-columns: 34px minmax(0, 1fr) 52px; gap: 14px; } }
 #notes { padding-top: clamp(80px, 12vh, 140px); }
 #notes .shead { margin-bottom: 18px; align-items: end; }
 #notes .shead h2 { font-size: clamp(2rem, 4.4vw, 3.8rem); }
@@ -745,6 +789,27 @@ html[dir="rtl"] .re-facts > div { grid-template-columns: 96px minmax(0, 1fr); }
   .line > span { transform: none; transition: none; }
   .cue i, .sound.on .eq i { animation: none; }
 }
+
+/* ───────── consistency pass: one label scale (.69rem / .62rem), one tracking (.12em) ───────── */
+.badge small, .rr .t, .copy .tag, .hk-c, .rail-b .mk span { letter-spacing: .12em; }
+.hk-c { font-size: .69rem; }
+.card .num, .jl li::before, .rr .y { font-size: .69rem; }
+.cur.r { font-size: .69rem; }
+.rail-b .mk span, .seal .v, .note .nm, .note .nc em { font-size: .62rem; }
+.shead h2 sup { font-size: max(.69rem, .16em); letter-spacing: .06em; }
+html[lang="ar"] .shead h2 sup { font-size: max(.78rem, .2em); }
+.note .nt small, .scr .st small { font-weight: 500; }
+/* scrolls rows follow the compact Teachings rows */
+.scr > button { grid-template-columns: 34px minmax(0, 1fr) 56px; gap: 22px; padding: 18px 0; }
+.scr .st { font-size: clamp(1rem, 1.25vw, 1.15rem); }
+.scr .st small { margin-top: 6px; }
+.scr .sk { font-size: 2.1rem; }
+.scn li { font-size: .92rem; }
+@media (max-width: 899px) {
+  .scr > button { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; padding: 16px 0; }
+  .scr .sn { display: none; }
+  .scr .sk { font-size: 1.9rem; }
+}
 </style>
 
 </head>
@@ -871,6 +936,11 @@ html[dir="rtl"] .re-facts > div { grid-template-columns: 96px minmax(0, 1fr); }
     <div class="shead" style="padding:0"><h2 id="hno" data-r><span data-l="no.h">Teachings</span><sup id="noCount"></sup></h2><p data-r style="--dl:.1s" data-l="no.p">What I learn, I write down and pass on. Open to any student who walks the same path.</p></div>
     <ol class="notes" id="notesList"></ol>
     <div class="npv" id="npv" aria-hidden="true"><div class="npv-in"></div></div>
+  </section>
+
+  <section class="sec wrap" id="scrolls" aria-labelledby="hsc">
+    <div class="shead" style="padding:0"><h2 id="hsc" data-r><span data-l="sc.h">The Scrolls</span><sup id="scCount"></sup></h2><p data-r style="--dl:.1s" data-l="sc.p">Lectures and talks I return to. Not a list of what I watched, but what I carried away from them.</p></div>
+    <ol class="scl" id="scList"></ol>
   </section>
 
   <section class="sec wrap" id="exp" aria-labelledby="he">
@@ -1348,6 +1418,7 @@ window.SamuraiAudio = function (ac) {
     'st.4': 'في مسابقة IEEE لأفضل ورقة بحثية، الأردن',
     're.h': 'البحث',
     're.p': 'واجهات تفهم ما تشعر به، وتتغيّر لتساعدك.',
+    'sc.h': 'اللفائف', 'sc.p': 'دروسٌ ومحاضراتٌ أعود إليها. ليست قائمةً بما شاهدت، بل بما حملتُه منها.',
     'no.h': 'التعاليم', 'no.p': 'ما أتعلّمه أدوّنه وأورّثه، مفتوحًا لكل طالب يسلك الطريق نفسه.',
     're.q': 'تعامل معظم البرمجيات كل إنسان بالطريقة نفسها، في كل مزاج وفي كل لحظة. ويسأل بحثي: ماذا يتغيّر حين تستطيع الواجهة أن تستشعر <em>المشاعر والسلوك والسياق</em>، وأن تتكيّف على الجهاز نفسه، دون أن ترسل مشاعر أحد إلى السحابة؟',
     're.f1k': 'الآن', 're.f1v': 'دكتوراه في علوم الحاسب · KFUPM',
@@ -1401,7 +1472,7 @@ window.SamuraiAudio = function (ac) {
       open: 'Open ↗', ktip: 'Hold anywhere · or press 構', hub: 'Choose a stance', release: 'Release to travel', click: 'Click to travel', travelTo: 'Travel to ',
       story: 'I’m Ahmed, a PhD researcher and software engineer who treats an interface like a [blade]: folded, tested, and sharpened until nothing extra is left. I study [adaptive interfaces] that respond to emotion, behavior and context, and I build AI and automation that do real work. Trained at JUST, now researching at KFUPM, and [still training.]',
       mq: ['Flutter', 'AI agents', 'Interfaces that adapt', 'Clean code'],
-      ch: { top: 'Name', work: 'Work', about: 'About', research: 'Research', notes: 'Teachings', exp: 'Experience', arsenal: 'Arsenal', record: 'Record', contact: 'Contact' },
+      ch: { top: 'Name', work: 'Work', about: 'About', research: 'Research', notes: 'Teachings', scrolls: 'Scrolls', exp: 'Experience', arsenal: 'Arsenal', record: 'Record', contact: 'Contact' },
       d: { title: 'A duel.', intro: 'Wait for 斬. Then strike: click, tap, or press any key.', begin: 'Begin', leave: 'Leave', again: 'Again', wait: 'Steady…', early: 'Too soon.', earlySub: 'A samurai waits for the moment.', best: 'Best', ms: 'ms',
         ranks: [[220, '剣聖', 'Kensei · Sword saint'], [280, '侍', 'Samurai'], [360, '浪人', 'Rōnin'], [500, '弟子', 'Deshi · Apprentice'], [1e9, '案山子', 'Kakashi · Scarecrow']] }
     },
@@ -1411,7 +1482,7 @@ window.SamuraiAudio = function (ac) {
       open: 'افتح ↖', ktip: 'اضغط مطوّلًا في أي مكان · أو اضغط 構', hub: 'اختر وجهتك', release: 'أفلت للانتقال', click: 'انقر للانتقال', travelTo: 'انتقل إلى ',
       story: 'أنا أحمد، باحث دكتوراه ومهندس برمجيات، أصنع الواجهة كما يُصنع [النصل]: طيٌّ واختبارٌ وشحذ، حتى لا يبقى فيها زائد. أدرس [الواجهات التكيّفية] التي تستجيب للمشاعر والسلوك والسياق، وأبني أنظمة ذكاء اصطناعي وأتمتة تؤدي عملًا حقيقيًا. درست في جامعة العلوم والتكنولوجيا الأردنية، وأبحث الآن في KFUPM، و[ما زلت أتدرّب.]',
       mq: ['Flutter', 'وكلاء ذكاء اصطناعي', 'واجهات تتكيّف', 'الكود النظيف'],
-      ch: { top: 'البداية', work: 'الأعمال', about: 'نبذة', research: 'البحث', notes: 'التعاليم', exp: 'الخبرة', arsenal: 'العُدّة', record: 'السجلّ', contact: 'تواصل' },
+      ch: { top: 'البداية', work: 'الأعمال', about: 'نبذة', research: 'البحث', notes: 'التعاليم', scrolls: 'اللفائف', exp: 'الخبرة', arsenal: 'العُدّة', record: 'السجلّ', contact: 'تواصل' },
       d: { title: 'مبارزة.', intro: 'انتظر 斬. ثم اضرب: انقر، أو المس الشاشة، أو اضغط أي مفتاح.', begin: 'ابدأ', leave: 'خروج', again: 'مرة أخرى', wait: 'اثبت…', early: 'تعجّلت.', earlySub: 'الساموراي يتحيّن اللحظة.', best: 'الأفضل', ms: 'ms',
         ranks: [[220, '剣聖', 'كينسي · سيّد السيف'], [280, '侍', 'ساموراي'], [360, '浪人', 'رونين'], [500, '弟子', 'ديشي · تلميذ'], [1e9, '案山子', 'كاكاشي · فزّاعة']] }
     }
@@ -1655,6 +1726,102 @@ window.SamuraiAudio = function (ac) {
       ar: { t: 'مناهج البحث وتصميم التجارب', s: 'المنطق خلف الأرقام', d: 'خمس وحدات من مراجعة الأدبيات حتى ANOVA: لماذا تصحّ كل معادلة وكيف تُقرأ جداول النتائج، مع 21 رسمًا، و41 بطاقة، وحاسبة لفترات الثقة واختبار t، و13 نزالًا بحلول كاملة.', who: 'السينسي · د. معتز أحمد' },
       tags: ['Confidence intervals', 't-tests', 'ANOVA', 'SLR', 'PRISMA', 'Validity'] }
   ];
+  // ───────── scrolls (学): to add a lecture, add one entry at the top of SCROLLS ─────────
+  const SCROLLS = [
+  { id:'6lcVobxXLR8', kanji:'帰',
+    title:{en:"The Two Ahmads Podcast — Don't Drift Away", ar:'بودكاست الشيخين الأحمدين | لا تبتعد'},
+    speaker:{en:'Sheikh Ahmad Al-Nufais & Dr. Ahmad Al-Arabi', ar:'الشيخ أحمد النفيس والدكتور أحمد العربي'},
+    kind:{en:'Podcast', ar:'بودكاست'},
+    notes:{
+      en:['If you are far from Allah, do not despair. Keep one door open: prayer and the Quran.',
+          'If you have slowed down or slipped, stop now. Review yourself and return humbly to Allah before sin binds you.',
+          'If you are steady, keep red lines you never give up: prayer in congregation, morning and evening adhkar with reflection, a daily Quran portion, witr, and good company.',
+          'Renew repentance every day.'],
+      ar:['البعيد عن الله لا ييأس، ويُبقي لنفسه بابًا مفتوحًا مع الله: الصلاة والقرآن.',
+          'من فتر أو انتكس يقف فورًا، ويعيد حساباته، وينكسر بين يدي الله قبل أن تقيّده المعصية.',
+          'الثابت يحفظ خطوطًا حمراء لا يتنازل عنها: صلاة الجماعة، وأذكار الصباح والمساء بتدبر، والورد القرآني، والوتر، والصحبة الصالحة.',
+          'تجديد التوبة كل يوم.']},
+    refs:[{text:'﴿إِنَّ الَّذِينَ اتَّقَوْا إِذَا مَسَّهُمْ طَائِفٌ مِّنَ الشَّيْطَانِ تَذَكَّرُوا فَإِذَا هُم مُّبْصِرُونَ﴾', src:'الأعراف: 201'},
+          {text:'«يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ»', src:'رواه الترمذي وصححه الألباني'}] },
+  { id:'xlqq9YKwYbw', kanji:'益',
+    title:{en:'Al-Fawāʾid (abridged) — Ibn al-Qayyim', ar:'مختصر كتاب الفوائد لابن القيم الجوزية'},
+    speaker:{en:'Read by Dr. Rashid Al-Hulaibah', ar:'قراءة الدكتور راشد الحليبة'},
+    kind:{en:'Audiobook', ar:'كتاب صوتي'},
+    notes:{
+      en:['The Quran benefits the one whose heart is present and who listens with full attention.',
+          'Happiness comes from completing two powers: knowledge and action.',
+          'This world passes. The joy of the Hereafter stays.',
+          'Passing thoughts grow into desires, and sins take away tawfiq.',
+          'The root of all good is a true sense of need for Allah.'],
+      ar:['ينتفع بالقرآن من حضر قلبه وألقى سمعه.',
+          'السعادة في استكمال القوتين: العلمية والعملية.',
+          'الدنيا زائلة، ونعيم الآخرة دائم.',
+          'الخواطر بداية الشهوات، والذنوب تحرم التوفيق.',
+          'أصل كل خير صدق الافتقار إلى الله.']},
+    refs:[{text:'﴿إِنَّ فِي ذَٰلِكَ لَذِكْرَىٰ لِمَن كَانَ لَهُ قَلْبٌ أَوْ أَلْقَى السَّمْعَ وَهُوَ شَهِيدٌ﴾', src:'ق: 37'},
+          {text:'«اتَّقُوا اللَّهَ وَأَجْمِلُوا فِي الطَّلَبِ»', src:'رواه ابن ماجه وصححه الألباني'}] },
+  { id:'b8hCh2yKI1Y', kanji:'歩',
+    title:{en:'Al-Maḥajja fī Sayr al-Duljah — Ibn Rajab, Lesson 1', ar:'المحجة في سير الدلجة لابن رجب — الدرس الأول'},
+    speaker:{en:'Sheikh Ibrahim bin Farraj Al-Farraj', ar:'الشيخ إبراهيم بن فراج الفراج'},
+    kind:{en:'Lesson', ar:'درس'},
+    notes:{
+      en:['The deeds Allah loves most are the constant ones, even if small.',
+          'Aim right and stay close: no extremes that exhaust you, no neglect that harms you.',
+          'People truly differ by the deeds of the heart: sincerity, love, and presence of heart.',
+          'Use the blessed times: early morning, late afternoon, and the depth of the night.'],
+      ar:['أحب الأعمال إلى الله أدومها وإن قل.',
+          'السداد والمقاربة: لا غلوّ يقطع العبد، ولا تقصير يضره.',
+          'التفاضل الحقيقي بأعمال القلوب: الإخلاص والمحبة وحضور القلب.',
+          'استثمار أوقات البركة: أول النهار وآخره وجوف الليل.']},
+    refs:[{text:'﴿يَا أَيُّهَا الْإِنسَانُ إِنَّكَ كَادِحٌ إِلَىٰ رَبِّكَ كَدْحًا فَمُلَاقِيهِ﴾', src:'الانشقاق: 6'},
+          {text:'«سَدِّدُوا وَقَارِبُوا، وَاعْلَمُوا أَنَّهُ لَنْ يُدْخِلَ أَحَدَكُمْ عَمَلُهُ الْجَنَّةَ، وَأَنَّ أَحَبَّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ»', src:'متفق عليه'}] }
+];
+  const scList = $('scList');
+  function renderScrolls() {
+    if (!scList) return;
+    const ar = LANG === 'ar', pick = o => (o && (o[LANG] || o.en)) || '';
+    const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const openId = scList.querySelector('.scr.open')?.dataset.id;
+    scList.innerHTML = SCROLLS.map((x, i) => { const notes = x.notes[LANG] && x.notes[LANG].length ? x.notes[LANG] : x.notes.en, o = x.id === openId; return `
+      <li class="scr${o ? ' open' : ''}" data-id="${esc(x.id)}">
+        <button aria-expanded="${o}" data-cur="${ar ? 'افتح' : 'Open'}" data-cur-ar="افتح">
+          <span class="sn mono">${String(i + 1).padStart(2, '0')}</span>
+          <span class="st">${esc(pick(x.title))}<small class="mono">${esc(pick(x.speaker))} · ${esc(pick(x.kind))}</small></span>
+          <span class="sk" aria-hidden="true">${esc(x.kanji)}</span>
+        </button>
+        <div class="scb"><div><div class="sci">
+          <div class="scp">
+            <img alt="" loading="lazy" src="https://i.ytimg.com/vi/${esc(x.id)}/hqdefault.jpg" onerror="this.remove()">
+            <span class="big" aria-hidden="true">${esc(x.kanji)}</span>
+            <span class="m mono">YouTube</span>
+            <button class="go" data-play="${esc(x.id)}" aria-label="${ar ? 'تشغيل' : 'Play'}" data-cur="${ar ? 'شغّل' : 'Play'}" data-cur-ar="شغّل"><span><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 3l15 9-15 9z"/></svg></span></button>
+          </div>
+          <div class="scn">
+            <h3>${ar ? 'ما حملتُه منها' : 'What I carried away'}</h3>
+            <ol>${notes.map(n => `<li>${esc(n)}</li>`).join('')}</ol>
+            ${(x.refs || []).map(r => `<figure><blockquote>${esc(r.text)}</blockquote><figcaption>${esc(r.src)}</figcaption></figure>`).join('')}
+            <a class="yt mono" href="https://www.youtube.com/watch?v=${esc(x.id)}" target="_blank" rel="noopener">${ar ? 'شاهد على يوتيوب ↖' : 'Watch on YouTube ↗'}</a>
+          </div>
+        </div></div></div>
+      </li>`; }).join('');
+    $('scCount').textContent = String(SCROLLS.length).padStart(2, '0');
+  }
+  renderScrolls();
+  if (scList) scList.addEventListener('click', e => {
+    const play = e.target.closest('[data-play]');
+    if (play) {
+      const box = play.parentElement, f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(play.dataset.play)}?autoplay=1&rel=0`;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = 'YouTube video';
+      box.innerHTML = ''; box.appendChild(f); return;
+    }
+    const head = e.target.closest('.scr > button'); if (!head) return;
+    const row = head.parentElement, was = row.classList.contains('open'), hadPlayer = !!scList.querySelector('iframe');
+    scList.querySelectorAll('.scr.open').forEach(r => { r.classList.remove('open'); r.querySelector('button').setAttribute('aria-expanded', 'false'); });
+    if (!was) { row.classList.add('open'); head.setAttribute('aria-expanded', 'true'); }
+    if (hadPlayer) renderScrolls();
+    setTimeout(() => { try { measurePin(); measureStops(); } catch (_) {} }, 650);
+  });
   const notesList = $('notesList'), npv = $('npv');
   function renderNotes() {
     if (!notesList) return;
@@ -1879,7 +2046,7 @@ window.SamuraiAudio = function (ac) {
 
   // ───────── chapters, smooth momentum and chapter strikes ─────────
   const CHAP = [
-    { id: 'top', k: '名', n: 'Name' }, { id: 'work', k: '作', n: 'Work' }, { id: 'about', k: '人', n: 'About' }, { id: 'research', k: '研', n: 'Research' }, { id: 'notes', k: '伝', n: 'Teachings' },
+    { id: 'top', k: '名', n: 'Name' }, { id: 'work', k: '作', n: 'Work' }, { id: 'about', k: '人', n: 'About' }, { id: 'research', k: '研', n: 'Research' }, { id: 'notes', k: '伝', n: 'Teachings' }, { id: 'scrolls', k: '学', n: 'Scrolls' },
     { id: 'exp', k: '戦', n: 'Experience' }, { id: 'arsenal', k: '技', n: 'Arsenal' }, { id: 'record', k: '誉', n: 'Record' }, { id: 'contact', k: '縁', n: 'Contact' }
   ];
   let chapterY = [], tween = null;
@@ -2176,7 +2343,7 @@ window.SamuraiAudio = function (ac) {
     $('ktip').textContent = U.ktip; $('copytag').textContent = U.copy; curR.textContent = U.open;
     $('soundl').textContent = soundOn ? U.sndOn : U.sndOff; $('cineTip').textContent = U.cine; $('cine').setAttribute('aria-label', U.cine);
     $('langK').textContent = LANG === 'ar' ? 'En' : 'ع'; $('langTip').textContent = U.lang; $('lang').setAttribute('aria-label', U.langAria);
-    clock(); renderNotes();
+    clock(); renderNotes(); renderScrolls();
     if (duelEl && !duelEl.hidden) renderDuel();
     if (save) {
       try { localStorage.setItem('aya-lang', LANG); } catch (_) {}
