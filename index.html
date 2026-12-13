@@ -810,6 +810,16 @@ html[lang="ar"] .shead h2 sup { font-size: max(.78rem, .2em); }
   .scr .sn { display: none; }
   .scr .sk { font-size: 1.9rem; }
 }
+
+/* phones and touch screens: plain fade-up for section headings (the clip-path wipe can leave them unpainted in iOS Safari) */
+@media (max-width: 899px), (hover: none) {
+  .js .sec h2[data-r], html[dir="rtl"].js .sec h2[data-r],
+  .js .sec h2[data-r].in, html[dir="rtl"].js .sec h2[data-r].in { -webkit-clip-path: none; clip-path: none; }
+  .js .sec h2[data-r] { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform 1s cubic-bezier(.2,.8,.2,1); transition-delay: var(--dl, 0s); }
+  .js .sec h2[data-r].in { opacity: 1; transform: none; }
+  .js .sec h2[data-r]::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .js .sec h2[data-r] { opacity: 1; transform: none; } }
 </style>
 
 </head>
