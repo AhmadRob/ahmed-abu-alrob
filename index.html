@@ -985,6 +985,36 @@ main, .foot, .hdr { transition: opacity .35s ease, filter .35s ease; }
 html[lang="ar"] .fan .sense .tip { font-size: .78rem; }
 /* controls stay crisp above the Blood Moon grain and vignette (below the wheel) */
 .kamae, .fan, .kamae-tip { z-index: 60; }
+
+/* SHAMISEN — three strings in the corner: 音 sound, ع language, 血 Blood Moon; pluck to use */
+.kamae, .fan { display: none !important; }
+.strings { position: fixed; z-index: 60; right: var(--gut-r); bottom: calc(26px + env(safe-area-inset-bottom, 0px)); width: 150px; display: grid; gap: 2px; transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+html[dir="rtl"] .strings { right: auto; left: var(--gut); }
+.strings.away { transform: translateY(110px); opacity: 0; pointer-events: none; }
+.str { position: relative; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: center; color: var(--mid); }
+.str svg { position: absolute; left: 0; right: 26px; top: 3px; width: calc(100% - 26px); height: 16px; overflow: visible; }
+html[dir="rtl"] .str svg { left: 26px; right: 0; }
+.str path { fill: none; stroke: var(--ink); stroke-width: var(--w); opacity: .42; vector-effect: non-scaling-stroke; transition: opacity .25s, stroke .25s; }
+.str b { position: absolute; right: 0; width: 18px; text-align: center; font: 900 .82rem/1 var(--f-jp); color: var(--mid); transition: color .25s; }
+html[dir="rtl"] .str b { right: auto; left: 0; }
+.str .lab { position: absolute; right: calc(100% + 12px); white-space: nowrap; opacity: 0; transform: translateX(6px); transition: opacity .25s, transform .3s; text-shadow: 0 0 3px var(--white), 0 0 8px var(--white); }
+html[dir="rtl"] .str .lab { right: auto; left: calc(100% + 12px); transform: translateX(-6px); }
+.str:hover path, .str:focus-visible path { opacity: .9; }
+.str:hover b, .str:focus-visible b { color: var(--red); }
+.str:hover .lab, .str:focus-visible .lab, .strings.hint .lab { opacity: 1; transform: none; }
+.str.blood path { stroke: var(--red); opacity: .55; }
+.str.blood b { color: var(--red); }
+.str[aria-pressed="true"] b { color: var(--ink); }
+.cinema .str path { stroke: #f6ebe8; } .cinema .str.blood path { stroke: #ff4e58; opacity: .9; }
+.str:focus-visible { outline: none; }
+@media (max-width: 899px) { .strings { right: 16px; width: 112px; } html[dir="rtl"] .strings { left: 16px; } .str { height: 24px; } .str .lab { display: none; } }
+
+/* the 血 string must be held: a red line runs along it, then ink spreads from it over the whole page */
+.str.blood .fill { position: absolute; left: 0; top: 10px; height: 3px; width: calc(100% - 26px); background: var(--red); box-shadow: 0 0 10px var(--red); transform: scaleX(var(--p, 0)); transform-origin: left; border-radius: 2px; pointer-events: none; }
+html[dir="rtl"] .str.blood .fill { left: 26px; transform-origin: right; }
+.wipe.ink.go { animation: inkSpread 1.25s cubic-bezier(.6,0,.2,1) forwards; background: var(--ink-c, #3b050b); }
+.wipe.ink i { display: none; }
+@keyframes inkSpread { 0% { clip-path: circle(0 at var(--ox) var(--oy)); opacity: 1; } 46% { clip-path: circle(150vmax at var(--ox) var(--oy)); opacity: 1; } 58% { clip-path: circle(150vmax at var(--ox) var(--oy)); opacity: 1; } 100% { clip-path: circle(150vmax at var(--ox) var(--oy)); opacity: 0; } }
 </style>
 
 </head>
@@ -1241,6 +1271,11 @@ html[lang="ar"] .fan .sense .tip { font-size: .78rem; }
 <div class="stampfx" id="stampfx" aria-hidden="true" hidden><i></i><i></i></div>
 <div class="langfx" id="langfx" aria-hidden="true" hidden><i class="lp r"></i><i class="lp k"></i><div class="lc"><b>言</b><span id="langfxT"></span></div></div>
 <nav class="rail-b" id="rail" aria-label="Chapters"><i class="hit" aria-hidden="true"></i><i class="grip" aria-hidden="true"></i><i class="guard" aria-hidden="true"></i><i class="steel" aria-hidden="true"></i><i class="lit" id="lit" aria-hidden="true"></i><i class="collar" id="collar" aria-hidden="true"></i></nav>
+<div class="strings" id="strings" role="group" aria-label="Settings">
+  <button type="button" class="str" data-for="sound" data-f="261.6" style="--w:1px"><svg viewBox="0 0 140 16" preserveAspectRatio="none"><path d="M0 8 Q70 8 140 8"/></svg><b>音</b><span class="lab mono"></span></button>
+  <button type="button" class="str" data-for="lang" data-f="174.6" style="--w:1.3px"><svg viewBox="0 0 140 16" preserveAspectRatio="none"><path d="M0 8 Q70 8 140 8"/></svg><b>ع</b><span class="lab mono"></span></button>
+  <button type="button" class="str blood" data-for="cine" data-f="130.8" style="--w:1.7px"><svg viewBox="0 0 140 16" preserveAspectRatio="none"><path d="M0 8 Q70 8 140 8"/></svg><i class="fill" aria-hidden="true"></i><b>血</b><span class="lab mono"></span></button>
+</div>
 <div class="fan" id="fan" role="group" aria-label="Options">
   <button class="sense sound" id="sound" type="button" aria-pressed="false" aria-label="Sound"><b aria-hidden="true">音</b><span class="tip mono" id="soundl">Sound off</span></button>
   <button class="sense lang" id="lang" type="button" aria-label="عرض الموقع بالعربية"><b aria-hidden="true" id="langK">ع</b><span class="tip mono" id="langTip">العربية</span></button>
@@ -1248,7 +1283,7 @@ html[lang="ar"] .fan .sense .tip { font-size: .78rem; }
   <button class="sense travel" id="travel" type="button" aria-label="Open the stance wheel to travel"><b aria-hidden="true">道</b><span class="tip mono" id="travelTip">Travel</span></button>
 </div>
 <button class="kamae" id="kamae" type="button" aria-label="Options: sound, language, Blood Moon, travel" aria-controls="fan" aria-expanded="false">構</button>
-<span class="kamae-tip mono" id="ktip">Tap 構 for options · hold anywhere to travel</span>
+<span class="kamae-tip mono" id="ktip">Pluck a string · hold 血 · hold anywhere to travel</span>
 <div class="wheel" id="wheel" role="dialog" aria-modal="true" aria-label="Travel to a chapter" hidden>
   <div class="dim"></div>
   <div class="ring" id="ring"><i class="disc"></i><svg class="wsvg" viewBox="-186 -186 372 372" aria-hidden="true"><circle class="wr2" r="104"/><g class="wt" id="wt"></g><circle class="wr1" r="178" pathLength="1"/></svg><i class="needle" id="needle"></i><div class="hub" id="hub"><b>Choose a stance</b><span class="mono">Release to travel</span></div></div>
@@ -1661,7 +1696,7 @@ window.SamuraiAudio = function (ac) {
     en: {
       title: 'Ahmed Abu Alrob · PhD Researcher in Adaptive Interfaces, KFUPM', name: 'Ahmed Abu Alrob', clock: 'Dhahran',
       sndOn: 'Sound on', sndOff: 'Sound off', cine: 'Blood Moon', lang: 'العربية', langAria: 'عرض الموقع بالعربية', copy: 'Click to copy', copied: 'Copied', selected: 'Selected',
-      open: 'Open ↗', ktip: 'Tap 構 for options · hold anywhere to travel', travel: 'Travel', hub: 'Choose a stance', release: 'Release to travel', click: 'Click to travel', travelTo: 'Travel to ',
+      open: 'Open ↗', ktip: 'Pluck a string · hold 血 · hold anywhere to travel', travel: 'Travel', hub: 'Choose a stance', release: 'Release to travel', click: 'Click to travel', travelTo: 'Travel to ',
       story: 'I’m Ahmed, a PhD researcher and software engineer who treats an interface like a [blade]: folded, tested, and sharpened until nothing extra is left. I study [adaptive interfaces] that respond to emotion, behavior and context, and I build AI and automation that do real work. Trained at JUST, now researching at KFUPM, and [still training.]',
       mq: ['Flutter', 'AI agents', 'Interfaces that adapt', 'Clean code'],
       ch: { top: 'Name', work: 'Work', about: 'About', research: 'Research', notes: 'Teachings', scrolls: 'Scrolls', exp: 'Experience', arsenal: 'Arsenal', record: 'Record', contact: 'Contact' },
@@ -1671,7 +1706,7 @@ window.SamuraiAudio = function (ac) {
     ar: {
       title: 'أَحْمَد يَاسِر أَبُوالرُّب · باحث دكتوراه في الواجهات التكيّفية، KFUPM', name: 'أَحْمَد يَاسِر أَبُوالرُّب', clock: 'الظهران',
       sndOn: 'الصوت يعمل', sndOff: 'الصوت مطفأ', cine: 'القمر الدموي', lang: 'English', langAria: 'View the site in English', copy: 'انقر للنسخ', copied: 'نُسخ', selected: 'حُدّد',
-      open: 'افتح ↖', ktip: 'اضغط 構 للخيارات · اضغط مطوّلًا في أي مكان للانتقال', travel: 'انتقل', hub: 'اختر وجهتك', release: 'أفلت للانتقال', click: 'انقر للانتقال', travelTo: 'انتقل إلى ',
+      open: 'افتح ↖', ktip: 'انقر وترًا · اضغط مطوّلًا في أي مكان للانتقال', travel: 'انتقل', hub: 'اختر وجهتك', release: 'أفلت للانتقال', click: 'انقر للانتقال', travelTo: 'انتقل إلى ',
       story: 'أنا أحمد، باحث دكتوراه ومهندس برمجيات، أصنع الواجهة كما يُصنع [النصل]: طيٌّ واختبارٌ وشحذ، حتى لا يبقى فيها زائد. أدرس [الواجهات التكيّفية] التي تستجيب للمشاعر والسلوك والسياق، وأبني أنظمة ذكاء اصطناعي وأتمتة تؤدي عملًا حقيقيًا. درست في جامعة العلوم والتكنولوجيا الأردنية، وأبحث الآن في KFUPM، و[ما زلت أتدرّب.]',
       mq: ['Flutter', 'وكلاء ذكاء اصطناعي', 'واجهات تتكيّف', 'الكود النظيف'],
       ch: { top: 'البداية', work: 'الأعمال', about: 'نبذة', research: 'البحث', notes: 'التعاليم', scrolls: 'اللفائف', exp: 'الخبرة', arsenal: 'العُدّة', record: 'السجلّ', contact: 'تواصل' },
@@ -2001,6 +2036,39 @@ window.SamuraiAudio = function (ac) {
       band.addEventListener('pointerleave', () => { mx = my = 0; req(); });
       req();
     } }
+  // shamisen: each string vibrates like a real string when plucked, plays its note, then does its job
+  { const box = $('strings'), strs = [...box.querySelectorAll('.str')], k = $('kamae');
+    new MutationObserver(() => box.classList.toggle('away', k.classList.contains('away'))).observe(k, { attributes: true, attributeFilter: ['class'] });
+    const lab = () => strs.forEach(b => { const src = $(b.dataset.for); b.querySelector('.lab').textContent = (src.querySelector('.tip') || src).textContent.trim() + (b.classList.contains('blood') ? (LANG === 'ar' ? ' · اضغط مطوّلًا' : ' · hold') : ''); b.setAttribute('aria-label', b.querySelector('.lab').textContent); });
+    lab();
+    const vib = (b, amp) => { const p = b.querySelector('path'); const t0 = performance.now(); const f = 0.045 + Math.random() * .01;
+      const step = now => { const t = now - t0, a = amp * Math.exp(-t / 260) * Math.sin(t * f * 6.28 / 16 * 9);
+        p.setAttribute('d', `M0 8 Q70 ${(8 + a * 2).toFixed(2)} 140 8`); if (t < 1400 && !reduce) requestAnimationFrame(step); else p.setAttribute('d', 'M0 8 Q70 8 140 8'); };
+      requestAnimationFrame(step); };
+    strs.forEach(b => {
+      b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') vib(b, 1.6); });
+      if (b.classList.contains('blood')) return;
+      b.addEventListener('click', () => { vib(b, 6); $(b.dataset.for).click(); setTimeout(() => { pluck(+b.dataset.f, .26); lab(); }, 40); setTimeout(lab, 700); });
+    });
+    // 血: hold ~0.7s; the red line runs along the string, then ink spreads from it and the age turns
+    { const bs = box.querySelector('.str.blood'), w = $('wipe'); let t0 = 0, raf = 0, done = false;
+      const stop = () => { cancelAnimationFrame(raf); raf = 0; bs.style.setProperty('--p', 0); };
+      const fire = () => { stop(); done = true; vib(bs, 7); pluck(+bs.dataset.f, .3);
+        const r = bs.querySelector('b').getBoundingClientRect();
+        w.classList.add('ink'); w.style.setProperty('--ox', (r.left + r.width / 2) + 'px'); w.style.setProperty('--oy', (r.top + r.height / 2) + 'px');
+        w.style.setProperty('--ink-c', doc.classList.contains('cinema') ? '#f7f6f3' : '#3b050b');
+        $('cine').click(); gust += 6; setTimeout(lab, 800); };
+      bs.addEventListener('pointerdown', e => { e.preventDefault(); done = false; t0 = performance.now(); vib(bs, 2);
+        const step = now => { const p = Math.min(1, (now - t0) / 700); bs.style.setProperty('--p', p.toFixed(3)); if (p >= 1) fire(); else raf = requestAnimationFrame(step); };
+        raf = requestAnimationFrame(step); });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => bs.addEventListener(ev, () => { if (raf) { stop(); if (!done) { vib(bs, 3); bs.querySelector('.lab').animate([{ opacity: 1 }, { opacity: 1 }], { duration: 1200 }); } } }));
+      bs.addEventListener('click', e => e.preventDefault());
+      bs.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fire(); } });
+      bs.addEventListener('contextmenu', e => e.preventDefault());
+    }
+    // let first-time visitors see what the strings are
+    setTimeout(() => { if (scrollY < 200) { box.classList.add('hint'); setTimeout(() => box.classList.remove('hint'), 3200); } }, 5200);
+  }
   const scList = $('scList');
   function renderScrolls() {
     if (!scList) return;
@@ -2511,7 +2579,7 @@ window.SamuraiAudio = function (ac) {
   // one seal: 構 fans out 音 ع 血 道; 道 opens the stance wheel
   const fanEl = $('fan'), kamaeEl = $('kamae');
   const setFan = open => { doc.classList.toggle('fan-open', open); kamaeEl.setAttribute('aria-expanded', open ? 'true' : 'false'); };
-  kamaeEl.addEventListener('click', () => { if (wheelOpen) { closeWheel(); return; } setFan(!doc.classList.contains('fan-open')); });
+  kamaeEl.style.display='none';
   $('travel').addEventListener('click', () => { setFan(false); openWheel(innerWidth / 2, innerHeight / 2, 'click'); });
   fanEl.addEventListener('click', e => { const b = e.target.closest('.sense'); if (b && b.id !== 'travel') setTimeout(() => setFan(false), 900); });
   document.addEventListener('pointerdown', e => { if (doc.classList.contains('fan-open') && !e.target.closest('#fan, #kamae')) setFan(false); });
