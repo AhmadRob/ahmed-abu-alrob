@@ -950,6 +950,41 @@ html[dir="rtl"] .kamae.away { transform: translateX(calc(-100% - 24px)); }
 @keyframes lfFall { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(var(--dx), 820px, 0); } }
 @keyframes lfSway { from { transform: translateX(-14px) rotate(-35deg) rotateX(0deg); } to { transform: translateX(14px) rotate(55deg) rotateX(60deg); } }
 @media (prefers-reduced-motion: reduce) { .intl-leaves { display: none; } }
+
+/* one seal: 構 opens a fan of 音 ع 血 道 above it, in an arc away from the corner */
+.fan { position: fixed; z-index: 53; right: calc((var(--gut-r) - 44px) / 2); bottom: calc(26px + env(safe-area-inset-bottom, 0px)); width: 44px; height: 44px; pointer-events: none; }
+.fan .sense { position: absolute; left: 2px; top: 2px; margin: 0; opacity: 0; transform: translate(0, 0) scale(.4); transition: transform .45s cubic-bezier(.2,.9,.25,1.25), opacity .25s; transition-delay: calc(var(--i) * 35ms); pointer-events: none; box-shadow: 0 8px 22px -12px rgba(0,0,0,.35); }
+.fan { --step: 48px; }
+.fan .sense:nth-child(1) { --i: 3; --n: 4; --x: -14px; }
+.fan .sense:nth-child(2) { --i: 2; --n: 3; --x: -7px; }
+.fan .sense:nth-child(3) { --i: 1; --n: 2; --x: -2px; }
+.fan .sense:nth-child(4) { --i: 0; --n: 1; --x: 0px; }
+.fan .sense { --y: calc(var(--n) * var(--step) * -1); }
+html[dir="rtl"] .fan { right: auto; left: calc((var(--gut) - 44px) / 2); }
+html[dir="rtl"] .fan .sense:nth-child(n) { --x2: calc(var(--x) * -1); }
+.fan-open .fan .sense { opacity: 1; pointer-events: auto; transform: translate(var(--x), var(--y)) scale(1); }
+html[dir="rtl"].fan-open .fan .sense { transform: translate(var(--x2), var(--y)) scale(1); }
+.fan .sense.travel b { color: var(--red); }
+/* labels: shown while the fan is open, on the side away from the corner, with a page-colour glow */
+.fan .sense .tip { left: auto; right: calc(100% + 10px); transform: translate(4px, -50%); text-shadow: 0 0 3px var(--white), 0 0 8px var(--white); }
+.fan-open .fan .sense .tip { opacity: 1; transform: translate(0, -50%); transition-delay: calc(.15s + var(--i) * 35ms); }
+html[dir="rtl"] .fan .sense .tip { right: auto; left: calc(100% + 10px); transform: translate(-4px, -50%); }
+html[dir="rtl"].fan-open .fan .sense .tip { transform: translate(0, -50%); }
+.fan-open .kamae { background: var(--red); color: #fff; transform: rotate(-8deg); }
+@media (max-width: 899px) {
+  .fan { right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(26px + env(safe-area-inset-bottom, 0px)); width: 40px; height: 40px; }
+  html[dir="rtl"] .fan { left: max(16px, env(safe-area-inset-left, 0px)); right: auto; }
+  .fan { --step: 42px; } .fan .sense { left: 3px; top: 3px; }
+}
+@media (prefers-reduced-motion: reduce) { .fan .sense, .fan .sense .tip { transition: opacity .2s; } }
+
+/* while the fan is open the page steps back, so the labels read cleanly (no panel behind them) */
+main, .foot, .hdr { transition: opacity .35s ease, filter .35s ease; }
+.fan-open main, .fan-open .foot, .fan-open .hdr { opacity: .18; filter: blur(1px); }
+.fan .sense .tip { text-shadow: 0 0 2px var(--white), 0 0 6px var(--white), 0 0 12px var(--white); font-size: .69rem; }
+html[lang="ar"] .fan .sense .tip { font-size: .78rem; }
+/* controls stay crisp above the Blood Moon grain and vignette (below the wheel) */
+.kamae, .fan, .kamae-tip { z-index: 60; }
 </style>
 
 </head>
@@ -970,9 +1005,6 @@ html[dir="rtl"] .kamae.away { transform: translateX(calc(-100% - 24px)); }
   
   <div class="senses">
     <span class="vclock mono" id="clock">Dhahran <b>--:--</b></span>
-    <button class="sense sound" id="sound" type="button" aria-pressed="false" aria-label="Sound"><b aria-hidden="true">音</b><span class="tip mono" id="soundl">Sound off</span></button>
-    <button class="sense lang" id="lang" type="button" aria-label="عرض الموقع بالعربية"><b aria-hidden="true" id="langK">ع</b><span class="tip mono" id="langTip">العربية</span></button>
-    <button class="sense cine" id="cine" type="button" aria-pressed="false" aria-label="Blood Moon"><b aria-hidden="true">血</b><span class="tip mono" id="cineTip">Blood Moon</span></button>
   </div>
 </header>
 
@@ -1209,8 +1241,14 @@ html[dir="rtl"] .kamae.away { transform: translateX(calc(-100% - 24px)); }
 <div class="stampfx" id="stampfx" aria-hidden="true" hidden><i></i><i></i></div>
 <div class="langfx" id="langfx" aria-hidden="true" hidden><i class="lp r"></i><i class="lp k"></i><div class="lc"><b>言</b><span id="langfxT"></span></div></div>
 <nav class="rail-b" id="rail" aria-label="Chapters"><i class="hit" aria-hidden="true"></i><i class="grip" aria-hidden="true"></i><i class="guard" aria-hidden="true"></i><i class="steel" aria-hidden="true"></i><i class="lit" id="lit" aria-hidden="true"></i><i class="collar" id="collar" aria-hidden="true"></i></nav>
-<button class="kamae" id="kamae" type="button" aria-label="Open the stance wheel to travel" aria-haspopup="dialog" aria-expanded="false">構</button>
-<span class="kamae-tip mono" id="ktip">Hold anywhere · or press 構</span>
+<div class="fan" id="fan" role="group" aria-label="Options">
+  <button class="sense sound" id="sound" type="button" aria-pressed="false" aria-label="Sound"><b aria-hidden="true">音</b><span class="tip mono" id="soundl">Sound off</span></button>
+  <button class="sense lang" id="lang" type="button" aria-label="عرض الموقع بالعربية"><b aria-hidden="true" id="langK">ع</b><span class="tip mono" id="langTip">العربية</span></button>
+  <button class="sense cine" id="cine" type="button" aria-pressed="false" aria-label="Blood Moon"><b aria-hidden="true">血</b><span class="tip mono" id="cineTip">Blood Moon</span></button>
+  <button class="sense travel" id="travel" type="button" aria-label="Open the stance wheel to travel"><b aria-hidden="true">道</b><span class="tip mono" id="travelTip">Travel</span></button>
+</div>
+<button class="kamae" id="kamae" type="button" aria-label="Options: sound, language, Blood Moon, travel" aria-controls="fan" aria-expanded="false">構</button>
+<span class="kamae-tip mono" id="ktip">Tap 構 for options · hold anywhere to travel</span>
 <div class="wheel" id="wheel" role="dialog" aria-modal="true" aria-label="Travel to a chapter" hidden>
   <div class="dim"></div>
   <div class="ring" id="ring"><i class="disc"></i><svg class="wsvg" viewBox="-186 -186 372 372" aria-hidden="true"><circle class="wr2" r="104"/><g class="wt" id="wt"></g><circle class="wr1" r="178" pathLength="1"/></svg><i class="needle" id="needle"></i><div class="hub" id="hub"><b>Choose a stance</b><span class="mono">Release to travel</span></div></div>
@@ -1623,7 +1661,7 @@ window.SamuraiAudio = function (ac) {
     en: {
       title: 'Ahmed Abu Alrob · PhD Researcher in Adaptive Interfaces, KFUPM', name: 'Ahmed Abu Alrob', clock: 'Dhahran',
       sndOn: 'Sound on', sndOff: 'Sound off', cine: 'Blood Moon', lang: 'العربية', langAria: 'عرض الموقع بالعربية', copy: 'Click to copy', copied: 'Copied', selected: 'Selected',
-      open: 'Open ↗', ktip: 'Hold anywhere · or press 構', hub: 'Choose a stance', release: 'Release to travel', click: 'Click to travel', travelTo: 'Travel to ',
+      open: 'Open ↗', ktip: 'Tap 構 for options · hold anywhere to travel', travel: 'Travel', hub: 'Choose a stance', release: 'Release to travel', click: 'Click to travel', travelTo: 'Travel to ',
       story: 'I’m Ahmed, a PhD researcher and software engineer who treats an interface like a [blade]: folded, tested, and sharpened until nothing extra is left. I study [adaptive interfaces] that respond to emotion, behavior and context, and I build AI and automation that do real work. Trained at JUST, now researching at KFUPM, and [still training.]',
       mq: ['Flutter', 'AI agents', 'Interfaces that adapt', 'Clean code'],
       ch: { top: 'Name', work: 'Work', about: 'About', research: 'Research', notes: 'Teachings', scrolls: 'Scrolls', exp: 'Experience', arsenal: 'Arsenal', record: 'Record', contact: 'Contact' },
@@ -1633,7 +1671,7 @@ window.SamuraiAudio = function (ac) {
     ar: {
       title: 'أَحْمَد يَاسِر أَبُوالرُّب · باحث دكتوراه في الواجهات التكيّفية، KFUPM', name: 'أَحْمَد يَاسِر أَبُوالرُّب', clock: 'الظهران',
       sndOn: 'الصوت يعمل', sndOff: 'الصوت مطفأ', cine: 'القمر الدموي', lang: 'English', langAria: 'View the site in English', copy: 'انقر للنسخ', copied: 'نُسخ', selected: 'حُدّد',
-      open: 'افتح ↖', ktip: 'اضغط مطوّلًا في أي مكان · أو اضغط 構', hub: 'اختر وجهتك', release: 'أفلت للانتقال', click: 'انقر للانتقال', travelTo: 'انتقل إلى ',
+      open: 'افتح ↖', ktip: 'اضغط 構 للخيارات · اضغط مطوّلًا في أي مكان للانتقال', travel: 'انتقل', hub: 'اختر وجهتك', release: 'أفلت للانتقال', click: 'انقر للانتقال', travelTo: 'انتقل إلى ',
       story: 'أنا أحمد، باحث دكتوراه ومهندس برمجيات، أصنع الواجهة كما يُصنع [النصل]: طيٌّ واختبارٌ وشحذ، حتى لا يبقى فيها زائد. أدرس [الواجهات التكيّفية] التي تستجيب للمشاعر والسلوك والسياق، وأبني أنظمة ذكاء اصطناعي وأتمتة تؤدي عملًا حقيقيًا. درست في جامعة العلوم والتكنولوجيا الأردنية، وأبحث الآن في KFUPM، و[ما زلت أتدرّب.]',
       mq: ['Flutter', 'وكلاء ذكاء اصطناعي', 'واجهات تتكيّف', 'الكود النظيف'],
       ch: { top: 'البداية', work: 'الأعمال', about: 'نبذة', research: 'البحث', notes: 'التعاليم', scrolls: 'اللفائف', exp: 'الخبرة', arsenal: 'العُدّة', record: 'السجلّ', contact: 'تواصل' },
@@ -2470,7 +2508,14 @@ window.SamuraiAudio = function (ac) {
   addEventListener('contextmenu', e => { if (wheelOpen || holdStart) e.preventDefault(); });
   document.querySelectorAll('.card, .card *').forEach(el => el.setAttribute('draggable', 'false'));
   wheelEl.addEventListener('click', e => { if (wheelMode === 'click' && !e.target.closest('.opt')) closeWheel(); });
-  $('kamae').addEventListener('click', () => wheelOpen ? closeWheel() : openWheel(innerWidth / 2, innerHeight / 2, 'click'));
+  // one seal: 構 fans out 音 ع 血 道; 道 opens the stance wheel
+  const fanEl = $('fan'), kamaeEl = $('kamae');
+  const setFan = open => { doc.classList.toggle('fan-open', open); kamaeEl.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+  kamaeEl.addEventListener('click', () => { if (wheelOpen) { closeWheel(); return; } setFan(!doc.classList.contains('fan-open')); });
+  $('travel').addEventListener('click', () => { setFan(false); openWheel(innerWidth / 2, innerHeight / 2, 'click'); });
+  fanEl.addEventListener('click', e => { const b = e.target.closest('.sense'); if (b && b.id !== 'travel') setTimeout(() => setFan(false), 900); });
+  document.addEventListener('pointerdown', e => { if (doc.classList.contains('fan-open') && !e.target.closest('#fan, #kamae')) setFan(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && doc.classList.contains('fan-open')) { setFan(false); kamaeEl.focus(); } });
   addEventListener('keydown', e => {
     if (e.key === 'Escape' && wheelOpen) { closeWheel(); $('kamae').focus(); }
     if (!wheelOpen) return;
@@ -2527,7 +2572,7 @@ window.SamuraiAudio = function (ac) {
     opts.forEach((o, i) => { o.querySelector('span').textContent = U.ch[CHAP[i].id]; });
     placeOpts(); choose(sel, true);
     document.querySelectorAll('[data-cv]').forEach(a => { a.href = `cv/ahmed-abu-alrob-${a.dataset.cv}-${LANG}.pdf`; });
-    $('ktip').textContent = U.ktip; $('copytag').textContent = U.copy; curR.textContent = U.open;
+    $('ktip').textContent = U.ktip; $('travelTip').textContent = U.travel; $('copytag').textContent = U.copy; curR.textContent = U.open;
     $('soundl').textContent = soundOn ? U.sndOn : U.sndOff; $('cineTip').textContent = U.cine; $('cine').setAttribute('aria-label', U.cine);
     $('langK').textContent = LANG === 'ar' ? 'En' : 'ع'; $('langTip').textContent = U.lang; $('lang').setAttribute('aria-label', U.langAria);
     clock(); renderNotes(); renderScrolls();
@@ -2671,7 +2716,7 @@ window.SamuraiAudio = function (ac) {
     vel += (dy - vel) * .2; prevY = y;
     if (!reduce) { const sk = clamp(vel * -.035, -2.2, 2.2).toFixed(2); if (sk !== frame.sk) { frame.sk = sk; for (const h of h2s) h.style.setProperty('--skew', sk + 'deg'); } }
     // phones: the senses step aside while you read downward, and return when you scroll back
-    if (!fine) { dirAcc = clamp(dirAcc + dy, -80, 80); const hide = dirAcc > 40 && y > 200; if (hide !== frame.hide) { frame.hide = hide; sensesEl.classList.toggle('away', hide); $('kamae').classList.toggle('away', hide); } if (dirAcc < -40) dirAcc = -40; }
+    if (!fine) { dirAcc = clamp(dirAcc + dy, -80, 80); const hide = dirAcc > 40 && y > 200; if (hide !== frame.hide) { frame.hide = hide; sensesEl.classList.toggle('away', hide); $('kamae').classList.toggle('away', hide); if (hide) { doc.classList.remove('fan-open'); $('kamae').setAttribute('aria-expanded', 'false'); } } if (dirAcc < -40) dirAcc = -40; }
 
     // the hero portrait sinks slower than the page
     if (!reduce && y < innerHeight * 1.2 && heroBg) { const hv = (y * .28).toFixed(1); if (hv !== frame.hb) { frame.hb = hv; heroBg.style.transform = `translate3d(0,${hv}px,0)`; } }
