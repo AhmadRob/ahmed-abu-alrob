@@ -1008,6 +1008,40 @@ html[dir="rtl"] .fan .sense .tip { right: auto !important; left: calc(100% + var
 .rail-b, .vclock { transition: opacity .35s; }
 .fan-open .rail-b, .fan-open .vclock { opacity: .12; pointer-events: none; }
 
+
+/* each string has its own moment */
+/* 血 is held: a red line runs along its string, then dark ink spreads from it over the whole page */
+.fan .sense.cine .fill { position: absolute; top: 50%; right: calc(100% + 4px); width: var(--len); height: 3px; margin-top: -1.5px; background: var(--red); box-shadow: 0 0 10px var(--red); border-radius: 2px; transform: scaleX(var(--p, 0)); transform-origin: right; pointer-events: none; z-index: 1; }
+html[dir="rtl"] .fan .sense.cine .fill { right: auto; left: calc(100% + 4px); transform-origin: left; }
+#cine .tip::after { content: " · hold"; opacity: .7; }
+html[lang="ar"] #cine .tip::after { content: " · اضغط مطوّلًا"; }
+.wipe.ink.go { animation: inkSpread 1.25s cubic-bezier(.6,0,.2,1) forwards; background: var(--ink-c, #3b050b); }
+.wipe.ink i { display: none; }
+@keyframes inkSpread { 0% { clip-path: circle(0 at var(--ox) var(--oy)); opacity: 1; } 46% { clip-path: circle(150vmax at var(--ox) var(--oy)); opacity: 1; } 58% { clip-path: circle(150vmax at var(--ox) var(--oy)); opacity: 1; } 100% { clip-path: circle(150vmax at var(--ox) var(--oy)); opacity: 0; } }
+/* 音: sound waves ripple out from the kanji (a ring pulls inward when it goes quiet) */
+.ripple { position: fixed; z-index: 59; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 1px solid var(--red); pointer-events: none; opacity: 0; }
+.ripple.out { animation: rippleOut 1.6s cubic-bezier(.2,.7,.2,1) forwards; }
+.ripple.in { animation: rippleIn .9s cubic-bezier(.6,0,.4,1) forwards; }
+@keyframes rippleOut { 0% { transform: scale(.4); opacity: .9; } 100% { transform: scale(14); opacity: 0; } }
+@keyframes rippleIn { 0% { transform: scale(6); opacity: 0; } 30% { opacity: .7; } 100% { transform: scale(.3); opacity: 0; } }
+/* ع: a brush stroke sweeps across the page in the new language's reading direction */
+.lsweep { position: fixed; inset: 0; z-index: 99; pointer-events: none; background: var(--white); clip-path: inset(0 0 0 100%); }
+.lsweep i { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--red); box-shadow: 0 0 18px var(--red); }
+.lsweep.toar { animation: sweepRL 1s cubic-bezier(.7,0,.3,1) forwards; } .lsweep.toar i { left: 0; }
+.lsweep.toen { animation: sweepLR 1s cubic-bezier(.7,0,.3,1) forwards; } .lsweep.toen i { right: 0; }
+@keyframes sweepRL { 0% { clip-path: inset(0 0 0 100%); } 45%, 55% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 100% 0 0); } }
+@keyframes sweepLR { 0% { clip-path: inset(0 100% 0 0); } 45%, 55% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 0 0 100%); } }
+/* 道: the dots of the road run toward the kanji before the wheel opens */
+.fan .sense.travel.walk .string path { animation: walkRoad .45s linear 2; }
+@keyframes walkRoad { to { stroke-dashoffset: -14; } }
+html[dir="rtl"] .fan .sense.travel.walk .string path { animation-direction: reverse; }
+@media (prefers-reduced-motion: reduce) { .ripple, .lsweep { display: none; } }
+
+/* the whole row is a string you can pluck: kanji, string and label */
+.fan .sense::after { content: ""; position: absolute; top: -6px; bottom: -6px; right: -4px; width: calc(100% + var(--len) + 140px); }
+html[dir="rtl"] .fan .sense::after { right: auto; left: -4px; }
+.fan .sense:hover .string path { opacity: .9; }
+.fan .sense:hover .tip { color: var(--ink); }
 </style>
 
 </head>
@@ -1259,7 +1293,7 @@ html[dir="rtl"] .fan .sense .tip { right: auto !important; left: calc(100% + var
 
 <canvas id="wind" aria-hidden="true"></canvas>
 <i class="cinebar t" aria-hidden="true"></i><i class="cinebar b" aria-hidden="true"></i>
-<div class="storm" id="storm" aria-hidden="true"><i class="flash"></i></div><div class="vig" aria-hidden="true"></div><div class="wipe" id="wipe" aria-hidden="true"><i></i></div><div class="grain" id="grain" aria-hidden="true"></div>
+<div class="storm" id="storm" aria-hidden="true"><i class="flash"></i></div><div class="vig" aria-hidden="true"></div><div class="wipe" id="wipe" aria-hidden="true"><i></i></div><div class="lsweep" id="lsweep" aria-hidden="true"><i></i></div><div class="grain" id="grain" aria-hidden="true"></div>
 <div class="cutfx" aria-hidden="true"><i id="cutfx"></i></div>
 <div class="stampfx" id="stampfx" aria-hidden="true" hidden><i></i><i></i></div>
 <div class="langfx" id="langfx" aria-hidden="true" hidden><i class="lp r"></i><i class="lp k"></i><div class="lc"><b>言</b><span id="langfxT"></span></div></div>
@@ -1267,8 +1301,8 @@ html[dir="rtl"] .fan .sense .tip { right: auto !important; left: calc(100% + var
 <div class="fan" id="fan" role="group" aria-label="Options">
   <button class="sense sound" id="sound" type="button" data-f="261.6" style="--w:1px" aria-pressed="false" aria-label="Sound"><svg class="string" viewBox="0 0 140 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q70 8 140 8"/></svg><b aria-hidden="true">音</b><span class="tip mono" id="soundl">Sound off</span></button>
   <button class="sense lang" id="lang" type="button" data-f="174.6" style="--w:1.3px" aria-label="عرض الموقع بالعربية"><svg class="string" viewBox="0 0 140 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q70 8 140 8"/></svg><b aria-hidden="true" id="langK">ع</b><span class="tip mono" id="langTip">العربية</span></button>
-  <button class="sense cine" id="cine" type="button" data-f="130.8" style="--w:1.7px" aria-pressed="false" aria-label="Blood Moon"><svg class="string" viewBox="0 0 140 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q70 8 140 8"/></svg><b aria-hidden="true">血</b><span class="tip mono" id="cineTip">Blood Moon</span></button>
-  <button class="sense travel" id="travel" type="button" data-f="0" style="--w:1px" aria-label="Open the stance wheel to travel"><svg class="string" viewBox="0 0 140 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q70 8 140 8"/></svg><b aria-hidden="true">道</b><span class="tip mono" id="travelTip">Travel</span></button>
+  <button class="sense cine" id="cine" type="button" data-f="130.8" style="--w:1.7px" aria-pressed="false" aria-label="Blood Moon"><i class="fill" aria-hidden="true"></i><svg class="string" viewBox="0 0 140 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q70 8 140 8"/></svg><b aria-hidden="true">血</b><span class="tip mono" id="cineTip">Blood Moon</span></button>
+  <button class="sense travel" id="travel" type="button" data-f="349.2" style="--w:1px" aria-label="Open the stance wheel to travel"><svg class="string" viewBox="0 0 140 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q70 8 140 8"/></svg><b aria-hidden="true">道</b><span class="tip mono" id="travelTip">Travel</span></button>
 </div>
 <button class="kamae" id="kamae" type="button" aria-label="Options: sound, language, Blood Moon, travel" aria-controls="fan" aria-expanded="false">構</button>
 <span class="kamae-tip mono" id="ktip">Tap 構 for options · hold anywhere to travel</span>
@@ -2031,8 +2065,40 @@ window.SamuraiAudio = function (ac) {
       requestAnimationFrame(step); };
     document.querySelectorAll('.fan .sense').forEach(b => {
       b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && doc.classList.contains('fan-open')) vib(b, 1.6); });
-      b.addEventListener('click', () => { vib(b, 6); const f = +b.dataset.f; if (f) setTimeout(() => pluck(f, .26), 40); });
+      b.addEventListener('click', () => { vib(b, 6); const f = +b.dataset.f; if (f) setTimeout(() => { if (ensureAudio()) { try { ac.resume(); } catch (_) {} SA.koto(f, 0, b.id === 'travel' ? .16 : .26); } }, 40); });
     }); }
+  // each string's moment: 血 held (line + ink), 音 ripples, ع a brush sweep, 道 the road walks
+  { const w = $('wipe'), cb = $('cine'), lb = $('lang'), tb = $('travel'), sb = $('sound'), sw = $('lsweep');
+    let synth = false;
+    const press = el => { synth = true; el.click(); synth = false; };
+    addEventListener('click', e => { if (!synth && e.target.closest && e.target.closest('#cine, #lang, #travel')) { e.preventDefault(); e.stopImmediatePropagation();
+      const b = e.target.closest('#lang, #travel'); if (b === lb) langMoment(); else if (b === tb) roadMoment(); } }, true);
+    const centre = el => { const r = el.querySelector('b').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
+    // 血
+    let t0 = 0, raf = 0;
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; cb.style.setProperty('--p', 0); };
+    const fire = () => { stop(); const c = centre(cb);
+      w.classList.add('ink'); w.style.setProperty('--ox', c.x + 'px'); w.style.setProperty('--oy', c.y + 'px');
+      w.style.setProperty('--ink-c', doc.classList.contains('cinema') ? '#f7f6f3' : '#3b050b');
+      press(cb); gust += 6; };
+    cb.addEventListener('pointerdown', e => { e.preventDefault(); t0 = performance.now();
+      const step = now => { const p = Math.min(1, (now - t0) / 700); cb.style.setProperty('--p', p.toFixed(3)); if (p >= 1) fire(); else raf = requestAnimationFrame(step); };
+      raf = requestAnimationFrame(step); });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => cb.addEventListener(ev, () => { if (raf) stop(); }));
+    cb.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fire(); } });
+    cb.addEventListener('contextmenu', e => e.preventDefault());
+    // 音
+    sb.addEventListener('click', () => { if (reduce) return; setTimeout(() => { const on = sb.classList.contains('on'), c = centre(sb);
+      (on ? [0, 220, 440] : [0]).forEach(d => setTimeout(() => { const r = document.createElement('i'); r.className = 'ripple ' + (on ? 'out' : 'in');
+        r.style.left = c.x + 'px'; r.style.top = c.y + 'px'; document.body.appendChild(r); setTimeout(() => r.remove(), 1700); }, d)); }, 30); });
+    // ع
+    function langMoment() { if (reduce) { press(lb); return; }
+      const toAr = LANG !== 'ar'; sw.className = 'lsweep'; void sw.offsetWidth; sw.classList.add(toAr ? 'toar' : 'toen');
+      setTimeout(() => press(lb), 470); setTimeout(() => { sw.className = 'lsweep'; }, 1050); }
+    // 道
+    function roadMoment() { tb.classList.remove('walk'); void tb.offsetWidth; tb.classList.add('walk');
+      setTimeout(() => { tb.classList.remove('walk'); press(tb); }, reduce ? 0 : 520); }
+  }
   const scList = $('scList');
   function renderScrolls() {
     if (!scList) return;
