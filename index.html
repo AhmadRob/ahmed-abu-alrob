@@ -829,6 +829,47 @@ html[lang="ar"] .shead h2 sup { font-size: max(.78rem, .2em); }
 .ready .name { animation: nameTide 11s ease-in-out 3.5s infinite; }
 .ready:not(.cinema) .hero-bg .ink { animation: inkTide 11s ease-in-out 3.5s infinite; }
 @media (prefers-reduced-motion: reduce) { .ready .name, .ready .hero-bg .ink { animation: none; } }
+
+/* about: field portrait beside the story — ink by day, blood under the Blood Moon */
+.ab-row { display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, 27vw, 420px); gap: clamp(32px, 5vw, 96px); align-items: start; }
+.ab-fig { margin: 0; position: sticky; top: clamp(90px, 14vh, 140px); }
+.ab-ph { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #0d0e10; }
+.ab-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.12) brightness(.92); transform: scale(1.04); transition: filter 1.4s ease, transform 1.8s cubic-bezier(.2,.8,.2,1); }
+.ab-fig.in .ab-ph img { transform: none; }
+.ab-ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(192,16,43,.28)); mix-blend-mode: multiply; pointer-events: none; transition: opacity 1s; }
+@media (hover: hover) { .ab-fig:hover .ab-ph img { filter: grayscale(0) contrast(1.05) brightness(.95); } .ab-fig:hover .ab-ph::after { opacity: 0; } }
+.cinema .ab-ph::after { background: #ff2b3a; mix-blend-mode: color; opacity: .78; }
+.ab-cut { position: absolute; left: -10%; right: -10%; top: 63%; height: 1px; background: rgba(246,235,232,.32); transform: rotate(-14deg); pointer-events: none; }
+.ab-k { position: absolute; inset-inline-start: 6%; bottom: 2%; font: 900 clamp(4.2rem, 8vw, 7.5rem)/1 var(--f-jp); color: var(--red); pointer-events: none; }
+.ab-seal { position: absolute; top: 16px; inset-inline-end: 16px; width: 34px; height: 34px; display: grid; place-items: center; background: #b3262b; color: #f7f1ea; font: 900 1.05rem/1 var(--f-jp); box-shadow: inset 0 0 0 2px var(--seal), inset 0 0 0 3.5px rgba(247,241,234,.85); transform: rotate(-6deg); }
+.ab-fig figcaption { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; }
+@media (max-width: 899px) {
+  .ab-row { grid-template-columns: minmax(0, 1fr); }
+  .ab-fig { order: -1; width: min(100%, 420px); position: static; }
+  .ab-ph { aspect-ratio: 4 / 5; }
+}
+@media (prefers-reduced-motion: reduce) { .ab-ph img { transform: none; transition: none; } }
+
+/* interlude (間): a cinematic pause, full width, between the chapters */
+.intl { position: relative; margin-top: clamp(110px, 16vh, 190px); height: clamp(380px, 72vh, 760px); background: #0a0a0c; overflow: hidden; color: #f6ebe8; }
+.intl img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 35%; opacity: .9; transform: scale(1.06); transition: transform 2.4s cubic-bezier(.2,.8,.2,1); }
+.intl.in img { transform: none; }
+.intl::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0a0a0c 18%, rgba(10,10,12,.55) 48%, transparent 75%); }
+html[dir="rtl"] .intl img { transform: scaleX(-1) scale(1.06); } html[dir="rtl"] .intl.in img { transform: scaleX(-1); }
+html[dir="rtl"] .intl::after { background: linear-gradient(270deg, #0a0a0c 18%, rgba(10,10,12,.55) 48%, transparent 75%); }
+.intl-t { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+.intl .k { font: 900 clamp(3rem, 6vw, 5.5rem)/1 var(--f-jp); color: #ff3b4b; }
+.intl .q { margin: 0; font: 500 clamp(1.5rem, 3vw, 2.6rem)/1.35 var(--f-serif); max-width: 24ch; }
+html[lang="ar"] .intl .q { font-family: 'Noto Naskh Arabic', serif; line-height: 1.7; }
+.intl .q span { display: block; } .intl .q span:last-child { color: #ff3b4b; }
+.intl .mono { color: rgba(246,235,232,.62); }
+.cinema .intl img { filter: sepia(1) hue-rotate(-50deg) saturate(3) brightness(.7); }
+@media (max-width: 899px) { .intl img { object-position: 78% 30%; } .intl::after, html[dir="rtl"] .intl::after { background: linear-gradient(0deg, #0a0a0c 22%, rgba(10,10,12,.4) 60%, transparent); } .intl-t { justify-content: flex-end; padding-bottom: 36px; } }
+@media (prefers-reduced-motion: reduce) { .intl img { transform: none !important; transition: none; } html[dir="rtl"] .intl img { transform: scaleX(-1) !important; } }
+/* floating UI over the dark band: dark glow instead of paper glow */
+.on-night .rail-b .mk b { text-shadow: 0 0 3px #0a0a0c, 0 0 8px #0a0a0c; color: rgba(246,235,232,.72); }
+.on-night .rail-b .mk span { text-shadow: 0 0 2px #0a0a0c, 0 0 6px #0a0a0c, 0 0 12px #0a0a0c; color: #f6ebe8; }
+.on-night .rail-b .mk.on b, .on-night .rail-b .mk.near b { color: #ff3b4b; }
 </style>
 
 </head>
@@ -897,7 +938,13 @@ html[lang="ar"] .shead h2 sup { font-size: max(.78rem, .2em); }
 
   <section class="sec wrap" id="about" aria-labelledby="ha">
     <p class="mono red" style="margin:0 0 26px" id="ha" data-r data-l="about.l">(About)</p>
-    <p class="story" id="story">I’m Ahmed, a PhD researcher and software engineer who treats an interface like a [blade]: folded, tested, and sharpened until nothing extra is left. I study [adaptive interfaces] that respond to emotion, behavior and context, and I build AI and automation that do real work. Trained at JUST, now researching at KFUPM, and [still training.]</p>
+    <div class="ab-row">
+      <p class="story" id="story">I’m Ahmed, a PhD researcher and software engineer who treats an interface like a [blade]: folded, tested, and sharpened until nothing extra is left. I study [adaptive interfaces] that respond to emotion, behavior and context, and I build AI and automation that do real work. Trained at JUST, now researching at KFUPM, and [still training.]</p>
+      <figure class="ab-fig" data-r style="--dl:.15s">
+        <div class="ab-ph"><img src="img/about-portrait-1050.jpg" srcset="img/about-portrait-600.jpg 600w, img/about-portrait-1050.jpg 1050w" sizes="(max-width: 899px) 92vw, 30vw" width="1050" height="1400" alt="Ahmed in a dark kimono, mask and glasses" loading="lazy" decoding="async"><i class="ab-cut" aria-hidden="true"></i><span class="ab-k" aria-hidden="true">人</span><span class="ab-seal" aria-hidden="true">侍</span></div>
+        <figcaption class="mono"><span data-l="about.cap">Field portrait</span><span>MMXXVI</span></figcaption>
+      </figure>
+    </div>
     <div class="stats">
       <div class="stat" data-r><b data-count="3.95" data-dec="2">0</b><span data-l="st.1">GPA out of 4.2, software engineering at JUST</span></div>
       <div class="stat" data-r style="--dl:.08s"><b><span data-count="90">0</span><em>%</em></b><span data-l="st.2">of support email answered by agents I built</span></div>
@@ -960,6 +1007,11 @@ html[lang="ar"] .shead h2 sup { font-size: max(.78rem, .2em); }
   <section class="sec wrap" id="scrolls" aria-labelledby="hsc">
     <div class="shead" style="padding:0"><h2 id="hsc" data-r><span data-l="sc.h">The Scrolls</span><sup id="scCount"></sup></h2><p data-r style="--dl:.1s" data-l="sc.p">Lectures and talks I return to. Not a list of what I watched, but what I carried away from them.</p></div>
     <ol class="scl" id="scList"></ol>
+  </section>
+
+<section class="intl" id="interlude" aria-label="Interlude">
+    <img src="img/interlude-1800.jpg" srcset="img/interlude-1000.jpg 1000w, img/interlude-1800.jpg 1800w" sizes="100vw" width="1800" height="1013" alt="" loading="lazy" decoding="async">
+    <div class="intl-t wrap"><span class="k" aria-hidden="true">間</span><p class="q"><span data-l="in.1">The blade is only steel.</span><span data-l="in.2">The mind is the edge.</span></p><p class="mono" data-l="in.m">Interlude · MMXXVI</p></div>
   </section>
 
   <section class="sec wrap" id="exp" aria-labelledby="he">
@@ -1429,7 +1481,8 @@ window.SamuraiAudio = function (ac) {
     'hero.cue': 'مرّر للأسفل',
     'work.h': 'مشاريع<br>مختارة<sup>(07)</sup>',
     'work.p': 'سبعة مشاريع، صُقل كلٌّ منها لهدف واحد، واختُبر في الاستخدام الفعلي، وما زال حادًّا كالنصل.',
-    'about.l': '(نبذة)',
+    'in.1': 'السيفُ ليس إلا حديدًا.', 'in.2': 'والعقلُ هو الحدّ.', 'in.m': 'استراحة · MMXXVI',
+    'about.l': '(نبذة)', 'about.cap': 'صورة من الميدان',
     'st.1': 'المعدل التراكمي من 4.2، هندسة البرمجيات في JUST',
     'st.2': 'من رسائل الدعم يرد عليها وكلاء ذكاء اصطناعي من تطويري',
     'st.3': 'ورقتان بحثيتان منشورتان على IEEE Xplore، 2025',
@@ -1795,6 +1848,12 @@ window.SamuraiAudio = function (ac) {
     refs:[{text:'﴿يَا أَيُّهَا الْإِنسَانُ إِنَّكَ كَادِحٌ إِلَىٰ رَبِّكَ كَدْحًا فَمُلَاقِيهِ﴾', src:'الانشقاق: 6'},
           {text:'«سَدِّدُوا وَقَارِبُوا، وَاعْلَمُوا أَنَّهُ لَنْ يُدْخِلَ أَحَدَكُمْ عَمَلُهُ الْجَنَّةَ، وَأَنَّ أَحَبَّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ»', src:'متفق عليه'}] }
 ];
+  // interlude: zoom settles when seen; floating UI switches glow while the band sits under it
+  { const band = document.querySelector('.intl');
+    if (band) {
+      new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) band.classList.add('in'); }), { threshold: .25 }).observe(band);
+      new IntersectionObserver(es => es.forEach(e => document.documentElement.classList.toggle('on-night', e.isIntersecting)), { rootMargin: '-30% 0px -30% 0px' }).observe(band);
+    } }
   const scList = $('scList');
   function renderScrolls() {
     if (!scList) return;
