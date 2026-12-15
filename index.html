@@ -916,6 +916,13 @@ html[lang="ar"] .rr .y, html[lang="ar"] .duel-hint, html[lang="ar"] #totop { let
 /* calmer ink: lower contrast and saturation so the band sits with the page */
 .intl .day { filter: contrast(.84) saturate(.78) brightness(.93); }
 .intl .moon { filter: contrast(.92) saturate(.88); }
+
+/* interlude depth: layers drift at different speeds while scrolling (and follow the pointer a little on desktop) */
+.intl-media { position: absolute; left: 0; right: 0; top: -9%; bottom: -9%; will-change: transform; }
+.intl-media img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.intl .moon { filter: none; opacity: 0; } .cinema .intl .moon { opacity: .95; }
+.intl .k, .intl .q, .intl .intl-t > .mono, .intl-cut, .intl-no { will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .intl-media, .intl .k, .intl .q, .intl .intl-t > .mono, .intl-cut, .intl-no { transform: none !important; } }
 </style>
 
 </head>
@@ -987,7 +994,7 @@ html[lang="ar"] .rr .y, html[lang="ar"] .duel-hint, html[lang="ar"] #totop { let
     <div class="ab-row">
       <p class="story" id="story">I’m Ahmed, a PhD researcher and software engineer who treats an interface like a [blade]: folded, tested, and sharpened until nothing extra is left. I study [adaptive interfaces] that respond to emotion, behavior and context, and I build AI and automation that do real work. Trained at JUST, now researching at KFUPM, and [still training.]</p>
       <figure class="ab-fig" data-r style="--dl:.15s">
-        <div class="ab-ph"><img src="img/about-portrait-1050.jpg?v=4" srcset="img/about-portrait-600.jpg?v=4 600w, img/about-portrait-1050.jpg?v=4 1050w" sizes="(max-width: 899px) 92vw, 30vw" width="1050" height="1400" alt="Ahmed in a dark kimono, mask and glasses" loading="lazy" decoding="async"><i class="ab-cut" aria-hidden="true"></i><span class="ab-k" aria-hidden="true">人</span><span class="ab-seal" aria-hidden="true">侍</span></div>
+        <div class="ab-ph"><img src="img/about-portrait-1050.jpg?v=5" srcset="img/about-portrait-600.jpg?v=5 600w, img/about-portrait-1050.jpg?v=5 1050w" sizes="(max-width: 899px) 92vw, 30vw" width="1050" height="1400" alt="Ahmed in a dark kimono, mask and glasses" loading="lazy" decoding="async"><i class="ab-cut" aria-hidden="true"></i><span class="ab-k" aria-hidden="true">人</span><span class="ab-seal" aria-hidden="true">侍</span></div>
         <figcaption class="mono"><span data-l="about.cap">Field portrait</span><span>MMXXVI</span></figcaption>
       </figure>
     </div>
@@ -1056,7 +1063,7 @@ html[lang="ar"] .rr .y, html[lang="ar"] .duel-hint, html[lang="ar"] #totop { let
   </section>
 
 <section class="intl" id="interlude" aria-label="Interlude">
-    <img class="iv day" src="img/interlude-day-1280.jpg?v=4" srcset="img/interlude-day-1280.jpg?v=4 1280w, img/interlude-day-2560.jpg?v=4 2560w" sizes="100vw" width="2560" height="1440" alt="" loading="lazy" decoding="async"><img class="iv moon" src="img/interlude-moon-1280.jpg?v=4" srcset="img/interlude-moon-1280.jpg?v=4 1280w, img/interlude-moon-2560.jpg?v=4 2560w" sizes="100vw" width="2560" height="1440" alt="" loading="lazy" decoding="async">
+    <div class="intl-media" aria-hidden="true"><img class="iv day" src="img/interlude-day-1280.jpg?v=5" srcset="img/interlude-day-1280.jpg?v=5 1280w, img/interlude-day-2560.jpg?v=5 2560w" sizes="100vw" width="2560" height="1440" alt="" loading="lazy" decoding="async"><img class="iv moon" src="img/interlude-moon-1280.jpg?v=5" srcset="img/interlude-moon-1280.jpg?v=5 1280w, img/interlude-moon-2560.jpg?v=5 2560w" sizes="100vw" width="2560" height="1440" alt="" loading="lazy" decoding="async"></div>
     <i class="intl-edge t" aria-hidden="true"></i><i class="intl-edge b" aria-hidden="true"></i><i class="intl-cut" aria-hidden="true"></i><span class="intl-no mono" aria-hidden="true">間 · No. 002</span>
     <div class="intl-t wrap"><span class="k" aria-hidden="true">間</span><p class="q"><span data-l="in.1">The blade is only steel.</span><span data-l="in.2">The mind is the edge.</span></p><p class="mono" data-l="in.m">Interlude · MMXXVI</p></div>
   </section>
@@ -1900,6 +1907,33 @@ window.SamuraiAudio = function (ac) {
     if (band) {
       new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) band.classList.add('in'); }), { threshold: .25 }).observe(band);
       new IntersectionObserver(es => es.forEach(e => document.documentElement.classList.toggle('on-night', e.isIntersecting)), { rootMargin: '-30% 0px -30% 0px' }).observe(band);
+    } }
+  // interlude depth: the picture moves slowest, the words faster, the kanji fastest
+  { const band = document.querySelector('.intl');
+    if (band && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const media = band.querySelector('.intl-media'), k = band.querySelector('.k'), q = band.querySelector('.q'),
+            m = band.querySelector('.intl-t > .mono'), cut = band.querySelector('.intl-cut'), no = band.querySelector('.intl-no');
+      let on = false, raf = 0, mx = 0, my = 0, tx = 0, ty = 0;
+      const draw = () => {
+        raf = 0;
+        const r = band.getBoundingClientRect(), vh = innerHeight;
+        const p = Math.max(-1, Math.min(1, ((r.top + r.height / 2) - vh / 2) / ((vh + r.height) / 2)));   // -1 above .. 1 below
+        tx += (mx - tx) * .08; ty += (my - ty) * .08;
+        media.style.transform = `translate3d(${(tx * -10).toFixed(1)}px, ${(p * 8).toFixed(2)}%, 0) scale(${(1.04 + Math.abs(p) * .05).toFixed(3)})`;
+        q.style.transform = `translate3d(${(tx * 6).toFixed(1)}px, ${(p * -56).toFixed(1)}px, 0)`;
+        m.style.transform = `translate3d(${(tx * 6).toFixed(1)}px, ${(p * -56).toFixed(1)}px, 0)`;
+        k.style.transform = `translate3d(${(tx * 12).toFixed(1)}px, ${(p * -56).toFixed(1)}px, 0)`;
+        cut.style.transform = `translateY(${(p * 60).toFixed(1)}px) rotate(${(-7 + p * 3).toFixed(2)}deg)`;
+        no.style.transform = `translateY(${(p * -24).toFixed(1)}px)`;
+        if (on && (Math.abs(mx - tx) > .002 || Math.abs(my - ty) > .002)) raf = requestAnimationFrame(draw);
+      };
+      const req = () => { if (!raf) raf = requestAnimationFrame(draw); };
+      new IntersectionObserver(es => es.forEach(e => { on = e.isIntersecting; if (on) req(); }), { rootMargin: '10% 0px' }).observe(band);
+      addEventListener('scroll', () => { if (on) req(); }, { passive: true });
+      addEventListener('resize', req);
+      if (matchMedia('(hover: hover)').matches) band.addEventListener('pointermove', e => { const r = band.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5; req(); });
+      band.addEventListener('pointerleave', () => { mx = my = 0; req(); });
+      req();
     } }
   const scList = $('scList');
   function renderScrolls() {
