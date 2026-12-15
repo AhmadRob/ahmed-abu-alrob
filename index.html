@@ -41,7 +41,7 @@
   --paper: #eeece7;
   --ink: #111214;
   --soft: #3b3b41;
-  --mid: #74747b;
+  --mid: #6e6e75;
   --hair: rgba(17,18,20,.11);
   --dimw: rgba(17,18,20,.13);
   --hdr-bg: rgba(247,246,243,.8);
@@ -923,6 +923,33 @@ html[lang="ar"] .rr .y, html[lang="ar"] .duel-hint, html[lang="ar"] #totop { let
 .intl .moon { filter: none; opacity: 0; } .cinema .intl .moon { opacity: .95; }
 .intl .k, .intl .q, .intl .intl-t > .mono, .intl-cut, .intl-no { will-change: transform; }
 @media (prefers-reduced-motion: reduce) { .intl-media, .intl .k, .intl .q, .intl .intl-t > .mono, .intl-cut, .intl-no { transform: none !important; } }
+
+/* final pass */
+/* phones: smaller floating buttons; 構 hides with the others while scrolling down */
+.kamae { transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+.kamae.away { transform: translateX(calc(100% + 24px)); opacity: 0; pointer-events: none; }
+html[dir="rtl"] .kamae.away { transform: translateX(calc(-100% - 24px)); }
+@media (max-width: 899px) {
+  .sense { width: 34px; height: 34px; } .senses { gap: 6px; }
+  .kamae { width: 40px; height: 40px; font-size: 1.2rem; }
+}
+/* haiku: the last line in red (the caption after it made :last-child miss) */
+.hk .hl:nth-child(3) { color: var(--red); }
+/* hint: page-colour glow instead of sitting bare on content */
+.kamae-tip { text-shadow: 0 0 3px var(--white), 0 0 8px var(--white); }
+/* stance wheel names a little larger */
+.wheel .opt span { font-size: .6rem; letter-spacing: .06em; max-width: 70px; }
+
+/* maple leaves drifting through the interlude (between the picture and the words) */
+.intl-leaves { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.intl .lf { position: absolute; top: -40px; left: var(--x); width: var(--s); height: var(--s); animation: lfFall var(--d) linear var(--dl) infinite; }
+.intl .lf svg { display: block; width: 100%; height: 100%; fill: #c0102b; opacity: .85; animation: lfSway var(--sw) ease-in-out var(--dl) infinite alternate; }
+.intl .lf.b svg { fill: #7a0a18; opacity: .9; }
+.cinema .intl .lf svg { fill: #ff4e58; } .cinema .intl .lf.b svg { fill: #a3101f; }
+.intl:not(.in) .lf, .intl:not(.in) .lf svg { animation-play-state: paused; }
+@keyframes lfFall { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(var(--dx), 820px, 0); } }
+@keyframes lfSway { from { transform: translateX(-14px) rotate(-35deg) rotateX(0deg); } to { transform: translateX(14px) rotate(55deg) rotateX(60deg); } }
+@media (prefers-reduced-motion: reduce) { .intl-leaves { display: none; } }
 </style>
 
 </head>
@@ -994,7 +1021,7 @@ html[lang="ar"] .rr .y, html[lang="ar"] .duel-hint, html[lang="ar"] #totop { let
     <div class="ab-row">
       <p class="story" id="story">I’m Ahmed, a PhD researcher and software engineer who treats an interface like a [blade]: folded, tested, and sharpened until nothing extra is left. I study [adaptive interfaces] that respond to emotion, behavior and context, and I build AI and automation that do real work. Trained at JUST, now researching at KFUPM, and [still training.]</p>
       <figure class="ab-fig" data-r style="--dl:.15s">
-        <div class="ab-ph"><img src="img/about-portrait-1050.jpg?v=5" srcset="img/about-portrait-600.jpg?v=5 600w, img/about-portrait-1050.jpg?v=5 1050w" sizes="(max-width: 899px) 92vw, 30vw" width="1050" height="1400" alt="Ahmed in a dark kimono, mask and glasses" loading="lazy" decoding="async"><i class="ab-cut" aria-hidden="true"></i><span class="ab-k" aria-hidden="true">人</span><span class="ab-seal" aria-hidden="true">侍</span></div>
+        <div class="ab-ph"><img src="img/about-portrait-1050.jpg?v=6" srcset="img/about-portrait-600.jpg?v=6 600w, img/about-portrait-1050.jpg?v=6 1050w" sizes="(max-width: 899px) 92vw, 30vw" width="1050" height="1400" alt="Ahmed in a dark kimono, mask and glasses" loading="lazy" decoding="async"><i class="ab-cut" aria-hidden="true"></i><span class="ab-k" aria-hidden="true">人</span><span class="ab-seal" aria-hidden="true">侍</span></div>
         <figcaption class="mono"><span data-l="about.cap">Field portrait</span><span>MMXXVI</span></figcaption>
       </figure>
     </div>
@@ -1063,8 +1090,9 @@ html[lang="ar"] .rr .y, html[lang="ar"] .duel-hint, html[lang="ar"] #totop { let
   </section>
 
 <section class="intl" id="interlude" aria-label="Interlude">
-    <div class="intl-media" aria-hidden="true"><img class="iv day" src="img/interlude-day-1280.jpg?v=5" srcset="img/interlude-day-1280.jpg?v=5 1280w, img/interlude-day-2560.jpg?v=5 2560w" sizes="100vw" width="2560" height="1440" alt="" loading="lazy" decoding="async"><img class="iv moon" src="img/interlude-moon-1280.jpg?v=5" srcset="img/interlude-moon-1280.jpg?v=5 1280w, img/interlude-moon-2560.jpg?v=5 2560w" sizes="100vw" width="2560" height="1440" alt="" loading="lazy" decoding="async"></div>
+    <div class="intl-media" aria-hidden="true"><img class="iv day" src="img/interlude-day-1280.webp?v=6" srcset="img/interlude-day-1280.webp?v=6 1280w, img/interlude-day-1920.webp?v=6 1920w" sizes="100vw" width="2560" height="1440" alt="" loading="lazy" decoding="async"><img class="iv moon" src="img/interlude-moon-1280.webp?v=6" srcset="img/interlude-moon-1280.webp?v=6 1280w, img/interlude-moon-1920.webp?v=6 1920w" sizes="100vw" width="2560" height="1440" alt="" loading="lazy" decoding="async"></div>
     <i class="intl-edge t" aria-hidden="true"></i><i class="intl-edge b" aria-hidden="true"></i><i class="intl-cut" aria-hidden="true"></i><span class="intl-no mono" aria-hidden="true">間 · No. 002</span>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="maple" viewBox="0 0 100 100"><path d="M50 4 L56 27 L68 16 L66 37 L89 29 L78 47 L96 55 L72 62 L77 77 L56 68 L53 96 L50 92 L47 96 L44 68 L23 77 L28 62 L4 55 L22 47 L11 29 L34 37 L32 16 L44 27 Z"/></symbol></svg><div class="intl-leaves" aria-hidden="true"><i class="lf b" style="--x:19.2%;--s:25px;--d:13.4s;--dl:-7.7s;--sw:4.6s;--dx:35px"><svg viewBox="0 0 100 100"><use href="#maple"/></svg></i><i class="lf a" style="--x:20.9%;--s:22px;--d:14.5s;--dl:-0.2s;--sw:6.8s;--dx:-9px"><svg viewBox="0 0 100 100"><use href="#maple"/></svg></i><i class="lf a" style="--x:77.0%;--s:18px;--d:10.6s;--dl:-0.7s;--sw:7.0s;--dx:29px"><svg viewBox="0 0 100 100"><use href="#maple"/></svg></i><i class="lf a" style="--x:60.7%;--s:15px;--d:11.3s;--dl:-8.0s;--sw:4.3s;--dx:54px"><svg viewBox="0 0 100 100"><use href="#maple"/></svg></i><i class="lf b" style="--x:6.1%;--s:26px;--d:9.6s;--dl:-12.9s;--sw:4.1s;--dx:-41px"><svg viewBox="0 0 100 100"><use href="#maple"/></svg></i><i class="lf a" style="--x:35.5%;--s:22px;--d:10.3s;--dl:-0.6s;--sw:6.6s;--dx:-32px"><svg viewBox="0 0 100 100"><use href="#maple"/></svg></i><i class="lf b" style="--x:23.2%;--s:30px;--d:15.3s;--dl:-12.1s;--sw:6.3s;--dx:10px"><svg viewBox="0 0 100 100"><use href="#maple"/></svg></i><i class="lf b" style="--x:10.5%;--s:23px;--d:12.9s;--dl:-6.2s;--sw:5.0s;--dx:-42px"><svg viewBox="0 0 100 100"><use href="#maple"/></svg></i><i class="lf a" style="--x:41.7%;--s:20px;--d:12.2s;--dl:-6.2s;--sw:7.0s;--dx:-14px"><svg viewBox="0 0 100 100"><use href="#maple"/></svg></i></div>
     <div class="intl-t wrap"><span class="k" aria-hidden="true">間</span><p class="q"><span data-l="in.1">The blade is only steel.</span><span data-l="in.2">The mind is the edge.</span></p><p class="mono" data-l="in.m">Interlude · MMXXVI</p></div>
   </section>
 
@@ -2643,7 +2671,7 @@ window.SamuraiAudio = function (ac) {
     vel += (dy - vel) * .2; prevY = y;
     if (!reduce) { const sk = clamp(vel * -.035, -2.2, 2.2).toFixed(2); if (sk !== frame.sk) { frame.sk = sk; for (const h of h2s) h.style.setProperty('--skew', sk + 'deg'); } }
     // phones: the senses step aside while you read downward, and return when you scroll back
-    if (!fine) { dirAcc = clamp(dirAcc + dy, -80, 80); const hide = dirAcc > 40 && y > 200; if (hide !== frame.hide) { frame.hide = hide; sensesEl.classList.toggle('away', hide); } if (dirAcc < -40) dirAcc = -40; }
+    if (!fine) { dirAcc = clamp(dirAcc + dy, -80, 80); const hide = dirAcc > 40 && y > 200; if (hide !== frame.hide) { frame.hide = hide; sensesEl.classList.toggle('away', hide); $('kamae').classList.toggle('away', hide); } if (dirAcc < -40) dirAcc = -40; }
 
     // the hero portrait sinks slower than the page
     if (!reduce && y < innerHeight * 1.2 && heroBg) { const hv = (y * .28).toFixed(1); if (hv !== frame.hb) { frame.hb = hv; heroBg.style.transform = `translate3d(0,${hv}px,0)`; } }
@@ -2724,7 +2752,7 @@ window.SamuraiAudio = function (ac) {
       setTimeout(() => {
         loader.classList.add('cut'); document.body.classList.remove('loading'); doc.classList.add('ready');
         setTimeout(() => { loader.hidden = true; layout(); }, 1200);
-        setTimeout(() => { $('ktip').classList.add('on'); setTimeout(() => $('ktip').classList.remove('on'), 5200); }, 2200);
+        setTimeout(() => { if (scrollY > 200) return; $('ktip').classList.add('on'); setTimeout(() => $('ktip').classList.remove('on'), 5200); }, 2200);
       }, reduce ? 0 : 380);
       return;
     }
