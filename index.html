@@ -852,24 +852,39 @@ html[lang="ar"] .shead h2 sup { font-size: max(.78rem, .2em); }
 
 /* interlude (間): a cinematic pause, full width, between the chapters */
 .intl { position: relative; margin-top: clamp(110px, 16vh, 190px); height: clamp(380px, 72vh, 760px); background: #0a0a0c; overflow: hidden; color: #f6ebe8; }
-.intl img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 35%; opacity: .9; transform: scale(1.06); transition: transform 2.4s cubic-bezier(.2,.8,.2,1); }
+.intl img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transform: scale(1.06); transition: transform 2.4s cubic-bezier(.2,.8,.2,1), opacity 1.4s ease; }
+.cinema .intl::after { background: linear-gradient(90deg, rgba(22,1,4,.85) 8%, rgba(22,1,4,.45) 32%, transparent 50%); }
+.intl .moon { opacity: 0; } .cinema .intl .moon { opacity: 1; } .cinema .intl .day { opacity: 0; }
 .intl.in img { transform: none; }
-.intl::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0a0a0c 18%, rgba(10,10,12,.55) 48%, transparent 75%); }
-html[dir="rtl"] .intl img { transform: scaleX(-1) scale(1.06); } html[dir="rtl"] .intl.in img { transform: scaleX(-1); }
-html[dir="rtl"] .intl::after { background: linear-gradient(270deg, #0a0a0c 18%, rgba(10,10,12,.55) 48%, transparent 75%); }
+.intl::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,10,12,.92) 10%, rgba(10,10,12,.62) 34%, transparent 56%); }
+html[dir="rtl"] .intl::after { background: linear-gradient(270deg, rgba(10,10,12,.92) 10%, rgba(10,10,12,.62) 34%, transparent 56%); }
 .intl-t { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
-.intl .k { font: 900 clamp(3rem, 6vw, 5.5rem)/1 var(--f-jp); color: #ff3b4b; }
-.intl .q { margin: 0; font: 500 clamp(1.5rem, 3vw, 2.6rem)/1.35 var(--f-serif); max-width: 24ch; }
-html[lang="ar"] .intl .q { font-family: 'Noto Naskh Arabic', serif; line-height: 1.7; }
-.intl .q span { display: block; } .intl .q span:last-child { color: #ff3b4b; }
+.intl .k { font: 900 clamp(3rem, 6vw, 5.5rem)/1 var(--f-jp); color: #ff4e58; }
+.intl .q { margin: 0; font-family: var(--f-serif); font-weight: 500; font-size: clamp(1.7rem, 3.6vw, 3.4rem); line-height: 1.28; letter-spacing: -.005em; }
+html[lang="ar"] .intl .q { font-family: 'Noto Naskh Arabic', var(--f-ar); line-height: 1.7; font-size: clamp(1.6rem, 3.2vw, 3rem); }
+.intl .q span { display: block; } .intl .q span:last-child { color: #ff4e58; }
 .intl .mono { color: rgba(246,235,232,.62); }
-.cinema .intl img { filter: sepia(1) hue-rotate(-50deg) saturate(3) brightness(.7); }
-@media (max-width: 899px) { .intl img { object-position: 78% 30%; } .intl::after, html[dir="rtl"] .intl::after { background: linear-gradient(0deg, #0a0a0c 22%, rgba(10,10,12,.4) 60%, transparent); } .intl-t { justify-content: flex-end; padding-bottom: 36px; } }
-@media (prefers-reduced-motion: reduce) { .intl img { transform: none !important; transition: none; } html[dir="rtl"] .intl img { transform: scaleX(-1) !important; } }
+@media (max-width: 899px) { .intl img { object-position: 46% 30%; } .intl::after, html[dir="rtl"] .intl::after { background: linear-gradient(0deg, #0a0a0c 22%, rgba(10,10,12,.4) 60%, transparent); } .intl-t { justify-content: flex-end; padding-bottom: 36px; } }
+@media (prefers-reduced-motion: reduce) { .intl img { transform: none !important; transition: none; } }
 /* floating UI over the dark band: dark glow instead of paper glow */
 .on-night .rail-b .mk b { text-shadow: 0 0 3px #0a0a0c, 0 0 8px #0a0a0c; color: rgba(246,235,232,.72); }
 .on-night .rail-b .mk span { text-shadow: 0 0 2px #0a0a0c, 0 0 6px #0a0a0c, 0 0 12px #0a0a0c; color: #f6ebe8; }
-.on-night .rail-b .mk.on b, .on-night .rail-b .mk.near b { color: #ff3b4b; }
+.on-night .rail-b .mk.on b, .on-night .rail-b .mk.near b { color: #ff4e58; }
+
+/* consistency pass 2 */
+.badge { font-size: .92rem; }
+.note .nd { font-size: .92rem; }
+.badge small { letter-spacing: .12em; }
+.duel-hint, .totop, #totop { letter-spacing: .12em; }
+.cur.r { letter-spacing: .12em; }
+.seal .tp, .seal .bt { font-size: .62rem; letter-spacing: .12em; }
+.note .nt small, .scr .st small, .note .nc em { font-weight: 400; }
+html[lang="ar"] .scn h3, html[lang="ar"] .scn figcaption, html[lang="ar"] .card .num, html[lang="ar"] .jl li::before, html[lang="ar"] .rr .y, html[lang="ar"] .hub span { font-size: .78rem; font-weight: 500; }
+html[lang="ar"] .cur.r { font-size: .78rem; font-weight: 500; }
+.scn figcaption { font-family: var(--f-mono); font-size: .69rem; letter-spacing: .12em; }
+html[lang="ar"] .scn figcaption { font-family: var(--f-ar); letter-spacing: 0; }
+html[lang="ar"] .note .nt small, html[lang="ar"] .scr .st small { font-size: .74rem; }
+html[lang="ar"] .hub .mono { font-size: .78rem; }
 </style>
 
 </head>
@@ -1010,7 +1025,7 @@ html[lang="ar"] .intl .q { font-family: 'Noto Naskh Arabic', serif; line-height:
   </section>
 
 <section class="intl" id="interlude" aria-label="Interlude">
-    <img src="img/interlude-1800.jpg" srcset="img/interlude-1000.jpg 1000w, img/interlude-1800.jpg 1800w" sizes="100vw" width="1800" height="1013" alt="" loading="lazy" decoding="async">
+    <img class="iv day" src="img/interlude-day-1280.jpg" srcset="img/interlude-day-1280.jpg 1280w, img/interlude-day-2560.jpg 2560w" sizes="100vw" width="2560" height="1440" alt="" loading="lazy" decoding="async"><img class="iv moon" src="img/interlude-moon-1280.jpg" srcset="img/interlude-moon-1280.jpg 1280w, img/interlude-moon-2560.jpg 2560w" sizes="100vw" width="2560" height="1440" alt="" loading="lazy" decoding="async">
     <div class="intl-t wrap"><span class="k" aria-hidden="true">間</span><p class="q"><span data-l="in.1">The blade is only steel.</span><span data-l="in.2">The mind is the edge.</span></p><p class="mono" data-l="in.m">Interlude · MMXXVI</p></div>
   </section>
 
