@@ -885,6 +885,21 @@ html[lang="ar"] .cur.r { font-size: .78rem; font-weight: 500; }
 html[lang="ar"] .scn figcaption { font-family: var(--f-ar); letter-spacing: 0; }
 html[lang="ar"] .note .nt small, html[lang="ar"] .scr .st small { font-size: .74rem; }
 html[lang="ar"] .hub .mono { font-size: .78rem; }
+
+/* consistency pass 3 (checked with the real fonts) */
+/* quotes: the haiku and the interlude speak in the same voice as the About story */
+.hk, .intl .q { font-family: var(--f-display); font-weight: 600; font-stretch: 108%; letter-spacing: -.025em; line-height: 1.12; }
+html[lang="ar"] .hk, html[lang="ar"] .intl .q { font-family: var(--f-ar); font-weight: 600; font-stretch: normal; letter-spacing: 0; line-height: 1.45; }
+/* item titles: one weight, one width, two sizes (cards and papers / compact rows) */
+.card h3, .paper h3 { font-weight: 700; font-stretch: 108%; letter-spacing: -.02em; font-size: clamp(1.2rem, 1.9vw, 1.7rem); }
+.rr b { font-weight: 700; font-stretch: 108%; letter-spacing: -.02em; font-size: clamp(1rem, 1.25vw, 1.15rem); }
+html[lang="ar"] .rr b { font-family: var(--f-ar-d); font-stretch: normal; letter-spacing: 0; font-size: 1.05rem; }
+/* group headings: companies and arsenal categories share one size */
+.job h3, .ar h3 { font-size: clamp(1.9rem, 3vw, 2.7rem); }
+/* small labels: always mono capitals with the same tracking */
+.rr .y, .duel-hint, #totop, .totop { text-transform: uppercase; letter-spacing: .12em; }
+html[lang="ar"] .rr .y, html[lang="ar"] .duel-hint, html[lang="ar"] #totop { letter-spacing: 0; }
+@media (min-width: 900px) { .intl .q { max-width: 11ch; } html[lang="ar"] .intl .q { max-width: 13ch; } }
 </style>
 
 </head>
