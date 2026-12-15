@@ -985,6 +985,64 @@ main, .foot, .hdr { transition: opacity .35s ease, filter .35s ease; }
 html[lang="ar"] .fan .sense .tip { font-size: .78rem; }
 /* controls stay crisp above the Blood Moon grain and vignette (below the wheel) */
 .kamae, .fan, .kamae-tip { z-index: 60; }
+
+.wind-gust { position: fixed; inset: 0; z-index: 59; pointer-events: none; overflow: hidden; }
+.wind-gust i { position: absolute; left: -40px; width: var(--s); height: var(--s); opacity: 0; }
+.wind-gust.on i { animation: windLeaf var(--d) cubic-bezier(.3,.1,.2,1) var(--dl) forwards; }
+html[dir="rtl"] .wind-gust i { left: auto; right: -40px; }
+html[dir="rtl"] .wind-gust.on i { animation-name: windLeafR; }
+.wind-gust svg { width: 100%; height: 100%; fill: var(--red); }
+@keyframes windLeaf { 0% { opacity: 0; transform: translate(0,0) rotate(0); } 12% { opacity: .9; } 85% { opacity: .9; } 100% { opacity: 0; transform: translate(calc(100vw + 80px), var(--yy)) rotate(var(--r)); } }
+@keyframes windLeafR { 0% { opacity: 0; transform: translate(0,0) rotate(0); } 12% { opacity: .9; } 85% { opacity: .9; } 100% { opacity: 0; transform: translate(calc(-100vw - 80px), var(--yy)) rotate(var(--r)); } }
+.wind-toast { position: fixed; z-index: 61; top: calc(22px + env(safe-area-inset-top, 0px)); inset-inline-start: var(--gut); display: flex; align-items: baseline; gap: 10px; color: var(--ink); opacity: 0; transform: translateY(-8px); pointer-events: none; text-shadow: 0 0 3px var(--white), 0 0 8px var(--white); }
+.wind-toast i { font: 900 .9rem var(--f-jp); font-style: normal; color: var(--mid); }
+.wind-toast b { font: 900 1.4rem/1 var(--f-jp); color: var(--red); }
+.wind-toast span { letter-spacing: .12em; text-transform: uppercase; }
+.wind-toast.on { animation: windToast 2.6s ease forwards; }
+@keyframes windToast { 0% { opacity: 0; transform: translateY(-8px); } 12%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+
+/* GESTURES — Ghost of Tsushima's touchpad: up wind, left flute, right sword, down bow */
+.fan { display: none !important; }
+.kamae::before, .kamae::after { display: none !important; }
+.kamae { background: none !important; border: 0 !important; box-shadow: none !important; outline-offset: 2px; width: 46px; height: 46px; padding: 4px; color: var(--red); }
+.kamae svg { width: 100%; height: 100%; overflow: visible; }
+.kamae .enso { fill: none; stroke: currentColor; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 300; stroke-dashoffset: 0; filter: url(#none); }
+.kamae:hover .enso { animation: enso 1.1s cubic-bezier(.6,0,.2,1); }
+@keyframes enso { from { stroke-dashoffset: 300; } to { stroke-dashoffset: 0; } }
+.gest-open .kamae { opacity: 0; }
+.gest { position: fixed; z-index: 81; left: var(--gx, 50%); top: var(--gy, 50%); width: 0; height: 0; pointer-events: none; }
+.gest > * { position: absolute; opacity: 0; transition: opacity .25s, transform .4s cubic-bezier(.2,.9,.25,1.15); }
+.gest-open .gest > * { opacity: 1; pointer-events: auto; }
+.g-c { left: -26px; top: -26px; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--hair); background: var(--white); font: 900 1.2rem var(--f-jp); color: var(--ink); cursor: pointer; transform: scale(.6); }
+.gest-open .g-c { transform: scale(1); }
+.g-o { --tx: 0px; --ty: 0px; left: 0; top: 0; width: 200px; height: 46px; margin: -23px 0 0 -100px; border: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--ink); transform: translate(0, 0) scale(.7); }
+.gest-open .g-o { transform: translate(var(--tx), var(--ty)) scale(1); }
+.g-o.up { --tx: 0px; --ty: -96px; } .g-o.down { --tx: 0px; --ty: 96px; }
+.g-o.left { --tx: -170px; --ty: 0px; } .g-o.right { --tx: 170px; --ty: 0px; }
+html[dir="rtl"] .g-o.left { --tx: 170px; } html[dir="rtl"] .g-o.right { --tx: -170px; }
+.g-o .stroke { position: absolute; inset: 2px -6px; width: calc(100% + 12px); height: calc(100% - 4px); z-index: -1; }
+.g-o .stroke path { fill: var(--ink); opacity: .07; transform-origin: left center; transition: opacity .2s; }
+.g-o b { font: 900 1.25rem/1 var(--f-jp); color: var(--red); transition: color .2s; }
+.g-o span { font: 500 .69rem var(--f-mono); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+html[lang="ar"] .g-o span { font: 600 .85rem var(--f-ar); letter-spacing: 0; text-transform: none; }
+.g-o.on .stroke path { fill: var(--red); opacity: 1; animation: brush .32s cubic-bezier(.6,0,.2,1); }
+.g-o.on, .g-o.on b { color: #fff; }
+@keyframes brush { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+html[dir="rtl"] .g-o.on .stroke path { animation-name: brushR; }
+@keyframes brushR { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+.g-hint { left: -150px; width: 300px; top: 150px; text-align: center; color: var(--mid); text-shadow: 0 0 3px var(--white), 0 0 8px var(--white); }
+.gest-open main, .gest-open .foot, .gest-open .hdr { opacity: .14; filter: blur(1.5px); transition: opacity .3s, filter .3s; }
+main, .foot, .hdr { transition: opacity .3s, filter .3s; }
+.cinema .g-c { background: #3b050b; color: #f6ebe8; }
+@media (max-width: 899px) {
+  .g-o { width: 150px; margin-left: -75px; }
+  .g-o.left { --tx: -96px; --ty: 70px; } .g-o.right { --tx: 96px; --ty: 70px; }
+  html[dir="rtl"] .g-o.left { --tx: 96px; } html[dir="rtl"] .g-o.right { --tx: -96px; }
+  .g-o.up { --ty: -84px; } .g-o.down { --ty: 150px; }
+  .g-o span { font-size: .6rem; }
+  .g-hint { top: 200px; }
+}
+@media (prefers-reduced-motion: reduce) { .gest > *, .g-o.on .stroke path { transition: opacity .2s; animation: none; } }
 </style>
 
 </head>
@@ -1241,14 +1299,23 @@ html[lang="ar"] .fan .sense .tip { font-size: .78rem; }
 <div class="stampfx" id="stampfx" aria-hidden="true" hidden><i></i><i></i></div>
 <div class="langfx" id="langfx" aria-hidden="true" hidden><i class="lp r"></i><i class="lp k"></i><div class="lc"><b>言</b><span id="langfxT"></span></div></div>
 <nav class="rail-b" id="rail" aria-label="Chapters"><i class="hit" aria-hidden="true"></i><i class="grip" aria-hidden="true"></i><i class="guard" aria-hidden="true"></i><i class="steel" aria-hidden="true"></i><i class="lit" id="lit" aria-hidden="true"></i><i class="collar" id="collar" aria-hidden="true"></i></nav>
+<div class="wind-gust" id="windGust" aria-hidden="true"></div><div class="wind-toast mono" id="windToast" role="status" aria-live="polite"><i>風</i><b></b><span></span></div>
+<div class="gest" id="gest" aria-hidden="true">
+  <button type="button" class="g-c" data-a="wheel" tabindex="-1"><b>構</b></button>
+  <button type="button" class="g-o up" data-a="wind" tabindex="-1"><svg class="stroke" viewBox="0 0 220 40" preserveAspectRatio="none"><path d="M6 24 C 50 12, 120 10, 214 18 L 212 26 C 130 30, 60 32, 8 30 Z"/></svg><b>風</b><span data-g="wind"></span></button>
+  <button type="button" class="g-o left" data-a="flute" tabindex="-1"><svg class="stroke" viewBox="0 0 220 40" preserveAspectRatio="none"><path d="M4 20 C 60 10, 150 12, 216 20 L 210 30 C 140 32, 70 30, 6 28 Z"/></svg><b>笛</b><span data-g="flute"></span></button>
+  <button type="button" class="g-o right" data-a="sword" tabindex="-1"><svg class="stroke" viewBox="0 0 220 40" preserveAspectRatio="none"><path d="M6 22 C 70 8, 160 10, 216 16 L 214 26 C 150 30, 70 32, 6 30 Z"/></svg><b>刀</b><span data-g="sword"></span></button>
+  <button type="button" class="g-o down" data-a="bow" tabindex="-1"><svg class="stroke" viewBox="0 0 220 40" preserveAspectRatio="none"><path d="M4 22 C 60 12, 150 12, 214 20 L 212 28 C 140 32, 60 32, 6 30 Z"/></svg><b>礼</b><span data-g="bow"></span></button>
+  <p class="g-hint mono" data-g="hint"></p>
+</div>
 <div class="fan" id="fan" role="group" aria-label="Options">
   <button class="sense sound" id="sound" type="button" aria-pressed="false" aria-label="Sound"><b aria-hidden="true">音</b><span class="tip mono" id="soundl">Sound off</span></button>
   <button class="sense lang" id="lang" type="button" aria-label="عرض الموقع بالعربية"><b aria-hidden="true" id="langK">ع</b><span class="tip mono" id="langTip">العربية</span></button>
   <button class="sense cine" id="cine" type="button" aria-pressed="false" aria-label="Blood Moon"><b aria-hidden="true">血</b><span class="tip mono" id="cineTip">Blood Moon</span></button>
   <button class="sense travel" id="travel" type="button" aria-label="Open the stance wheel to travel"><b aria-hidden="true">道</b><span class="tip mono" id="travelTip">Travel</span></button>
 </div>
-<button class="kamae" id="kamae" type="button" aria-label="Options: sound, language, Blood Moon, travel" aria-controls="fan" aria-expanded="false">構</button>
-<span class="kamae-tip mono" id="ktip">Tap 構 for options · hold anywhere to travel</span>
+<button class="kamae" id="kamae" type="button" aria-label="Gestures: guiding wind, flute, sword, bow" aria-expanded="false"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="enso" d="M70 14 C 40 4, 10 26, 12 54 C 14 80, 42 94, 66 86 C 86 79, 94 58, 88 38 C 84 26, 76 20, 66 18"/></svg></button>
+<span class="kamae-tip mono" id="ktip">Hold anywhere · then flick, like the touchpad</span>
 <div class="wheel" id="wheel" role="dialog" aria-modal="true" aria-label="Travel to a chapter" hidden>
   <div class="dim"></div>
   <div class="ring" id="ring"><i class="disc"></i><svg class="wsvg" viewBox="-186 -186 372 372" aria-hidden="true"><circle class="wr2" r="104"/><g class="wt" id="wt"></g><circle class="wr1" r="178" pathLength="1"/></svg><i class="needle" id="needle"></i><div class="hub" id="hub"><b>Choose a stance</b><span class="mono">Release to travel</span></div></div>
@@ -1661,7 +1728,7 @@ window.SamuraiAudio = function (ac) {
     en: {
       title: 'Ahmed Abu Alrob · PhD Researcher in Adaptive Interfaces, KFUPM', name: 'Ahmed Abu Alrob', clock: 'Dhahran',
       sndOn: 'Sound on', sndOff: 'Sound off', cine: 'Blood Moon', lang: 'العربية', langAria: 'عرض الموقع بالعربية', copy: 'Click to copy', copied: 'Copied', selected: 'Selected',
-      open: 'Open ↗', ktip: 'Tap 構 for options · hold anywhere to travel', travel: 'Travel', hub: 'Choose a stance', release: 'Release to travel', click: 'Click to travel', travelTo: 'Travel to ',
+      open: 'Open ↗', ktip: 'Hold anywhere · then flick, like the touchpad', travel: 'Travel', hub: 'Choose a stance', release: 'Release to travel', click: 'Click to travel', travelTo: 'Travel to ',
       story: 'I’m Ahmed, a PhD researcher and software engineer who treats an interface like a [blade]: folded, tested, and sharpened until nothing extra is left. I study [adaptive interfaces] that respond to emotion, behavior and context, and I build AI and automation that do real work. Trained at JUST, now researching at KFUPM, and [still training.]',
       mq: ['Flutter', 'AI agents', 'Interfaces that adapt', 'Clean code'],
       ch: { top: 'Name', work: 'Work', about: 'About', research: 'Research', notes: 'Teachings', scrolls: 'Scrolls', exp: 'Experience', arsenal: 'Arsenal', record: 'Record', contact: 'Contact' },
@@ -1671,7 +1738,7 @@ window.SamuraiAudio = function (ac) {
     ar: {
       title: 'أَحْمَد يَاسِر أَبُوالرُّب · باحث دكتوراه في الواجهات التكيّفية، KFUPM', name: 'أَحْمَد يَاسِر أَبُوالرُّب', clock: 'الظهران',
       sndOn: 'الصوت يعمل', sndOff: 'الصوت مطفأ', cine: 'القمر الدموي', lang: 'English', langAria: 'View the site in English', copy: 'انقر للنسخ', copied: 'نُسخ', selected: 'حُدّد',
-      open: 'افتح ↖', ktip: 'اضغط 構 للخيارات · اضغط مطوّلًا في أي مكان للانتقال', travel: 'انتقل', hub: 'اختر وجهتك', release: 'أفلت للانتقال', click: 'انقر للانتقال', travelTo: 'انتقل إلى ',
+      open: 'افتح ↖', ktip: 'اضغط مطوّلًا في أي مكان · ثم اسحب في اتجاه', travel: 'انتقل', hub: 'اختر وجهتك', release: 'أفلت للانتقال', click: 'انقر للانتقال', travelTo: 'انتقل إلى ',
       story: 'أنا أحمد، باحث دكتوراه ومهندس برمجيات، أصنع الواجهة كما يُصنع [النصل]: طيٌّ واختبارٌ وشحذ، حتى لا يبقى فيها زائد. أدرس [الواجهات التكيّفية] التي تستجيب للمشاعر والسلوك والسياق، وأبني أنظمة ذكاء اصطناعي وأتمتة تؤدي عملًا حقيقيًا. درست في جامعة العلوم والتكنولوجيا الأردنية، وأبحث الآن في KFUPM، و[ما زلت أتدرّب.]',
       mq: ['Flutter', 'وكلاء ذكاء اصطناعي', 'واجهات تتكيّف', 'الكود النظيف'],
       ch: { top: 'البداية', work: 'الأعمال', about: 'نبذة', research: 'البحث', notes: 'التعاليم', scrolls: 'اللفائف', exp: 'الخبرة', arsenal: 'العُدّة', record: 'السجلّ', contact: 'تواصل' },
@@ -2001,6 +2068,63 @@ window.SamuraiAudio = function (ac) {
       band.addEventListener('pointerleave', () => { mx = my = 0; req(); });
       req();
     } }
+  // Guiding Wind: a gust of maple leaves carries you to the next chapter, and its name shows like a tracked objective
+  function guidingWind() {
+    measureStops();
+    const marks=[...document.querySelectorAll('.rail-b .mk span')].map(e=>e.textContent);
+    let i=chapterY.findIndex(y=>y>scrollY+40); if(i<0) i=0;
+    const toast=$('windToast'); toast.querySelector('b').textContent=CHAP[i].k; toast.querySelector('span').textContent=marks[i]||CHAP[i].n;
+    toast.classList.remove('on'); void toast.offsetWidth; toast.classList.add('on');
+    const g=$('windGust'); g.innerHTML='';
+    if(!reduce){ for(let n=0;n<34;n++){ const l=document.createElement('i'); const y=Math.random()*100, d=.9+Math.random()*.9, dl=Math.random()*.45, s=10+Math.random()*16;
+      l.style.cssText=`top:${y}%;--d:${d}s;--dl:${dl}s;--s:${s}px;--r:${Math.random()*720-360}deg;--yy:${(Math.random()*-30).toFixed(0)}vh`; l.innerHTML='<svg viewBox="0 0 100 100"><use href="#maple"/></svg>'; g.appendChild(l);} }
+    g.classList.remove('on'); void g.offsetWidth; g.classList.add('on');
+    gust += 14;
+    setTimeout(()=>travel(chapterY[i],{big:true}), 260);
+  }
+  // the gesture menu: hold anywhere (or tap the ensō), then flick; the four game gestures drive the four settings
+  const gEl = $('gest');
+  let gOpen = false, gMode = '', gC = { x: 0, y: 0 }, gSel = '';
+  const G = { en: { wind: 'Guiding wind', fluteOn: 'Silence the flute', fluteOff: 'Play the flute', swordOn: 'Sheathe the sword', swordOff: 'Draw the sword', bow: 'Bow · العربية', hint: 'Flick, or tap · 構 for chapters' },
+              ar: { wind: 'الريح المرشدة', fluteOn: 'أسكِت الناي', fluteOff: 'اعزف على الناي', swordOn: 'أغمِد السيف', swordOff: 'استلّ السيف', bow: 'انحنِ · English', hint: 'اسحب أو اضغط · 構 للفصول' } };
+  function gLabels() { const t = G[LANG] || G.en, cine = doc.classList.contains('cinema');
+    gEl.querySelector('[data-g="wind"]').textContent = t.wind; gEl.querySelector('[data-g="flute"]').textContent = soundOn ? t.fluteOn : t.fluteOff;
+    gEl.querySelector('[data-g="sword"]').textContent = cine ? t.swordOn : t.swordOff; gEl.querySelector('[data-g="bow"]').textContent = t.bow; gEl.querySelector('[data-g="hint"]').textContent = t.hint; }
+  function gPick(a) { gSel = a; gEl.querySelectorAll('.g-o').forEach(o => o.classList.toggle('on', o.dataset.a === a)); }
+  function openGest(x, y, mode) {
+    if (gOpen || wheelOpen || document.body.classList.contains('loading')) return;
+    const mx = innerWidth < 900 ? 110 : 280, my = innerWidth < 900 ? 130 : 150;
+    gC = { x: innerWidth < 900 ? innerWidth / 2 : clamp(x, mx, innerWidth - mx), y: clamp(y, 120, innerHeight - (innerWidth < 900 ? 240 : 190)) };
+    gEl.style.setProperty('--gx', gC.x + 'px'); gEl.style.setProperty('--gy', gC.y + 'px');
+    gLabels(); gPick(''); gOpen = true; gMode = mode; doc.classList.add('gest-open'); kamaeEl.setAttribute('aria-expanded', 'true');
+    if (mode === 'hold') eatClick = true; gust += 2;
+  }
+  function closeGest() { gOpen = false; doc.classList.remove('gest-open'); gPick(''); kamaeEl.setAttribute('aria-expanded', 'false'); }
+  function gDo(a) {
+    closeGest(); eatClick = false;
+    if (a === 'wind') guidingWind();
+    else if (a === 'flute') $('sound').click();
+    else if (a === 'sword') { $('cine').click(); try { slash(1, true); } catch (_) {} gust += 10; }
+    else if (a === 'bow') $('lang').click();
+    else if (a === 'wheel') openWheel(innerWidth / 2, innerHeight / 2, 'click');
+  }
+  addEventListener('pointermove', e => {
+    if (!gOpen || gMode !== 'hold') return;
+    const dx = e.clientX - gC.x, dy = e.clientY - gC.y, d = Math.hypot(dx, dy);
+    if (d < 34) { gPick(''); return; }
+    const h = Math.abs(dx) > Math.abs(dy);
+    gPick(h ? ((dx > 0) !== rtl() ? 'sword' : 'flute') : (dy < 0 ? 'wind' : 'bow'));
+  });
+  addEventListener('pointerup', () => { if (gOpen && gMode === 'hold') { const a = gSel; if (a) { closeGest(); setTimeout(() => gDo(a), 90); } else { gMode = 'click'; } setTimeout(() => { eatClick = false; }, 60); } });
+  addEventListener('pointercancel', () => { if (gOpen && gMode === 'hold') closeGest(); });
+  gEl.addEventListener('pointerover', e => { if (gMode === 'click') { const o = e.target.closest('.g-o'); gPick(o ? o.dataset.a : ''); } });
+  gEl.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && gMode === 'click') gDo(b.dataset.a); });
+  document.addEventListener('pointerdown', e => { if (gOpen && gMode === 'click' && !e.target.closest('#gest, #kamae')) closeGest(); });
+  addEventListener('keydown', e => {
+    if (!gOpen) return;
+    const k = { ArrowUp: 'wind', ArrowDown: 'bow', ArrowLeft: rtl() ? 'sword' : 'flute', ArrowRight: rtl() ? 'flute' : 'sword' }[e.key];
+    if (k) { e.preventDefault(); gDo(k); } else if (e.key === 'Escape') closeGest(); else if (e.key === 'Enter') { e.preventDefault(); gDo('wheel'); }
+  });
   const scList = $('scList');
   function renderScrolls() {
     if (!scList) return;
@@ -2488,10 +2612,10 @@ window.SamuraiAudio = function (ac) {
   }
   // hold anywhere that is not a control
   addEventListener('pointerdown', e => {
-    if (e.button !== 0 || wheelOpen || dState !== 'off' || e.target.closest('button, input, textarea, .rail-b, .kamae, .seal, [role="button"]')) return;
+    if (e.button !== 0 || wheelOpen || gOpen || dState !== 'off' || e.target.closest('button, input, textarea, .rail-b, .kamae, .seal, [role="button"]')) return;
     holdStart = { x: e.clientX, y: e.clientY, id: e.pointerId };
     clearTimeout(holdTimer);
-    holdTimer = setTimeout(() => { if (holdStart) { getSelection().removeAllRanges(); openWheel(holdStart.x, holdStart.y, 'hold'); } }, e.pointerType === 'touch' ? 420 : 300);
+    holdTimer = setTimeout(() => { if (holdStart) { getSelection().removeAllRanges(); openGest(holdStart.x, holdStart.y, 'hold'); } }, e.pointerType === 'touch' ? 420 : 300);
   });
   addEventListener('pointermove', e => {
     if (holdStart && !wheelOpen && Math.hypot(e.clientX - holdStart.x, e.clientY - holdStart.y) > 8) { clearTimeout(holdTimer); holdStart = null; }
@@ -2511,7 +2635,7 @@ window.SamuraiAudio = function (ac) {
   // one seal: 構 fans out 音 ع 血 道; 道 opens the stance wheel
   const fanEl = $('fan'), kamaeEl = $('kamae');
   const setFan = open => { doc.classList.toggle('fan-open', open); kamaeEl.setAttribute('aria-expanded', open ? 'true' : 'false'); };
-  kamaeEl.addEventListener('click', () => { if (wheelOpen) { closeWheel(); return; } setFan(!doc.classList.contains('fan-open')); });
+  kamaeEl.addEventListener('click', () => { if (wheelOpen) { closeWheel(); return; } if (gOpen) { closeGest(); return; } const r = kamaeEl.getBoundingClientRect(); openGest(r.left + r.width / 2, r.top + r.height / 2, 'click'); });
   $('travel').addEventListener('click', () => { setFan(false); openWheel(innerWidth / 2, innerHeight / 2, 'click'); });
   fanEl.addEventListener('click', e => { const b = e.target.closest('.sense'); if (b && b.id !== 'travel') setTimeout(() => setFan(false), 900); });
   document.addEventListener('pointerdown', e => { if (doc.classList.contains('fan-open') && !e.target.closest('#fan, #kamae')) setFan(false); });
