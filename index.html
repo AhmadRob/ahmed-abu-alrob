@@ -284,58 +284,84 @@ html[lang="ar"] .mq span .o { -webkit-text-stroke: 0; color: color-mix(in srgb, 
 @media (max-width: 899px) { .ars { margin-inline: -14px; } .ar { grid-template-columns: 40px minmax(0, 1fr); padding-inline: 14px; } .ar p { grid-column: 2; } }
 
 /* ── record ── */
-.rec { border-top: 1px solid var(--ink); }
-.rr { display: grid; grid-template-columns: 120px minmax(0, 1.3fr) minmax(0, 1.2fr) 96px; gap: 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--hair); }
-.rr .y { font-family: var(--f-mono); font-size: .74rem; color: var(--mid); font-variant-numeric: tabular-nums; }
-.rr b { font-weight: 600; font-size: 1.08rem; }
-.rr span { color: var(--mid); font-size: .92rem; }
-.rr .t { justify-self: end; font-family: var(--f-mono); font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--hair); color: var(--mid); white-space: nowrap; }
-.rr .t.hot { border-color: var(--red); color: var(--red); }
-/* ── Record as a journey road: an ink trail winds through the stations and fills as you walk it ── */
-.road { position: relative; --cx: 50%; padding: clamp(20px, 4vh, 40px) 0 0; border-top: 1px solid var(--ink); }
+/* ── Record as a journey in three acts: an ink road crosses sumi-e ridges; each tale is stamped 済 when the 歩 seal reaches it ── */
+.road { position: relative; overflow-x: clip; padding: clamp(30px, 5vh, 50px) 0 0; border-top: 1px solid var(--ink); }
 .rd-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.rd-bg { fill: none; stroke: var(--hair); stroke-width: 2; stroke-dasharray: 2 9; stroke-linecap: round; }
-.rd-ink { fill: none; stroke: var(--red); stroke-width: 2.5; stroke-linecap: round; }
-.rd-walk { position: absolute; left: 0; top: 0; z-index: 3; width: 34px; height: 34px; margin: -17px 0 0 -17px; display: grid; place-items: center; border-radius: 4px 2px 5px 3px; background: var(--red); color: #f6efe3; font: 900 1rem/1 var(--f-jp); box-shadow: inset 0 0 0 2px var(--red), inset 0 0 0 3.2px rgba(246,239,227,.85), 0 6px 16px -6px rgba(140,10,20,.6); will-change: transform; transition: opacity .3s !important; }
-.rd-list { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(26px, 5vh, 54px); }
+.rd-mtn { mask: url(#rdMaskX); }
+.rd-mtn path { fill: var(--ink); }
+@media (min-width: 761px) { .rs.l + .rs.r, .rs.r + .rs.l { margin-top: calc(-1 * clamp(80px, 13vh, 130px)); } }
+.rd-bg { fill: none; stroke: var(--ink); stroke-opacity: .09; stroke-width: 12; stroke-linecap: round; filter: url(#rdInk); }
+.rd-ink { fill: none; stroke: var(--red); stroke-width: 3.4; stroke-linecap: round; filter: url(#rdInk); }
+.rd-walk { position: absolute; left: 0; top: 0; z-index: 3; width: 36px; height: 36px; margin: -18px 0 0 -18px; display: grid; place-items: center; border-radius: 4px 2px 5px 3px; background: var(--red); color: #f6efe3; font: 900 1.05rem/1 var(--f-jp); box-shadow: inset 0 0 0 2px var(--red), inset 0 0 0 3.2px rgba(246,239,227,.85), 0 6px 16px -6px rgba(140,10,20,.6); will-change: transform; transition: opacity .3s !important; }
+.rd-list { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(26px, 5vh, 50px); }
+/* act title cards: the road runs straight through the big numeral */
+.act { position: relative; display: grid; justify-items: center; text-align: center; padding: clamp(30px, 6vh, 64px) 0 clamp(10px, 2vh, 20px); }
+.act .dot { position: absolute; left: 50%; top: calc(clamp(30px, 6vh, 64px) + clamp(3.2rem, 6vw, 5rem)); width: 1px; height: 1px; opacity: 0; }
+.acth { position: relative; display: grid; justify-items: center; gap: 4px; }
+.acth .ak { font: 900 clamp(6.4rem, 12vw, 10rem)/1 var(--f-jp); color: var(--red); text-shadow: 0 0 0 var(--white); paint-order: stroke; -webkit-text-stroke: 10px var(--white); margin-bottom: 6px; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.act.reached .acth .ak { transform: rotate(-4deg) scale(1.03); }
+.acth .an { color: var(--red); font-size: .66rem; letter-spacing: .32em; text-transform: uppercase; }
+.acth .an i, .rsc .pl i { font-style: normal; }
+.acth b { font-weight: 800; font-stretch: 125%; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1; letter-spacing: -.035em; text-transform: uppercase; }
+.acth .kt { font: 500 .8rem var(--f-jp); letter-spacing: .5em; color: var(--mid); margin-top: 4px; }
+.acth .ay { font-size: .66rem; letter-spacing: .16em; color: var(--mid); }
+html[lang="ar"] .acth b { font-family: var(--f-ar-d); font-stretch: normal; letter-spacing: 0; text-transform: none; line-height: 1.35; }
+html[lang="ar"] .acth .an { letter-spacing: 0; font-size: .8rem; }
+.cinema .acth .ak { -webkit-text-stroke-color: transparent; }
+/* tales */
 .rs { position: relative; width: calc(50% - 56px); }
-.rs:nth-child(even) { margin-inline-start: auto; }
-.rs .dot { position: absolute; top: 34px; inset-inline-end: -63px; width: 14px; height: 14px; border-radius: 50%; background: var(--white); border: 2px solid var(--mid); transition: border-color .4s, background .4s, transform .4s; z-index: 2; }
-.rs:nth-child(even) .dot { inset-inline-end: auto; inset-inline-start: -63px; }
-.rs.reached .dot { border-color: var(--red); background: var(--red); transform: scale(1.15); }
+.rs.r { margin-inline-start: auto; }
+.rs .dot { position: absolute; top: 36px; inset-inline-end: -64px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--mid); border-inline-end-color: transparent; rotate: -30deg; background: var(--white); transition: border-color .4s, background .4s, transform .4s; z-index: 2; }
+.rs.r .dot { inset-inline-end: auto; inset-inline-start: -64px; }
+.rs.reached .dot { border-color: var(--red); background: radial-gradient(var(--red) 38%, var(--white) 42%); transform: scale(1.15); }
 .rs.now .dot { box-shadow: 0 0 0 6px var(--red-soft); }
-.rsc { position: relative; display: grid; gap: 6px; padding: 22px 24px; border: 1px solid var(--hair); background: color-mix(in srgb, var(--white) 86%, transparent); transition: border-color .4s; overflow: hidden; }
-.rs.reached .rsc { border-color: color-mix(in srgb, var(--red) 35%, var(--hair)); }
-.rs:nth-child(odd) .rsc { text-align: end; justify-items: end; }
-.rs:nth-child(odd) .rsc .t { justify-self: end; }
+.rsc { position: relative; display: grid; gap: 6px; padding: 20px 4px 22px; border-top: 1px solid var(--ink); isolation: isolate; }
+.rsc::before { content: ""; position: absolute; top: -1px; inset-inline-end: 0; width: 0; height: 2px; background: var(--red); transition: width .9s cubic-bezier(.2,.8,.2,1); }
+.rs.r .rsc::before { inset-inline-end: auto; inset-inline-start: 0; }
+.rs.reached .rsc::before { width: 100%; }
+.rs.l .rsc { text-align: end; justify-items: end; }
 .rsc .pl { color: var(--red); font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; }
-.rsc .y { font-weight: 800; font-stretch: 125%; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: .95; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.rsc .y { font-weight: 800; font-stretch: 125%; font-size: clamp(1.7rem, 2.8vw, 2.4rem); line-height: .95; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .rsc b { font-weight: 700; font-stretch: 108%; font-size: clamp(1rem, 1.3vw, 1.18rem); letter-spacing: -.015em; margin-top: 4px; }
 .rsc .sd { color: var(--mid); font-size: .92rem; max-width: 44ch; }
 .rsc .t { justify-self: start; margin-top: 6px; font-family: var(--f-mono); font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--hair); color: var(--mid); }
+.rs.l .rsc .t { justify-self: end; }
 .rsc .t.hot { border-color: var(--red); color: var(--red); }
-.rsc .sk { position: absolute; z-index: -1; top: 50%; transform: translateY(-50%); inset-inline-start: 10px; font: 900 clamp(5rem, 8vw, 7rem)/1 var(--f-jp); color: var(--red); opacity: .07; transition: opacity .5s; }
-.rs:nth-child(even) .rsc .sk { inset-inline-start: auto; inset-inline-end: 10px; }
-.rs.reached .rsc .sk { opacity: .13; }
-.rs.now .rsc { border-color: var(--red); }
+.rsc .sk { position: absolute; z-index: -1; top: 50%; transform: translateY(-50%); inset-inline-start: 0; font: 900 clamp(5rem, 8vw, 7rem)/1 var(--f-jp); color: var(--ink); opacity: .05; }
+.rs.r .rsc .sk { inset-inline-start: auto; inset-inline-end: 0; }
+/* the hanko: stamped down when the seal arrives */
+.rsc .hk { position: absolute; top: 18px; inset-inline-start: 0; width: 40px; height: 40px; display: grid; place-items: center; border: 2px solid var(--red); border-radius: 3px 5px 2px 4px; color: var(--red); font: 900 1.25rem/1 var(--f-jp); opacity: 0; transform: scale(1.9) rotate(-18deg); transition: opacity .25s, transform .45s cubic-bezier(.3,1.6,.5,1); }
+.rs.r .rsc .hk { inset-inline-start: auto; inset-inline-end: 0; }
+.rs.reached .rsc .hk { opacity: .85; transform: scale(1) rotate(-8deg); }
+.rs.now .rsc .hk { background: var(--red); color: #f6efe3; }
 html[lang="ar"] .rsc b { font-family: var(--f-ar-d); font-stretch: normal; letter-spacing: 0; }
 html[lang="ar"] .rsc .pl, html[lang="ar"] .rsc .t { letter-spacing: 0; }
-.rd-pack { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 18px; margin-top: clamp(40px, 7vh, 70px); padding-top: 18px; border-top: 1px dashed var(--hair); align-items: baseline; }
+html[lang="ar"] .rsc .y { font-family: var(--f-ar-d); font-stretch: normal; letter-spacing: 0; line-height: 1.25; font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
+html[lang="ar"] .rsc .sd, html[lang="ar"] .acth .ay { font-family: var(--f-ar); }
+.rd-end { position: relative; margin: clamp(30px, 6vh, 60px) 0 0; text-align: center; color: var(--red); font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; }
+.rd-end i { font-style: normal; }
+html[lang="ar"] .rd-end { letter-spacing: 0; font-size: .85rem; }
+.rd-pack { position: relative; display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 4px 18px; margin-top: clamp(30px, 6vh, 56px); padding-top: 18px; border-top: 1px solid var(--hair); align-items: center; }
+.rd-pack .pk { grid-row: span 2; font: 900 2.4rem/1 var(--f-jp); color: var(--red); }
 .rd-pack .mono { grid-row: span 2; color: var(--red); font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; }
 .rd-pack b { font-weight: 700; } .rd-pack span:last-child { color: var(--mid); font-size: .9rem; }
 @media (max-width: 760px) {
-  .road { --cx: 14px; }
-  .rs, .rs:nth-child(even) { width: auto; margin-inline-start: 40px; }
-  .rs .dot, .rs:nth-child(even) .dot { inset-inline-end: auto; inset-inline-start: -33px; top: 30px; }
-  .rs:nth-child(odd) .rsc { text-align: start; justify-items: start; }
-  .rs:nth-child(odd) .rsc .t { justify-self: start; }
-  .rs:nth-child(odd) .rsc .sk { inset-inline-start: auto; inset-inline-end: 10px; }
-  .rsc { padding: 18px; }
-  .rd-pack { grid-template-columns: minmax(0, 1fr); } .rd-pack .mono { grid-row: auto; }
+  .act { justify-items: start; text-align: start; padding-inline-start: 44px; }
+  .act .dot { left: auto; inset-inline-start: 14px; }
+  .acth { justify-items: start; }
+  .acth .ak { font-size: 5rem; }
+  .rs, .rs.r { width: auto; margin-inline-start: 44px; }
+  .rs .dot, .rs.r .dot { inset-inline-end: auto; inset-inline-start: -38px; top: 30px; }
+  .rs.l .rsc { text-align: start; justify-items: start; }
+  .rs.l .rsc .t { justify-self: start; }
+  .rsc .hk, .rs.r .rsc .hk { inset-inline-start: auto; inset-inline-end: 0; width: 34px; height: 34px; font-size: 1.05rem; }
+  .rs.l .rsc .sk { inset-inline-start: auto; inset-inline-end: 0; }
+  .rs.l .rsc::before { inset-inline-end: auto; inset-inline-start: 0; }
+  .rd-end { text-align: start; padding-inline-start: 44px; }
+  .rd-pack { grid-template-columns: auto minmax(0, 1fr); } .rd-pack .mono { grid-row: auto; } .rd-pack b, .rd-pack span:last-child { grid-column: 2; }
 }
 @media (prefers-reduced-motion: reduce) { .rd-walk { display: none; } }
 
-@media (max-width: 899px) { .rr { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; } .rr .y { grid-column: 1; } .rr .t { grid-row: 1; grid-column: 2; } .rr b, .rr span { grid-column: 1 / 3; } }
 
 /* ── footer ── */
 .foot { margin-top: clamp(120px, 18vh, 220px); padding-top: clamp(100px, 15vh, 180px); border-top: 1px solid var(--hair); padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); position: relative; }
@@ -783,7 +809,6 @@ html[lang="ar"] .stat b { font-weight: 800; }
 html[lang="ar"] .job h3, html[lang="ar"] .ar h3 { line-height: 1.3; }
 html[lang="ar"] .card h3 { line-height: 1.35; }
 html[lang="ar"] .badge { font-size: .95rem; }
-html[lang="ar"] .rr b { font-size: 1.05rem; }
 html[dir="rtl"] .card { direction: rtl; }
 html[dir="rtl"] .track { direction: rtl; }
 html[dir="rtl"] .progress .rail b { left: auto; right: 0; transform-origin: 100% 50%; }
@@ -936,8 +961,6 @@ html[lang="ar"] .hub .mono { font-size: .78rem; }
 html[lang="ar"] .hk, html[lang="ar"] .intl .q { font-family: var(--f-ar); font-weight: 600; font-stretch: normal; letter-spacing: 0; line-height: 1.45; }
 /* item titles: one weight, one width, two sizes (cards and papers / compact rows) */
 .card h3, .paper h3 { font-weight: 700; font-stretch: 108%; letter-spacing: -.02em; font-size: clamp(1.2rem, 1.9vw, 1.7rem); }
-.rr b { font-weight: 700; font-stretch: 108%; letter-spacing: -.02em; font-size: clamp(1rem, 1.25vw, 1.15rem); }
-html[lang="ar"] .rr b { font-family: var(--f-ar-d); font-stretch: normal; letter-spacing: 0; font-size: 1.05rem; }
 /* group headings: companies and arsenal categories share one size */
 .job h3, .ar h3 { font-size: clamp(1.9rem, 3vw, 2.7rem); }
 /* small labels: always mono capitals with the same tracking */
@@ -1318,20 +1341,24 @@ html[lang="ar"] .scn .sct { font-family: var(--f-ar-d); font-stretch: normal; le
   </section>
 
   <section class="sec wrap" id="record" aria-labelledby="hr">
-    <div class="shead" style="padding:0"><h2 id="hr" data-r data-l="rec.h">Record</h2><p data-r style="--dl:.1s" data-l="rec.p">The road so far, from Riyadh to Dhahran.</p></div>
+    <div class="shead" style="padding:0"><h2 id="hr" data-r data-l="rec.h">Record</h2><p data-r style="--dl:.1s" data-l="rec.p">Three acts, one road. Every tale along it, finished or still being written.</p></div>
     <div class="road" id="road">
-      <svg class="rd-svg" aria-hidden="true"><path class="rd-bg"/><path class="rd-ink"/></svg>
+      <svg class="rd-svg" aria-hidden="true"><defs><linearGradient id="rdFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="rdSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".18" stop-color="#fff"/><stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="rdMask" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#rdFade)"/></mask><mask id="rdMaskX" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#rdSide)"/></mask><filter id="rdInk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs><g class="rd-mtn"></g><path class="rd-bg"/><path class="rd-ink"/></svg>
       <span class="rd-walk" aria-hidden="true">歩</span>
       <ol class="rd-list">
-        <li class="rs"><span class="dot" aria-hidden="true"></span><div class="rsc" data-r><span class="pl mono" data-l="pl.ryd">Riyadh</span><span class="y">2021</span><span class="sk" aria-hidden="true">始</span><b data-l="r7.b">High School Diploma</b><span class="sd" data-l="r7.s">Modern Institute of the Capital, Riyadh · 100 / 100</span><span class="t" data-l="t.study3">Study</span></div></li>
-        <li class="rs"><span class="dot" aria-hidden="true"></span><div class="rsc" data-r><span class="pl mono" data-l="pl.irb">Irbid</span><span class="y">2021 — 26</span><span class="sk" aria-hidden="true">学</span><b data-l="r6.b">B.Sc. Software Engineering</b><span class="sd" data-l="r6.s">Jordan University of Science and Technology · GPA 3.95 / 4.2 · graduated</span><span class="t" data-l="t.study2">Study</span></div></li>
-        <li class="rs"><span class="dot" aria-hidden="true"></span><div class="rsc" data-r><span class="pl mono" data-l="pl.jo">Jordan</span><span class="y" data-l="r4.y">May 2025</span><span class="sk" aria-hidden="true">戦</span><b data-l="r4.b">IEEE AI Agent Hackathon</b><span class="sd" data-l="r4.s">Jordan’s first university-level AI agent hackathon</span><span class="t" data-l="t.hack">Hackathon</span></div></li>
-        <li class="rs"><span class="dot" aria-hidden="true"></span><div class="rsc" data-r><span class="pl mono" data-l="pl.jo2">Jordan</span><span class="y" data-l="r3.y">Jun 2025</span><span class="sk" aria-hidden="true">賞</span><b data-l="r3.b">IEEE Best Paper Contest</b><span class="sd" data-l="r3.s">EvalUI, top 5 in Jordan, qualified for the international round</span><span class="t hot" data-l="t.award">Award</span></div></li>
-        <li class="rs"><span class="dot" aria-hidden="true"></span><div class="rsc" data-r><span class="pl mono" data-l="pl.irb2">Irbid</span><span class="y">2025</span><span class="sk" aria-hidden="true">導</span><b data-l="r5.b">Graduation project lead</b><span class="sd" data-l="r5.s">Sentient UI with a team of four · graded A+</span><span class="t" data-l="t.lead">Lead</span></div></li>
-        <li class="rs"><span class="dot" aria-hidden="true"></span><div class="rsc" data-r><span class="pl mono">IEEE Xplore</span><span class="y" data-l="r2.y">Dec 2025</span><span class="sk" aria-hidden="true">文</span><b data-l="r2.b">Two papers, EngiTek 2025</b><span class="sd" data-l="r2.s">Sentient UI and EvalUI, now on IEEE Xplore · see Research</span><span class="t hot" data-l="t.paper">Papers</span></div></li>
-        <li class="rs now"><span class="dot" aria-hidden="true"></span><div class="rsc" data-r><span class="pl mono" data-l="pl.dhn">Dhahran</span><span class="y" data-l="r1.y">Aug 2026</span><span class="sk" aria-hidden="true">道</span><b data-l="r1.b">PhD in Computer Science</b><span class="sd" data-l="r1.s">King Fahd University of Petroleum &amp; Minerals · Software Engineering</span><span class="t hot" data-l="rd.now">Here now</span></div></li>
+        <li class="act"><span class="dot" aria-hidden="true"></span><div class="acth" data-r><span class="ak" aria-hidden="true">壱</span><span class="an mono"><i data-l="rd.a1">Act I</i></span><b data-l="pl.ryd">Riyadh</b><span class="kt" aria-hidden="true">リヤド</span><span class="ay mono">2021</span></div></li>
+        <li class="rs r"><span class="dot" aria-hidden="true"></span><div class="rsc" data-r><span class="hk" aria-hidden="true">済</span><span class="pl mono"><i data-l="rd.tale">Tale</i> · <i data-l="pl.ryd2">Riyadh</i></span><span class="y">2021</span><span class="sk" aria-hidden="true">始</span><b data-l="r7.b">High School Diploma</b><span class="sd" data-l="r7.s">Modern Institute of the Capital, Riyadh · 100 / 100</span><span class="t" data-l="t.study3">Study</span></div></li>
+        <li class="act"><span class="dot" aria-hidden="true"></span><div class="acth" data-r><span class="ak" aria-hidden="true">弐</span><span class="an mono"><i data-l="rd.a2">Act II</i></span><b data-l="pl.irb">Irbid</b><span class="kt" aria-hidden="true">イルビド</span><span class="ay mono">2021 — 2026</span></div></li>
+        <li class="rs l"><span class="dot" aria-hidden="true"></span><div class="rsc" data-r><span class="hk" aria-hidden="true">済</span><span class="pl mono"><i data-l="rd.tale">Tale</i> · <i data-l="pl.irb3">Irbid</i></span><span class="y">2021 — 26</span><span class="sk" aria-hidden="true">学</span><b data-l="r6.b">B.Sc. Software Engineering</b><span class="sd" data-l="r6.s">Jordan University of Science and Technology · GPA 3.95 / 4.2 · graduated</span><span class="t" data-l="t.study2">Study</span></div></li>
+        <li class="rs r"><span class="dot" aria-hidden="true"></span><div class="rsc" data-r><span class="hk" aria-hidden="true">済</span><span class="pl mono"><i data-l="rd.tale">Tale</i> · <i data-l="pl.jo">Jordan</i></span><span class="y" data-l="r4.y">May 2025</span><span class="sk" aria-hidden="true">戦</span><b data-l="r4.b">IEEE AI Agent Hackathon</b><span class="sd" data-l="r4.s">Jordan’s first university-level AI agent hackathon</span><span class="t" data-l="t.hack">Hackathon</span></div></li>
+        <li class="rs l"><span class="dot" aria-hidden="true"></span><div class="rsc" data-r><span class="hk" aria-hidden="true">済</span><span class="pl mono"><i data-l="rd.tale">Tale</i> · <i data-l="pl.jo2">Jordan</i></span><span class="y" data-l="r3.y">Jun 2025</span><span class="sk" aria-hidden="true">賞</span><b data-l="r3.b">IEEE Best Paper Contest</b><span class="sd" data-l="r3.s">EvalUI, top 5 in Jordan, qualified for the international round</span><span class="t hot" data-l="t.award">Award</span></div></li>
+        <li class="rs r"><span class="dot" aria-hidden="true"></span><div class="rsc" data-r><span class="hk" aria-hidden="true">済</span><span class="pl mono"><i data-l="rd.tale">Tale</i> · <i data-l="pl.irb2">Irbid</i></span><span class="y">2025</span><span class="sk" aria-hidden="true">導</span><b data-l="r5.b">Graduation project lead</b><span class="sd" data-l="r5.s">Sentient UI with a team of four · graded A+</span><span class="t" data-l="t.lead">Lead</span></div></li>
+        <li class="rs l"><span class="dot" aria-hidden="true"></span><div class="rsc" data-r><span class="hk" aria-hidden="true">済</span><span class="pl mono"><i data-l="rd.tale">Tale</i> · <i>IEEE Xplore</i></span><span class="y" data-l="r2.y">Dec 2025</span><span class="sk" aria-hidden="true">文</span><b data-l="r2.b">Two papers, EngiTek 2025</b><span class="sd" data-l="r2.s">Sentient UI and EvalUI, now on IEEE Xplore · see Research</span><span class="t hot" data-l="t.paper">Papers</span></div></li>
+        <li class="act"><span class="dot" aria-hidden="true"></span><div class="acth" data-r><span class="ak" aria-hidden="true">参</span><span class="an mono"><i data-l="rd.a3">Act III</i></span><b data-l="pl.dhn">Dhahran</b><span class="kt" aria-hidden="true">ダーラン</span><span class="ay mono">2026 —</span></div></li>
+        <li class="rs r now"><span class="dot" aria-hidden="true"></span><div class="rsc" data-r><span class="hk" aria-hidden="true">今</span><span class="pl mono"><i data-l="rd.tale">Tale</i> · <i data-l="pl.dhn2">Dhahran</i></span><span class="y" data-l="r1.y">Aug 2026</span><span class="sk" aria-hidden="true">道</span><b data-l="r1.b">PhD in Computer Science</b><span class="sd" data-l="r1.s">King Fahd University of Petroleum &amp; Minerals · Software Engineering</span><span class="t hot" data-l="rd.now">Here now</span></div></li>
       </ol>
-      <div class="rd-pack" data-r><span class="mono" data-l="rd.pack">Picked up along the road</span><b>n8n · UiPath · Cisco · OpenAI</b><span data-l="r8.s">n8n Essentials, Agentic Automation Developer Associate, Python Essentials 1, Modern AI, Discovering Entrepreneurship</span></div>
+      <p class="rd-end mono" data-r><span aria-hidden="true">〜</span> <i data-l="rd.end">The tale continues</i> <span aria-hidden="true">〜</span></p>
+      <div class="rd-pack" data-r><span class="pk" aria-hidden="true">技</span><span class="mono" data-l="rd.pack">Techniques learned on the road</span><b>n8n · UiPath · Cisco · OpenAI</b><span data-l="r8.s">n8n Essentials, Agentic Automation Developer Associate, Python Essentials 1, Modern AI, Discovering Entrepreneurship</span></div>
     </div>
   </section>
 
@@ -1780,7 +1807,7 @@ window.SamuraiAudio = function (ac) {
     'ars.3h': 'الويب', 'ars.3': 'React، Next.js، Node.js، Express، Tailwind، REST APIs',
     'ars.4h': 'البيانات', 'ars.4': 'PostgreSQL، MySQL، Supabase، Oracle، SQL Server',
     'ars.5h': 'الحِرفة', 'ars.5': 'Python، Java، C++، C#، SOLID، أنماط التصميم، الاختبار، مراجعة الكود، CI/CD، القيادة التقنية',
-    'rec.h': 'السجلّ', 'rec.p': 'الطريق حتى الآن، من الرياض إلى الظهران.',
+    'rec.h': 'السجلّ', 'rec.p': 'ثلاثة فصول، وطريق واحد. كل حكاية عليه، ما اكتمل منها وما زال يُكتب.',
     'r1.y': 'أغسطس 2026', 'r1.b': 'الدكتوراه في علوم الحاسب', 'r1.s': 'جامعة الملك فهد للبترول والمعادن · هندسة البرمجيات',
     'r2.y': 'ديسمبر 2025', 'r2.b': 'ورقتان بحثيتان في EngiTek 2025', 'r2.s': 'Sentient UI وEvalUI، منشورتان على IEEE Xplore · انظر قسم البحث',
     'r3.y': 'يونيو 2025', 'r3.b': 'مسابقة IEEE لأفضل ورقة بحثية', 'r3.s': 'EvalUI، ضمن أفضل خمس أوراق في الأردن، وتأهّلت للمرحلة الدولية',
@@ -1789,7 +1816,7 @@ window.SamuraiAudio = function (ac) {
     'r6.b': 'بكالوريوس هندسة البرمجيات', 'r6.s': 'جامعة العلوم والتكنولوجيا الأردنية · المعدل 3.95 من 4.2 · خرّيج',
     'r7.b': 'شهادة الثانوية العامة', 'r7.s': 'معهد العاصمة النموذجي، الرياض · 100 من 100',
     'r8.y': 'شهادات', 'r8.s': 'n8n Essentials، وUiPath Agentic Automation Developer Associate، وPython Essentials 1، وModern AI، وDiscovering Entrepreneurship',
-    't.study': 'دراسة', 't.study2': 'دراسة', 't.study3': 'دراسة', 't.paper': 'أبحاث', 't.award': 'جائزة', 't.hack': 'هاكاثون', 't.lead': 'قيادة', 't.cert': 'شهادة', 'pl.ryd': 'الرياض', 'pl.irb': 'إربد', 'pl.irb2': 'إربد', 'pl.jo': 'الأردن', 'pl.jo2': 'الأردن', 'pl.dhn': 'الظهران', 'rd.now': 'هنا الآن', 'rd.pack': 'ما حملته على الطريق',
+    't.study': 'دراسة', 't.study2': 'دراسة', 't.study3': 'دراسة', 't.paper': 'أبحاث', 't.award': 'جائزة', 't.hack': 'هاكاثون', 't.lead': 'قيادة', 't.cert': 'شهادة', 'pl.ryd': 'الرياض', 'pl.irb': 'إربد', 'pl.irb2': 'إربد', 'pl.jo': 'الأردن', 'pl.jo2': 'الأردن', 'pl.dhn': 'الظهران', 'rd.now': 'هنا الآن', 'rd.pack': 'مهارات اكتسبتها على الطريق', 'rd.tale': 'حكاية', 'rd.a1': 'الفصل الأول', 'rd.a2': 'الفصل الثاني', 'rd.a3': 'الفصل الثالث', 'rd.end': 'والحكاية مستمرة', 'pl.ryd2': 'الرياض', 'pl.irb3': 'إربد', 'pl.dhn2': 'الظهران',
     'hk.l': '(هايكو)', 'hk.1': 'الريحُ تمشّطُ العشبَ الطويل؛', 'hk.2': 'يُستلُّ نصلٌ بلا صوت.', 'hk.3': 'فتخضرّ الاختبارات كلّها.', 'hk.c': 'كُتبت عند الغسق · الظهران',
     'ft.pre': 'النصل مسلول، والدور عليك.',
     'ft.big': 'لنتحدّث<span class="dot">.</span>', 'ft.big2': 'لنتحدّث<span class="dot">.</span>',
@@ -2370,7 +2397,7 @@ window.SamuraiAudio = function (ac) {
     const road = $('road');
     if (road) {
       const svg = road.querySelector('.rd-svg'), bg = road.querySelector('.rd-bg'), ink = road.querySelector('.rd-ink'), walk = road.querySelector('.rd-walk');
-      const sts = [...road.querySelectorAll('.rs')];
+      const sts = [...road.querySelectorAll('.rs, .act')], mtn = road.querySelector('.rd-mtn');
       let len = 1, marks = [], last = -1;
       const layout = () => {
         const R = road.getBoundingClientRect(), W = R.width, rtl = document.documentElement.dir === 'rtl', narrow = W < 760 - 40;
@@ -2381,6 +2408,18 @@ window.SamuraiAudio = function (ac) {
         for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], dy = y1 - y0, sw = (i % 2 ? 1 : -1) * amp;
           d += ` C${(x0 + sw).toFixed(1)} ${(y0 + dy * .4).toFixed(1)} ${(x1 + sw).toFixed(1)} ${(y1 - dy * .4).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`; }
         svg.setAttribute('viewBox', `0 0 ${W.toFixed(0)} ${R.height.toFixed(0)}`);
+        // sumi-e ridges behind each act: three layers, fainter as they recede
+        let rnd = 11; const rr = () => (rnd = (rnd * 16807) % 2147483647) / 2147483647;
+        const hk = narrow ? .5 : 1;
+        mtn.innerHTML = [...road.querySelectorAll('.act')].map(a => {
+          const ar = a.getBoundingClientRect(), base = ar.top - R.top + ar.height * .62;
+          return [[.06, 130 * hk, .9], [.09, 88 * hk, .6], [.13, 50 * hk, .35]].map(([op, hgt, f]) => {
+            let d = `M0 ${base}`; const n = 9;
+            for (let i = 0; i <= n; i++) { const x = W * i / n, y = base - hgt * (.35 + .65 * rr()) * (1 - Math.abs(i / n - .5) * f);
+              d += ` Q${(x - W / n / 2).toFixed(0)} ${(y - hgt * .25 * rr()).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)}`; }
+            return `<path d="${d} L${W} ${base} L0 ${base}Z" opacity="${op}" mask="url(#rdMask)"/>`;
+          }).join('');
+        }).join('');
         bg.setAttribute('d', d); ink.setAttribute('d', d);
         len = ink.getTotalLength() || 1; ink.style.strokeDasharray = len; marks = [];
         // the length along the road at which each station is reached
