@@ -291,6 +291,50 @@ html[lang="ar"] .mq span .o { -webkit-text-stroke: 0; color: color-mix(in srgb, 
 .rr span { color: var(--mid); font-size: .92rem; }
 .rr .t { justify-self: end; font-family: var(--f-mono); font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--hair); color: var(--mid); white-space: nowrap; }
 .rr .t.hot { border-color: var(--red); color: var(--red); }
+/* ── Record as a journey road: an ink trail winds through the stations and fills as you walk it ── */
+.road { position: relative; --cx: 50%; padding: clamp(20px, 4vh, 40px) 0 0; border-top: 1px solid var(--ink); }
+.rd-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.rd-bg { fill: none; stroke: var(--hair); stroke-width: 2; stroke-dasharray: 2 9; stroke-linecap: round; }
+.rd-ink { fill: none; stroke: var(--red); stroke-width: 2.5; stroke-linecap: round; }
+.rd-walk { position: absolute; left: 0; top: 0; z-index: 3; width: 34px; height: 34px; margin: -17px 0 0 -17px; display: grid; place-items: center; border-radius: 4px 2px 5px 3px; background: var(--red); color: #f6efe3; font: 900 1rem/1 var(--f-jp); box-shadow: inset 0 0 0 2px var(--red), inset 0 0 0 3.2px rgba(246,239,227,.85), 0 6px 16px -6px rgba(140,10,20,.6); will-change: transform; transition: opacity .3s !important; }
+.rd-list { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(26px, 5vh, 54px); }
+.rs { position: relative; width: calc(50% - 56px); }
+.rs:nth-child(even) { margin-inline-start: auto; }
+.rs .dot { position: absolute; top: 34px; inset-inline-end: -63px; width: 14px; height: 14px; border-radius: 50%; background: var(--white); border: 2px solid var(--mid); transition: border-color .4s, background .4s, transform .4s; z-index: 2; }
+.rs:nth-child(even) .dot { inset-inline-end: auto; inset-inline-start: -63px; }
+.rs.reached .dot { border-color: var(--red); background: var(--red); transform: scale(1.15); }
+.rs.now .dot { box-shadow: 0 0 0 6px var(--red-soft); }
+.rsc { position: relative; display: grid; gap: 6px; padding: 22px 24px; border: 1px solid var(--hair); background: color-mix(in srgb, var(--white) 86%, transparent); transition: border-color .4s; overflow: hidden; }
+.rs.reached .rsc { border-color: color-mix(in srgb, var(--red) 35%, var(--hair)); }
+.rs:nth-child(odd) .rsc { text-align: end; justify-items: end; }
+.rs:nth-child(odd) .rsc .t { justify-self: end; }
+.rsc .pl { color: var(--red); font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; }
+.rsc .y { font-weight: 800; font-stretch: 125%; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: .95; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.rsc b { font-weight: 700; font-stretch: 108%; font-size: clamp(1rem, 1.3vw, 1.18rem); letter-spacing: -.015em; margin-top: 4px; }
+.rsc .sd { color: var(--mid); font-size: .92rem; max-width: 44ch; }
+.rsc .t { justify-self: start; margin-top: 6px; font-family: var(--f-mono); font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--hair); color: var(--mid); }
+.rsc .t.hot { border-color: var(--red); color: var(--red); }
+.rsc .sk { position: absolute; z-index: -1; top: 50%; transform: translateY(-50%); inset-inline-start: 10px; font: 900 clamp(5rem, 8vw, 7rem)/1 var(--f-jp); color: var(--red); opacity: .07; transition: opacity .5s; }
+.rs:nth-child(even) .rsc .sk { inset-inline-start: auto; inset-inline-end: 10px; }
+.rs.reached .rsc .sk { opacity: .13; }
+.rs.now .rsc { border-color: var(--red); }
+html[lang="ar"] .rsc b { font-family: var(--f-ar-d); font-stretch: normal; letter-spacing: 0; }
+html[lang="ar"] .rsc .pl, html[lang="ar"] .rsc .t { letter-spacing: 0; }
+.rd-pack { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 18px; margin-top: clamp(40px, 7vh, 70px); padding-top: 18px; border-top: 1px dashed var(--hair); align-items: baseline; }
+.rd-pack .mono { grid-row: span 2; color: var(--red); font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; }
+.rd-pack b { font-weight: 700; } .rd-pack span:last-child { color: var(--mid); font-size: .9rem; }
+@media (max-width: 760px) {
+  .road { --cx: 14px; }
+  .rs, .rs:nth-child(even) { width: auto; margin-inline-start: 40px; }
+  .rs .dot, .rs:nth-child(even) .dot { inset-inline-end: auto; inset-inline-start: -33px; top: 30px; }
+  .rs:nth-child(odd) .rsc { text-align: start; justify-items: start; }
+  .rs:nth-child(odd) .rsc .t { justify-self: start; }
+  .rs:nth-child(odd) .rsc .sk { inset-inline-start: auto; inset-inline-end: 10px; }
+  .rsc { padding: 18px; }
+  .rd-pack { grid-template-columns: minmax(0, 1fr); } .rd-pack .mono { grid-row: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .rd-walk { display: none; } }
+
 @media (max-width: 899px) { .rr { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; } .rr .y { grid-column: 1; } .rr .t { grid-row: 1; grid-column: 2; } .rr b, .rr span { grid-column: 1 / 3; } }
 
 /* ── footer ── */
@@ -1045,6 +1089,37 @@ html[dir="rtl"] .fan .sense.travel.walk .string path { animation-direction: reve
 html[dir="rtl"] .fan .sense::after { right: auto; left: -4px; }
 .fan .sense:hover .string path { opacity: .9; }
 .fan .sense:hover .tip { color: var(--ink); }
+
+/* ── The Scrolls as a screening: a row of video posters; the chosen one opens below with its notes ── */
+.scl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: clamp(18px, 2.4vw, 32px); border-top: 0 !important; padding-top: 6px; }
+.scl .scr { border: 0 !important; }
+.scl .scr > button { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 14px !important; padding: 0 !important; text-align: start; }
+.scl .scr > button::before { display: none; }
+.scl .pf { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #121214; color: #f6ebe8; isolation: isolate; box-shadow: 0 0 0 1px var(--hair); }
+.scl .pf::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(10,10,12,.15), rgba(10,10,12,.55)); }
+.scl .pf::after { content: ""; position: absolute; left: -10%; right: -10%; top: 62%; z-index: 2; height: 1px; background: rgba(246,235,232,.32); transform: rotate(-14deg); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.scl .pf img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15) brightness(.9); transform: scale(1.04); transition: filter .6s, transform .9s cubic-bezier(.2,.8,.2,1); }
+.scl .pk { position: absolute; z-index: 2; inset-inline-end: 4%; bottom: -10%; font: 900 clamp(5rem, 8vw, 7rem)/1 var(--f-jp); color: var(--red); text-shadow: 0 8px 30px rgba(0,0,0,.45); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.scl .pn, .scl .pkind { position: absolute; z-index: 2; top: 12px; font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(246,235,232,.8); }
+.scl .pn { inset-inline-start: 14px; } .scl .pkind { inset-inline-end: 14px; }
+.scl .pplay { position: absolute; z-index: 3; inset-inline-start: 14px; bottom: 14px; width: 42px; height: 42px; border-radius: 50%; background: var(--red); display: grid; place-items: center; transform: scale(.8); opacity: 0; transition: transform .35s, opacity .35s; }
+.scl .pplay svg { width: 14px; margin-inline-start: 3px; }
+.scl .scr > button:hover .pf img, .scl .scr.open .pf img { filter: grayscale(.15) contrast(1.05); transform: scale(1.08); }
+.scl .scr > button:hover .pk, .scl .scr.open .pk { transform: translateY(-6px) rotate(-6deg); }
+.scl .scr > button:hover .pf::after, .scl .scr.open .pf::after { transform: rotate(-14deg) translateX(4%); }
+.scl .scr > button:hover .pplay, .scl .scr.open .pplay, .scl .scr > button:focus-visible .pplay { opacity: 1; transform: none; }
+.scl .scr.open .pf { box-shadow: 0 0 0 2px var(--red); }
+.scl .st { font-size: clamp(1rem, 1.3vw, 1.15rem) !important; }
+.scl .scr > button:hover .st, .scl .scr.open .st { color: var(--red); }
+html[dir="rtl"] .scl .pf::after { transform: rotate(14deg); }
+.scd { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s cubic-bezier(.7,0,.2,1); }
+.scd.on { grid-template-rows: 1fr; }
+.scd > .sci { overflow: hidden; min-height: 0; margin-top: clamp(26px, 4vh, 40px); padding-top: clamp(22px, 3vh, 32px) !important; border-top: 1px solid var(--ink); grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) !important; }
+.scn .sct { margin: 0 0 18px; font-weight: 700; font-stretch: 108%; font-size: clamp(1.15rem, 1.6vw, 1.4rem); letter-spacing: -.015em; line-height: 1.2; }
+.scn .sct small { display: block; margin-top: 8px; font-size: .62rem; color: var(--mid); font-weight: 400; }
+html[lang="ar"] .scn .sct { font-family: var(--f-ar-d); font-stretch: normal; letter-spacing: 0; line-height: 1.5; }
+@media (max-width: 900px) { .scd > .sci { grid-template-columns: minmax(0, 1fr) !important; } }
+@media (prefers-reduced-motion: reduce) { .scd, .scl .pf img, .scl .pk { transition: none; } }
 </style>
 
 </head>
@@ -1179,6 +1254,7 @@ html[dir="rtl"] .fan .sense::after { right: auto; left: -4px; }
   <section class="sec wrap" id="scrolls" aria-labelledby="hsc">
     <div class="shead" style="padding:0"><h2 id="hsc" data-r><span data-l="sc.h">The Scrolls</span><sup id="scCount"></sup></h2><p data-r style="--dl:.1s" data-l="sc.p">Lectures and talks I return to. Not a list of what I watched, but what I carried away from them.</p></div>
     <ol class="scl" id="scList"></ol>
+    <div class="scd" id="scDetail" aria-live="polite"></div>
   </section>
 
 <section class="intl" id="interlude" aria-label="Interlude">
@@ -1241,16 +1317,20 @@ html[dir="rtl"] .fan .sense::after { right: auto; left: -4px; }
   </section>
 
   <section class="sec wrap" id="record" aria-labelledby="hr">
-    <div class="shead" style="padding:0"><h2 id="hr" data-r data-l="rec.h">Record</h2><p data-r style="--dl:.1s" data-l="rec.p">Study, papers, and the occasional trophy.</p></div>
-    <div class="rec">
-      <div class="rr" data-r><span class="y" data-l="r1.y">Aug 2026</span><b data-l="r1.b">PhD in Computer Science</b><span data-l="r1.s">King Fahd University of Petroleum &amp; Minerals · Software Engineering</span><span class="t hot" data-l="t.study">Study</span></div>
-      <div class="rr" data-r><span class="y" data-l="r2.y">Dec 2025</span><b data-l="r2.b">Two papers, EngiTek 2025</b><span data-l="r2.s">Sentient UI and EvalUI, now on IEEE Xplore · see Research</span><span class="t hot" data-l="t.paper">Papers</span></div>
-      <div class="rr" data-r><span class="y" data-l="r3.y">Jun 2025</span><b data-l="r3.b">IEEE Best Paper Contest</b><span data-l="r3.s">EvalUI, top 5 in Jordan, qualified for the international round</span><span class="t hot" data-l="t.award">Award</span></div>
-      <div class="rr" data-r><span class="y" data-l="r4.y">May 2025</span><b data-l="r4.b">IEEE AI Agent Hackathon</b><span data-l="r4.s">Jordan’s first university-level AI agent hackathon</span><span class="t" data-l="t.hack">Hackathon</span></div>
-      <div class="rr" data-r><span class="y">2025</span><b data-l="r5.b">Graduation project lead</b><span data-l="r5.s">Sentient UI with a team of four · graded A+</span><span class="t" data-l="t.lead">Lead</span></div>
-      <div class="rr" data-r><span class="y">2021 — 26</span><b data-l="r6.b">B.Sc. Software Engineering</b><span data-l="r6.s">Jordan University of Science and Technology · GPA 3.95 / 4.2 · graduated</span><span class="t" data-l="t.study2">Study</span></div>
-      <div class="rr" data-r><span class="y">2021</span><b data-l="r7.b">High School Diploma</b><span data-l="r7.s">Modern Institute of the Capital, Riyadh · 100 / 100</span><span class="t" data-l="t.study3">Study</span></div>
-      <div class="rr" data-r><span class="y" data-l="r8.y">Certified</span><b>n8n · UiPath · Cisco · OpenAI</b><span data-l="r8.s">n8n Essentials, Agentic Automation Developer Associate, Python Essentials 1, Modern AI, Discovering Entrepreneurship</span><span class="t" data-l="t.cert">Cert</span></div>
+    <div class="shead" style="padding:0"><h2 id="hr" data-r data-l="rec.h">Record</h2><p data-r style="--dl:.1s" data-l="rec.p">The road so far, from Riyadh to Dhahran.</p></div>
+    <div class="road" id="road">
+      <svg class="rd-svg" aria-hidden="true"><path class="rd-bg"/><path class="rd-ink"/></svg>
+      <span class="rd-walk" aria-hidden="true">歩</span>
+      <ol class="rd-list">
+        <li class="rs"><span class="dot" aria-hidden="true"></span><div class="rsc" data-r><span class="pl mono" data-l="pl.ryd">Riyadh</span><span class="y">2021</span><span class="sk" aria-hidden="true">始</span><b data-l="r7.b">High School Diploma</b><span class="sd" data-l="r7.s">Modern Institute of the Capital, Riyadh · 100 / 100</span><span class="t" data-l="t.study3">Study</span></div></li>
+        <li class="rs"><span class="dot" aria-hidden="true"></span><div class="rsc" data-r><span class="pl mono" data-l="pl.irb">Irbid</span><span class="y">2021 — 26</span><span class="sk" aria-hidden="true">学</span><b data-l="r6.b">B.Sc. Software Engineering</b><span class="sd" data-l="r6.s">Jordan University of Science and Technology · GPA 3.95 / 4.2 · graduated</span><span class="t" data-l="t.study2">Study</span></div></li>
+        <li class="rs"><span class="dot" aria-hidden="true"></span><div class="rsc" data-r><span class="pl mono" data-l="pl.jo">Jordan</span><span class="y" data-l="r4.y">May 2025</span><span class="sk" aria-hidden="true">戦</span><b data-l="r4.b">IEEE AI Agent Hackathon</b><span class="sd" data-l="r4.s">Jordan’s first university-level AI agent hackathon</span><span class="t" data-l="t.hack">Hackathon</span></div></li>
+        <li class="rs"><span class="dot" aria-hidden="true"></span><div class="rsc" data-r><span class="pl mono" data-l="pl.jo2">Jordan</span><span class="y" data-l="r3.y">Jun 2025</span><span class="sk" aria-hidden="true">賞</span><b data-l="r3.b">IEEE Best Paper Contest</b><span class="sd" data-l="r3.s">EvalUI, top 5 in Jordan, qualified for the international round</span><span class="t hot" data-l="t.award">Award</span></div></li>
+        <li class="rs"><span class="dot" aria-hidden="true"></span><div class="rsc" data-r><span class="pl mono" data-l="pl.irb2">Irbid</span><span class="y">2025</span><span class="sk" aria-hidden="true">導</span><b data-l="r5.b">Graduation project lead</b><span class="sd" data-l="r5.s">Sentient UI with a team of four · graded A+</span><span class="t" data-l="t.lead">Lead</span></div></li>
+        <li class="rs"><span class="dot" aria-hidden="true"></span><div class="rsc" data-r><span class="pl mono">IEEE Xplore</span><span class="y" data-l="r2.y">Dec 2025</span><span class="sk" aria-hidden="true">文</span><b data-l="r2.b">Two papers, EngiTek 2025</b><span class="sd" data-l="r2.s">Sentient UI and EvalUI, now on IEEE Xplore · see Research</span><span class="t hot" data-l="t.paper">Papers</span></div></li>
+        <li class="rs now"><span class="dot" aria-hidden="true"></span><div class="rsc" data-r><span class="pl mono" data-l="pl.dhn">Dhahran</span><span class="y" data-l="r1.y">Aug 2026</span><span class="sk" aria-hidden="true">道</span><b data-l="r1.b">PhD in Computer Science</b><span class="sd" data-l="r1.s">King Fahd University of Petroleum &amp; Minerals · Software Engineering</span><span class="t hot" data-l="rd.now">Here now</span></div></li>
+      </ol>
+      <div class="rd-pack" data-r><span class="mono" data-l="rd.pack">Picked up along the road</span><b>n8n · UiPath · Cisco · OpenAI</b><span data-l="r8.s">n8n Essentials, Agentic Automation Developer Associate, Python Essentials 1, Modern AI, Discovering Entrepreneurship</span></div>
     </div>
   </section>
 
@@ -1699,7 +1779,7 @@ window.SamuraiAudio = function (ac) {
     'ars.3h': 'الويب', 'ars.3': 'React، Next.js، Node.js، Express، Tailwind، REST APIs',
     'ars.4h': 'البيانات', 'ars.4': 'PostgreSQL، MySQL، Supabase، Oracle، SQL Server',
     'ars.5h': 'الحِرفة', 'ars.5': 'Python، Java، C++، C#، SOLID، أنماط التصميم، الاختبار، مراجعة الكود، CI/CD، القيادة التقنية',
-    'rec.h': 'السجلّ', 'rec.p': 'الدراسة، والأبحاث المنشورة، وبعض الجوائز.',
+    'rec.h': 'السجلّ', 'rec.p': 'الطريق حتى الآن، من الرياض إلى الظهران.',
     'r1.y': 'أغسطس 2026', 'r1.b': 'الدكتوراه في علوم الحاسب', 'r1.s': 'جامعة الملك فهد للبترول والمعادن · هندسة البرمجيات',
     'r2.y': 'ديسمبر 2025', 'r2.b': 'ورقتان بحثيتان في EngiTek 2025', 'r2.s': 'Sentient UI وEvalUI، منشورتان على IEEE Xplore · انظر قسم البحث',
     'r3.y': 'يونيو 2025', 'r3.b': 'مسابقة IEEE لأفضل ورقة بحثية', 'r3.s': 'EvalUI، ضمن أفضل خمس أوراق في الأردن، وتأهّلت للمرحلة الدولية',
@@ -1708,7 +1788,7 @@ window.SamuraiAudio = function (ac) {
     'r6.b': 'بكالوريوس هندسة البرمجيات', 'r6.s': 'جامعة العلوم والتكنولوجيا الأردنية · المعدل 3.95 من 4.2 · خرّيج',
     'r7.b': 'شهادة الثانوية العامة', 'r7.s': 'معهد العاصمة النموذجي، الرياض · 100 من 100',
     'r8.y': 'شهادات', 'r8.s': 'n8n Essentials، وUiPath Agentic Automation Developer Associate، وPython Essentials 1، وModern AI، وDiscovering Entrepreneurship',
-    't.study': 'دراسة', 't.study2': 'دراسة', 't.study3': 'دراسة', 't.paper': 'أبحاث', 't.award': 'جائزة', 't.hack': 'هاكاثون', 't.lead': 'قيادة', 't.cert': 'شهادة',
+    't.study': 'دراسة', 't.study2': 'دراسة', 't.study3': 'دراسة', 't.paper': 'أبحاث', 't.award': 'جائزة', 't.hack': 'هاكاثون', 't.lead': 'قيادة', 't.cert': 'شهادة', 'pl.ryd': 'الرياض', 'pl.irb': 'إربد', 'pl.irb2': 'إربد', 'pl.jo': 'الأردن', 'pl.jo2': 'الأردن', 'pl.dhn': 'الظهران', 'rd.now': 'هنا الآن', 'rd.pack': 'ما حملته على الطريق',
     'hk.l': '(هايكو)', 'hk.1': 'الريحُ تمشّطُ العشبَ الطويل؛', 'hk.2': 'يُستلُّ نصلٌ بلا صوت.', 'hk.3': 'فتخضرّ الاختبارات كلّها.', 'hk.c': 'كُتبت عند الغسق · الظهران',
     'ft.pre': 'النصل مسلول، والدور عليك.',
     'ft.big': 'لنتحدّث<span class="dot">.</span>', 'ft.big2': 'لنتحدّث<span class="dot">.</span>',
@@ -2099,19 +2179,29 @@ window.SamuraiAudio = function (ac) {
       setTimeout(() => { tb.classList.remove('walk'); press(tb); }, reduce ? 0 : 520); }
   }
   const scList = $('scList');
+  let scOpen = null;
   function renderScrolls() {
     if (!scList) return;
     const ar = LANG === 'ar', pick = o => (o && (o[LANG] || o.en)) || '';
     const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const openId = scList.querySelector('.scr.open')?.dataset.id;
-    scList.innerHTML = SCROLLS.map((x, i) => { const notes = x.notes[LANG] && x.notes[LANG].length ? x.notes[LANG] : x.notes.en, o = x.id === openId; return `
+    scList.innerHTML = SCROLLS.map((x, i) => { const o = x.id === scOpen; return `
       <li class="scr${o ? ' open' : ''}" data-id="${esc(x.id)}">
-        <button aria-expanded="${o}" data-cur="${ar ? 'افتح' : 'Open'}" data-cur-ar="افتح">
-          <span class="sn mono">${String(i + 1).padStart(2, '0')}</span>
-          <span class="st">${esc(pick(x.title))}<small class="mono">${esc(pick(x.speaker))} · ${esc(pick(x.kind))}</small></span>
-          <span class="sk" aria-hidden="true">${esc(x.kanji)}</span>
+        <button aria-expanded="${o}" aria-controls="scDetail" data-cur="${ar ? 'افتح' : 'Open'}" data-cur-ar="افتح">
+          <span class="pf" aria-hidden="true">
+            <img alt="" loading="lazy" decoding="async" src="https://i.ytimg.com/vi/${esc(x.id)}/hqdefault.jpg" onerror="this.remove()">
+            <span class="pk">${esc(x.kanji)}</span>
+            <span class="pn mono">No. ${String(i + 1).padStart(2, '0')}</span>
+            <span class="pkind mono">${esc(pick(x.kind))}</span>
+            <span class="pplay"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 3l15 9-15 9z"/></svg></span>
+          </span>
+          <span class="st">${esc(pick(x.title))}<small class="mono">${esc(pick(x.speaker))}</small></span>
         </button>
-        <div class="scb"><div><div class="sci">
+      </li>`; }).join('');
+    const x = SCROLLS.find(s => s.id === scOpen), det = $('scDetail');
+    if (!x) { det.innerHTML = ''; det.classList.remove('on'); }
+    else {
+      const notes = x.notes[LANG] && x.notes[LANG].length ? x.notes[LANG] : x.notes.en;
+      det.innerHTML = `<div class="sci">
           <div class="scp">
             <img alt="" loading="lazy" src="https://i.ytimg.com/vi/${esc(x.id)}/hqdefault.jpg" onerror="this.remove()">
             <span class="big" aria-hidden="true">${esc(x.kanji)}</span>
@@ -2119,29 +2209,30 @@ window.SamuraiAudio = function (ac) {
             <button class="go" data-play="${esc(x.id)}" aria-label="${ar ? 'تشغيل' : 'Play'}" data-cur="${ar ? 'شغّل' : 'Play'}" data-cur-ar="شغّل"><span><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 3l15 9-15 9z"/></svg></span></button>
           </div>
           <div class="scn">
+            <p class="sct">${esc(pick(x.title))}<small class="mono">${esc(pick(x.speaker))} · ${esc(pick(x.kind))}</small></p>
             <h3>${ar ? 'ما حملتُه منها' : 'What I carried away'}</h3>
             <ol>${notes.map(n => `<li>${esc(n)}</li>`).join('')}</ol>
             ${(x.refs || []).map(r => `<figure><blockquote>${esc(r.text)}</blockquote><figcaption>${esc(r.src)}</figcaption></figure>`).join('')}
             <a class="yt mono" href="https://www.youtube.com/watch?v=${esc(x.id)}" target="_blank" rel="noopener">${ar ? 'شاهد على يوتيوب ↖' : 'Watch on YouTube ↗'}</a>
           </div>
-        </div></div></div>
-      </li>`; }).join('');
+        </div>`;
+      det.classList.add('on');
+    }
     $('scCount').textContent = String(SCROLLS.length).padStart(2, '0');
   }
   renderScrolls();
+  const scDet = $('scDetail');
+  if (scDet) scDet.addEventListener('click', e => {
+    const play = e.target.closest('[data-play]'); if (!play) return;
+    const box = play.parentElement, f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(play.dataset.play)}?autoplay=1&rel=0`;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = 'YouTube video';
+    box.innerHTML = ''; box.appendChild(f);
+  });
   if (scList) scList.addEventListener('click', e => {
-    const play = e.target.closest('[data-play]');
-    if (play) {
-      const box = play.parentElement, f = document.createElement('iframe');
-      f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(play.dataset.play)}?autoplay=1&rel=0`;
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = 'YouTube video';
-      box.innerHTML = ''; box.appendChild(f); return;
-    }
     const head = e.target.closest('.scr > button'); if (!head) return;
-    const row = head.parentElement, was = row.classList.contains('open'), hadPlayer = !!scList.querySelector('iframe');
-    scList.querySelectorAll('.scr.open').forEach(r => { r.classList.remove('open'); r.querySelector('button').setAttribute('aria-expanded', 'false'); });
-    if (!was) { row.classList.add('open'); head.setAttribute('aria-expanded', 'true'); }
-    if (hadPlayer) renderScrolls();
+    const id = head.parentElement.dataset.id; scOpen = scOpen === id ? null : id; renderScrolls();
+    if (scOpen) setTimeout(() => { const r = scDet.getBoundingClientRect(); if (r.top > innerHeight * .7) scrollBy({ top: r.top - innerHeight * .25, behavior: reduce ? 'auto' : 'smooth' }); }, 60);
     setTimeout(() => { try { measurePin(); measureStops(); } catch (_) {} }, 650);
   });
   const notesList = $('notesList'), npv = $('npv');
@@ -2233,6 +2324,47 @@ window.SamuraiAudio = function (ac) {
   }
 
   // ───────── wind, leaves, grass ─────────
+
+  // ───────── Record: draw the road through the stations; ink and the 歩 seal follow the reader ─────────
+  {
+    const road = $('road');
+    if (road) {
+      const svg = road.querySelector('.rd-svg'), bg = road.querySelector('.rd-bg'), ink = road.querySelector('.rd-ink'), walk = road.querySelector('.rd-walk');
+      const sts = [...road.querySelectorAll('.rs')];
+      let len = 1, marks = [], last = -1;
+      const layout = () => {
+        const R = road.getBoundingClientRect(), W = R.width, rtl = document.documentElement.dir === 'rtl', narrow = W < 760 - 40;
+        const cx0 = narrow ? 14 : W / 2, cx = rtl ? W - cx0 : cx0, amp = narrow ? 9 : Math.min(70, W * .06);
+        const pts = sts.map(li => { const d = li.querySelector('.dot').getBoundingClientRect(); return [d.left + d.width / 2 - R.left, d.top + d.height / 2 - R.top]; });
+        if (!pts.length) return;
+        let d = `M${cx} 0 L${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+        for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], dy = y1 - y0, sw = (i % 2 ? 1 : -1) * amp;
+          d += ` C${(x0 + sw).toFixed(1)} ${(y0 + dy * .4).toFixed(1)} ${(x1 + sw).toFixed(1)} ${(y1 - dy * .4).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`; }
+        svg.setAttribute('viewBox', `0 0 ${W.toFixed(0)} ${R.height.toFixed(0)}`);
+        bg.setAttribute('d', d); ink.setAttribute('d', d);
+        len = ink.getTotalLength() || 1; ink.style.strokeDasharray = len; marks = [];
+        // the length along the road at which each station is reached
+        let acc = 0, prev = ink.getPointAtLength(0); const step = len / 400; let si = 0;
+        for (let l = 0; l <= len && si < pts.length; l += step) { const p = ink.getPointAtLength(l); if (p.y >= pts[si][1] - 1) { marks.push(l); si++; } }
+        while (marks.length < pts.length) marks.push(len);
+        tick(true);
+      };
+      const tick = force => {
+        const R = road.getBoundingClientRect(), line = innerHeight * .55, k = Math.max(0, Math.min(1, (line - R.top) / (R.height || 1)));
+        if (!force && Math.abs(k - last) < .0005) return; last = k;
+        const L = len * k; ink.style.strokeDashoffset = (len - L).toFixed(1);
+        const p = ink.getPointAtLength(Math.max(.1, L)); walk.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) rotate(-6deg)`;
+        walk.style.opacity = k > 0 && k < 1 ? 1 : k >= 1 ? 1 : 0;
+        sts.forEach((li, i) => li.classList.toggle('reached', L >= marks[i] - 2));
+      };
+      addEventListener('scroll', () => tick(), { passive: true });
+      addEventListener('resize', () => requestAnimationFrame(layout));
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+      new ResizeObserver(() => requestAnimationFrame(layout)).observe(road);
+      window.__roadLayout = layout;
+      layout();
+    }
+  }
   const windC = $('wind'), wc = windC.getContext('2d');
   const hero = document.querySelector('.hero');
   let WV = 0, WH = 0, DPR = 1, wind = .6, gust = 0;
@@ -2672,7 +2804,7 @@ window.SamuraiAudio = function (ac) {
     $('ktip').textContent = U.ktip; $('travelTip').textContent = U.travel; $('copytag').textContent = U.copy; curR.textContent = U.open;
     $('soundl').textContent = soundOn ? U.sndOn : U.sndOff; $('cineTip').textContent = U.cine; $('cine').setAttribute('aria-label', U.cine);
     $('langK').textContent = LANG === 'ar' ? 'En' : 'ع'; $('langTip').textContent = U.lang; $('lang').setAttribute('aria-label', U.langAria);
-    clock(); renderNotes(); renderScrolls();
+    clock(); renderNotes(); renderScrolls(); if (window.__roadLayout) requestAnimationFrame(window.__roadLayout);
     if (duelEl && !duelEl.hidden) renderDuel();
     if (save) {
       try { localStorage.setItem('aya-lang', LANG); } catch (_) {}
