@@ -1173,6 +1173,12 @@ html[lang="ar"] .scn .sct { font-family: var(--f-ar-d); font-stretch: normal; le
 
 /* Record's stroke is one solid line: rough at the edges, never split into strands */
 .emk-ink .dry, .emk-tip .dry { filter: url(#bkEdge) !important; }
+
+/* Blood Moon: the page is dark, so the 構 seal is stamped in red, and in paper when open */
+.cinema .kamae { color: #f6efe6; }
+.cinema .kamae::before { background: #c8102e; }
+.cinema.fan-open .kamae { color: #9e0b1e; }
+.cinema.fan-open .kamae::before { background: #f2e6e2; }
 </style>
 
 </head>
