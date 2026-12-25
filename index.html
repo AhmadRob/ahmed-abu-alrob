@@ -639,62 +639,7 @@ html[dir="rtl"].js .sec h2[data-r].in::after { animation-name: h2bladeR; }
 .re-facts dt { color: var(--mid); padding-top: 3px; }
 .re-facts dd { margin: 0; font-size: .95rem; }
 
-/* ── Notes: an editorial index, in the same language as Research ── */
-.notes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
-.note { border-bottom: 1px solid var(--hair); }
-.js .note { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform 1s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--j) * .12s); }
-.js .note.in { opacity: 1; transform: none; }
-.note > a { position: relative; display: grid; grid-template-columns: 56px minmax(150px, .8fr) minmax(0, 2.2fr) minmax(110px, auto) 92px; gap: 24px; align-items: start; padding: clamp(28px, 4vh, 42px) 0; color: inherit; text-decoration: none; }
-.note > a::before { content: ""; position: absolute; inset: 0 -14px; background: var(--red-soft); transform: scaleY(0); transform-origin: bottom; transition: transform .5s cubic-bezier(.7,0,.2,1); z-index: -1; }
-.note > a:hover::before, .note > a:focus-visible::before { transform: scaleY(1); transform-origin: top; }
-.note > a:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
-.note .nn { color: var(--red); padding-top: 10px; }
-.note .nc { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; font-weight: 800; font-stretch: 125%; font-size: clamp(1.5rem, 2.6vw, 2.4rem); line-height: 1; letter-spacing: -.03em; white-space: nowrap; }
-.note .nc em { font-style: normal; font-weight: 500; font-stretch: normal; font-size: .6rem; padding: 4px 8px; border-radius: 999px; color: #fff; background: var(--red); letter-spacing: .12em; }
-.note .nb { display: grid; gap: 10px; min-width: 0; max-width: 680px; }
-.note .nt { font-weight: 700; font-stretch: 108%; font-size: clamp(1.2rem, 1.9vw, 1.7rem); line-height: 1.15; letter-spacing: -.02em; transition: color .3s; }
-.note .nt small { color: var(--mid); margin-inline-start: 8px; font-size: .62rem; vertical-align: middle; }
-.note .nd { color: var(--soft); max-width: 60ch; }
-.note .ng { color: var(--mid); font-size: .62rem; }
-html[dir="rtl"] .note .ng { text-align: right; }
-.note .nimg { display: none; }
-.note .nm { display: grid; gap: 6px; color: var(--mid); padding-top: 8px; text-align: end; white-space: nowrap; }
-.note .nk { position: relative; justify-self: end; font-family: var(--f-jp); font-weight: 900; font-size: clamp(3rem, 5.4vw, 4.8rem); line-height: .9; color: var(--red); opacity: .9; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
-.note .nk b { position: absolute; top: -6px; inset-inline-end: -14px; font: 400 1rem/1 var(--f-display); color: var(--ink); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
-.note > a:hover .nt { color: var(--red); }
-.note > a:hover .nk { transform: translateY(-4px) rotate(-4deg); }
-.note > a:hover .nk b { transform: translate(3px, -3px); color: var(--red); }
-html[dir="rtl"] .note > a:hover .nk b { transform: translate(-3px, -3px); }
-html[dir="rtl"] .note > a:hover .nk { transform: translateY(-4px) rotate(4deg); }
-/* the floating preview */
-.npv { position: fixed; left: 0; top: 0; z-index: 46; width: 330px; aspect-ratio: 16 / 10; pointer-events: none; opacity: 0; transition: opacity .3s; will-change: transform; }
-.npv.on { opacity: 1; }
-.npv-in { position: absolute; inset: 0; background: #fafafa center top / cover no-repeat; border-radius: 4px; box-shadow: 0 0 0 1px var(--hair), 0 24px 50px -18px rgba(0,0,0,.45); clip-path: inset(0 0 100% 0); transition: clip-path .5s cubic-bezier(.7,0,.2,1); }
-.npv.on .npv-in { clip-path: inset(0 0 0 0); }
-.npv.swap .npv-in { animation: npvIn .45s cubic-bezier(.7,0,.2,1); }
-@keyframes npvIn { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
-:root.cinema .npv-in { box-shadow: 0 0 0 1px rgba(255,255,255,.18), 0 24px 50px -18px rgba(0,0,0,.8); }
-html[lang="ar"] .note .nt { font-family: var(--f-ar-d); font-stretch: normal; letter-spacing: 0; line-height: 1.4; }
-html[lang="ar"] .note .nd { line-height: 1.85; }
-@media (max-width: 899px) {
-  .note > a { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px 16px; }
-  .note .nc { grid-column: 2; font-size: 1.6rem; }
-  .note .nk { grid-column: 3; grid-row: 1 / span 2; font-size: 2.8rem; }
-  .note .nb { grid-column: 2 / -1; }
-  .note .nm { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 4px 14px; text-align: start; padding-top: 0; }
-  .note .nimg { display: block; width: 100%; height: auto; margin-top: 6px; border-radius: 4px; box-shadow: 0 0 0 1px var(--hair); }
-  .npv { display: none; }
-}
-@media (prefers-reduced-motion: reduce) { .js .note { opacity: 1; transform: none; transition: none; } .npv-in { transition: none; } }
 
-/* a slice of the page itself, revealed inside the row on hover */
-.note > a { position: relative; }
-.note .nshot { position: absolute; top: 8px; bottom: 8px; inset-inline-end: 84px; width: min(36%, 460px); border-radius: 3px; background: #fafafa center 18% / cover no-repeat; box-shadow: 0 0 0 1px var(--hair), 0 10px 24px -14px rgba(0,0,0,.45); clip-path: inset(0 100% 0 0); transition: clip-path .55s cubic-bezier(.7,0,.2,1); pointer-events: none; z-index: 1; }
-html[dir="rtl"] .note .nshot { clip-path: inset(0 0 0 100%); }
-.note > a:hover .nshot, .note > a:focus-visible .nshot { clip-path: inset(0 0 0 0); }
-.note .nm { transition: opacity .3s; }
-:root.cinema .note .nshot { box-shadow: 0 0 0 1px rgba(255,255,255,.2), 0 10px 24px -14px rgba(0,0,0,.8); }
-@media (hover: none), (max-width: 899px) { .note .nshot { display: none; } }
 /* compact: a small shelf, not a full chapter */
 /* ───────── scrolls (学): lectures with embedded YouTube ───────── */
 #scrolls { padding-top: clamp(80px, 12vh, 140px); }
@@ -744,28 +689,6 @@ html[lang="ar"] .scr .st { font-family: var(--f-ar-d); font-stretch: normal; let
 #notes .shead { margin-bottom: 18px; align-items: end; }
 #notes .shead h2 { font-size: clamp(2rem, 4.4vw, 3.8rem); }
 #notes .shead p { font-size: .92rem; }
-.note > a { grid-template-columns: 34px minmax(110px, 140px) minmax(0, 1fr) auto 56px; gap: 22px; align-items: center; padding: 18px 0; }
-.note .nn { padding-top: 0; }
-.note .nc { font-size: clamp(1.05rem, 1.45vw, 1.3rem); letter-spacing: -.02em; flex-direction: column; align-items: flex-start; gap: 6px; }
-.note .nb { gap: 4px; max-width: none; }
-.note .nt { font-size: clamp(1rem, 1.25vw, 1.15rem); }
-.note .nd { font-size: .86rem; color: var(--mid); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
-.note .ng { display: none; }
-.note .nm { display: flex; gap: 6px 14px; padding-top: 0; font-size: .6rem; }
-.note .nm span:first-child { display: none; }
-.note .nk { font-size: 2.1rem; }
-.note .nk b { top: -4px; inset-inline-end: -12px; font-size: .8rem; }
-.npv { width: 280px; }
-@media (max-width: 1100px) { .note .nm { display: none; } .note > a { grid-template-columns: 34px minmax(100px, 130px) minmax(0, 1fr) 48px; } }
-@media (max-width: 899px) {
-  .note > a { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; padding: 16px 0; }
-  .note .nn { display: none; }
-  .note .nc { grid-column: 1; flex-direction: row; align-items: baseline; font-size: 1.15rem; }
-  .note .nk { grid-column: 2; grid-row: 1 / span 2; font-size: 1.9rem; align-self: center; }
-  .note .nb { grid-column: 1; }
-  .note .nd { -webkit-line-clamp: 2; }
-  .note .nimg { display: none; }
-}
 
 
 .papers { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
@@ -880,10 +803,10 @@ html[dir="rtl"] .re-facts > div { grid-template-columns: 96px minmax(0, 1fr); }
 .hk-c { font-size: .69rem; }
 .card .num, .jl li::before, .rr .y { font-size: .69rem; }
 .cur.r { font-size: .69rem; }
-.rail-b .mk span, .seal .v, .note .nm, .note .nc em { font-size: .62rem; }
+.rail-b .mk span, .seal .v { font-size: .62rem; }
 .shead h2 sup { font-size: max(.69rem, .16em); letter-spacing: .06em; }
 html[lang="ar"] .shead h2 sup { font-size: max(.78rem, .2em); }
-.note .nt small, .scr .st small { font-weight: 500; }
+.scr .st small { font-weight: 500; }
 /* scrolls rows follow the compact Teachings rows */
 .scr > button { grid-template-columns: 34px minmax(0, 1fr) 56px; gap: 22px; padding: 18px 0; }
 .scr .st { font-size: clamp(1rem, 1.25vw, 1.15rem); }
@@ -958,17 +881,16 @@ html[lang="ar"] .intl .q { font-family: 'Noto Naskh Arabic', var(--f-ar); line-h
 
 /* consistency pass 2 */
 .badge { font-size: .92rem; }
-.note .nd { font-size: .92rem; }
 .badge small { letter-spacing: .12em; }
 .duel-hint, .totop, #totop { letter-spacing: .12em; }
 .cur.r { letter-spacing: .12em; }
 .seal .tp, .seal .bt { font-size: .62rem; letter-spacing: .12em; }
-.note .nt small, .scr .st small, .note .nc em { font-weight: 400; }
+.scr .st small { font-weight: 400; }
 html[lang="ar"] .scn h3, html[lang="ar"] .scn figcaption, html[lang="ar"] .card .num, html[lang="ar"] .jl li::before, html[lang="ar"] .rr .y, html[lang="ar"] .hub span { font-size: .78rem; font-weight: 500; }
 html[lang="ar"] .cur.r { font-size: .78rem; font-weight: 500; }
 .scn figcaption { font-family: var(--f-mono); font-size: .69rem; letter-spacing: .12em; }
 html[lang="ar"] .scn figcaption { font-family: var(--f-ar); letter-spacing: 0; }
-html[lang="ar"] .note .nt small, html[lang="ar"] .scr .st small { font-size: .74rem; }
+html[lang="ar"] .scr .st small { font-size: .74rem; }
 html[lang="ar"] .hub .mono { font-size: .78rem; }
 
 /* consistency pass 3 (checked with the real fonts) */
@@ -1179,6 +1101,29 @@ html[lang="ar"] .scn .sct { font-family: var(--f-ar-d); font-stretch: normal; le
 .cinema .kamae::before { background: #c8102e; }
 .cinema.fan-open .kamae { color: #9e0b1e; }
 .cinema.fan-open .kamae::before { background: #f2e6e2; }
+/* ── Teachings: one dark card holds the whole .guide family ── */
+.gf { position: relative; overflow: hidden; background: var(--night); color: var(--on-night); padding: clamp(24px, 3.4vw, 56px); }
+:root.cinema .gf { background: #160104; }
+.gf-h { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 38ch); gap: 12px clamp(18px, 2.4vw, 40px); align-items: center; }
+.gf-k { font-family: var(--f-jp); font-weight: 900; font-size: clamp(3rem, 5.4vw, 5.4rem); line-height: 1; color: #e0203e; }
+.gf h3 { margin: 0; font-weight: 800; font-stretch: 125%; font-size: clamp(1.5rem, 2.9vw, 2.9rem); line-height: 1; letter-spacing: -.03em; }
+html[lang="ar"] .gf h3 { font-family: var(--f-ar-d); font-stretch: normal; letter-spacing: 0; line-height: 1.4; }
+.gf-h p { margin: 0; color: #b9b9be; font-size: .95rem; }
+.gf ul { list-style: none; margin: clamp(24px, 3vw, 44px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.2vw, 36px); }
+.gf a { display: grid; gap: 4px; color: inherit; text-decoration: none; }
+.gf img { width: 100%; height: auto; display: block; margin-bottom: 14px; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.gf a:hover img { transform: translateY(-6px); }
+.gf a:focus-visible { outline: 2px solid #ff4e58; outline-offset: 6px; }
+.gf-n { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-weight: 700; font-stretch: 112%; font-size: clamp(1.1rem, 1.5vw, 1.4rem); letter-spacing: -.02em; transition: color .3s; }
+.gf a:hover .gf-n { color: #ff4e58; }
+.gf-n em { font: 500 .74rem/1.5 var(--f-display); letter-spacing: 0; color: #fff; background: #c0102b; padding: 1px 8px; }
+html[lang="ar"] .gf-n em { font-family: var(--f-ar); }
+.gf-t { font-size: 1rem; }
+.gf-m { color: #a3a3a9; font-size: .88rem; }
+@media (max-width: 899px) { .gf-h { grid-template-columns: auto minmax(0, 1fr); } .gf-h p { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .gf ul { grid-template-columns: minmax(0, 1fr); gap: 34px; } }
+@media (prefers-reduced-motion: reduce) { .gf img { transition: none; } .gf a:hover img { transform: none; } }
+@media (max-width: 380px) { .sec .shead h2 { font-size: 2rem; } }
 </style>
 
 </head>
@@ -1232,7 +1177,7 @@ html[lang="ar"] .scn .sct { font-family: var(--f-ar-d); font-stretch: normal; le
   <section class="sec" id="work" aria-labelledby="hw">
     <div class="shead wrap">
       <h2 id="hw" data-r data-l="work.h">Selected<br>work<sup>(08)</sup></h2>
-      <p data-r style="--dl:.1s" data-l="work.p">Eight builds. Each forged for one purpose, tested against real use, and kept sharp.</p>
+      <p data-r style="--dl:.1s" data-l="work.p">Five builds. Each forged for one purpose, tested against real use, and kept sharp.</p>
     </div>
     <div class="pin" id="pin">
       <div class="sticky">
@@ -1306,8 +1251,7 @@ html[lang="ar"] .scn .sct { font-family: var(--f-ar-d); font-stretch: normal; le
 
   <section class="sec wrap" id="notes" aria-labelledby="hno">
     <div class="shead" style="padding:0"><h2 id="hno" data-r><span data-l="no.h">Teachings</span><sup id="noCount"></sup></h2><p data-r style="--dl:.1s" data-l="no.p">What I learn, I write down and pass on. Open to any student who walks the same path.</p></div>
-    <ol class="notes" id="notesList"></ol>
-    <div class="npv" id="npv" aria-hidden="true"><div class="npv-in"></div></div>
+    <div class="gf" id="notesList"></div>
   </section>
 
   <section class="sec wrap" id="scrolls" aria-labelledby="hsc">
@@ -1795,12 +1739,9 @@ window.SamuraiAudio = function (ac) {
   const P = [
     { k: '誦', t: 'Taahad', c: 'Quran revision app · Flutter · Android and web', y: '2026', fr: 'phone', shots: ['img/proj-taahad-lens.jpg', 'img/proj-taahad-day.jpg'], d: 'My own product, for people who have memorized Quran and want to keep it. A memory lens colours the printed Mushaf page by how well you hold each verse, and a spaced-repetition model picks what to revise each day. No account, no ads.', u: 'taahad.html?lang=en' },
     { k: '心', t: 'Sentient UI', c: 'Research · Flutter · IEEE Xplore', y: '2025', fr: 'phone', shots: ['img/proj-sentient-a.jpg', 'img/proj-sentient-b.jpg'], d: 'A privacy-first framework that adapts the interface to emotion, behavior and context in real time. Graduation project, graded A+, now a published paper.', u: 'https://github.com/AhmadRob/sentient_ui' },
-    { k: '師', t: 'Rasheed AI Academy', c: 'Production platform · React', y: '2025', fr: 'phone', shots: ['img/proj-academy-a.jpg', 'img/proj-academy-b.jpg'], d: 'Twelve AI-narrated lessons in several languages, updated without a developer.', u: 'https://rasheed-ai-academy.onrender.com/' },
-    { k: '算', t: 'ICS 553 Notes', c: 'KFUPM graduate algorithms · Course notes, retired', y: '2026', fr: 'web', shots: ['img/notes-ics553.jpg'], d: 'My first notes for KFUPM’s graduate algorithms course: search and sort visualizers, P vs NP and nine reductions stepped through visually, plus a proof template. Now retired in favour of the full guide.', u: 'https://ahmadrob.github.io/ics553-algorithms/' },
-    { k: '試', t: 'SWE 539 Exam Kit', c: 'KFUPM software metrics · Course notes, retired', y: '2026', fr: 'web', shots: ['img/notes-swe539.jpg'], d: 'My first notes for the software metrics course: one page with a formula wall, 80 flashcards, a cohesion calculator and 62 worked problems. Now retired in favour of the full guide.', u: 'https://ahmadrob.github.io/SWE-539-Exam-Kit/' },
-    { k: '験', t: 'ICS 500 Study Notes', c: 'KFUPM research methods · Course notes, retired', y: '2026', fr: 'web', shots: ['img/notes-ics500.jpg'], d: 'My first notes for the research methods course: five modules from the literature review to ANOVA, 21 charts, 41 flashcards and a CI and t-test calculator. Now retired in favour of the full guide.', u: 'https://ahmadrob.github.io/ICS-500-Study-Notes/' },
-    { k: '門', t: 'Rasheed AI Access', c: 'Auth gateway · React', y: '2025', fr: 'phone', shots: ['img/proj-access-a.jpg', 'img/proj-access-b.jpg'], d: 'One gate for a family of products: passwordless, social, role-aware.', u: 'https://rasheed-ai-access-control.onrender.com/' },
-    { k: '銭', t: 'Expenses Tracker', c: 'Mobile app · Flutter', y: '2024', fr: 'phone', shots: ['img/proj-expenses-a.jpg', 'img/proj-expenses-b.jpg'], d: 'Offline-first finance: Hive for speed, Firebase for safekeeping.', u: 'https://github.com/AhmadRob/expenses_tracker_app' }
+    { k: '師', t: 'Rasheed AI Academy', c: 'Production platform · React', y: '2025', fr: 'web', shots: ['img/proj-academy-desk.jpg'], d: 'Twelve AI-narrated lessons in several languages, updated without a developer.', u: 'https://rasheed-ai-academy.onrender.com/' },
+    { k: '門', t: 'Rasheed AI Access', c: 'Auth gateway · React', y: '2025', fr: 'web', shots: ['img/proj-access-desk.jpg'], d: 'One gate for a family of products: passwordless, social, role-aware.', u: 'https://rasheed-ai-access-control.onrender.com/' },
+    { k: '銭', t: 'Expenses Tracker', c: 'Mobile app · Flutter', y: '2024', fr: 'phone', shots: ['img/proj-expenses-home.jpg', 'img/proj-expenses-all.jpg'], d: 'Offline-first finance: Hive for speed, Firebase for safekeeping.', u: 'https://github.com/AhmadRob/expenses_tracker_app' }
   ];
   // ───────── Arabic ─────────
   const AR = {
@@ -1815,7 +1756,7 @@ window.SamuraiAudio = function (ac) {
     'hero.b3': 'BZ International <small>التحول الرقمي</small>',
     'hero.cue': 'مرّر للأسفل',
     'work.h': 'مشاريع<br>مختارة<sup>(08)</sup>',
-    'work.p': 'ثمانية مشاريع، صُقل كلٌّ منها لهدف واحد، واختُبر في الاستخدام الفعلي، وما زال حادًّا كالنصل.',
+    'work.p': 'خمسة مشاريع، صُقل كلٌّ منها لهدف واحد، واختُبر في الاستخدام الفعلي، وما زال حادًّا كالنصل.',
     'in.1': 'السيفُ ليس إلا حديدًا.', 'in.2': 'والعقلُ هو الحدّ.', 'in.m': 'استراحة · MMXXVI',
     'about.l': '(نبذة)', 'about.cap': 'صورة من الميدان',
     'st.1': 'المعدل التراكمي من 4.2، هندسة البرمجيات في JUST',
@@ -1898,9 +1839,6 @@ window.SamuraiAudio = function (ac) {
     { t: 'تعاهَد', c: 'تطبيق لمراجعة القرآن · Flutter · أندرويد والويب', d: 'منتجي الخاص، لمن حفظ من القرآن ويريد أن يبقى معه. تلوّن عدسة الحفظ صفحة المصحف المطبوعة آيةً آية بحسب قوة حفظك، ويختار نموذج للمراجعة المتباعدة ما تراجعه كل يوم. بلا حساب ولا إعلانات.', u: 'taahad.html?lang=ar' },
     { t: 'Sentient UI', c: 'بحث · Flutter · IEEE Xplore', d: 'إطار يضع الخصوصية أولًا، ويكيّف الواجهة مع المشاعر والسلوك والسياق لحظة بلحظة. مشروع تخرّج بتقدير A+، أصبح ورقة منشورة.' },
     { t: 'أكاديمية رشيد للذكاء الاصطناعي', c: 'منصة فعلية · React', d: 'اثنا عشر درسًا بعدة لغات يرويها الذكاء الاصطناعي، تُحدَّث دون مطوّر.' },
-    { t: 'ملاحظات ICS 553', c: 'خوارزميات الدراسات العليا في KFUPM · ملاحظات مقرّر متقاعدة', d: 'ملاحظاتي الأولى لمقرّر الخوارزميات للدراسات العليا في KFUPM: محاكاة مرئية لخوارزميات البحث والترتيب، وP مقابل NP، وتسعة اختزالات (Reductions) مشروحة خطوة بخطوة، مع قالب لكتابة البراهين. تقاعدت الآن لصالح الدليل الكامل.' },
-    { t: 'عُدّة امتحان SWE 539', c: 'مقاييس البرمجيات في KFUPM · ملاحظات مقرّر متقاعدة', d: 'ملاحظاتي الأولى لمقرّر مقاييس البرمجيات: صفحة واحدة فيها جدار المعادلات، و80 بطاقة، وحاسبة للتماسك، و62 مسألة بحلول مفصّلة. تقاعدت الآن لصالح الدليل الكامل.' },
-    { t: 'ملاحظات ICS 500', c: 'مناهج البحث في KFUPM · ملاحظات مقرّر متقاعدة', d: 'ملاحظاتي الأولى لمقرّر مناهج البحث: خمس وحدات من مراجعة الأدبيات إلى تحليل التباين (ANOVA)، و21 رسمًا بيانيًا، و41 بطاقة، وحاسبة لفترات الثقة واختبار t. تقاعدت الآن لصالح الدليل الكامل.' },
     { t: 'بوابة رشيد للدخول', c: 'بوابة مصادقة · React', d: 'بوابة دخول موحّدة لمجموعة من المنتجات: دخول دون كلمة مرور، أو عبر حسابات التواصل، مع صلاحيات حسب الدور.' },
     { t: 'متتبّع المصروفات', c: 'تطبيق جوّال · Flutter', d: 'تطبيق لإدارة المصروفات يعمل دون إنترنت: Hive للسرعة، وFirebase للنسخ الاحتياطي.' }
   ];
@@ -2118,18 +2056,18 @@ window.SamuraiAudio = function (ac) {
 
   // ───────── reveal on view ─────────
 
-  // ───────── Notes: an editorial index of study notes, with a live preview that follows the cursor ─────────
-  // To add a note, add one entry here (newest first). The newest one is marked "New".
+  // ───────── Teachings: one group, the .guide family ─────────
+  // To add a guide, add one entry here (newest first). The newest one is marked "Fresh ink".
   const NOTES = [
-    { code: 'ICS 500', k: '験', url: 'https://ahmadrob.github.io/research-guide/', img: 'img/notes-research-guide.jpg', date: '2026-12-19',
+    { code: 'ICS 500', name: 'Research.guide', k: '験', url: 'https://ahmadrob.github.io/research-guide/', img: 'img/notes-research-guide.jpg', date: '2026-12-19',
       en: { t: 'Research Methods', s: 'The complete guide', d: 'Twenty-six teachings in five parts, from the literature review and threats to validity to confidence intervals, α, p-values, factorial designs and regression: thirty charts, seven tools to try, the midterm fully solved, 55 trials with full answers, a decision map for choosing a method and a formula sheet.', who: 'Sensei · Dr. Moataz Ahmed' },
       ar: { t: 'مناهج البحث وتصميم التجارب', s: 'الدليل الكامل', d: 'ستة وعشرون درسًا في خمسة أجزاء، من مراجعة الأدبيات وتهديدات الصلاحية حتى فترات الثقة وα وقيمة p والتصاميم العاملية والانحدار: ثلاثون رسمًا، وسبع أدوات للتجربة، والاختبار النصفي محلولًا بالكامل، و55 نزالًا بحلول كاملة، وخريطة لاختيار الطريقة، وورقة معادلات.', who: 'السينسي · د. معتز أحمد' },
       tags: ['Confidence intervals', 'α and p-values', 'Experiment design', 'Validity', 'ANOVA', 'Regression'] },
-    { code: 'ICS 553', k: '算', url: 'https://ahmadrob.github.io/algo-guide/', img: 'img/notes-algo-guide.jpg', date: '2026-12-10',
+    { code: 'ICS 553', name: 'Algo.guide', k: '算', url: 'https://ahmadrob.github.io/algo-guide/', img: 'img/notes-algo-guide.jpg', date: '2026-12-10',
       en: { t: 'Algorithms', s: 'The complete guide', d: 'Fifty teachings in five parts, from O, Ω and Θ to heapsort, backtracking, max flow and matching: thirty-five step-by-step labs, ten reductions with a proof template, 119 trials with full answers, a 154-term glossary, my course notes as the book and a two-page cheat sheet.', who: 'Sensei · Dr. Sultan Almuhammadi' },
       ar: { t: 'الخوارزميات', s: 'الدليل الكامل', d: 'خمسون درسًا في خمسة أجزاء، من O وΩ وΘ حتى الترتيب بالكومة (Heapsort) والتراجع (Backtracking) والتدفق الأقصى والمطابقة: خمسة وثلاثون مختبرًا خطوة بخطوة، وعشرة اختزالات مع قالب للبراهين، و119 نزالًا بحلول كاملة، ومسرد من 154 مصطلحًا، وملاحظاتي للمقرّر كتابًا، وورقة مراجعة من صفحتين.', who: 'السينسي · د. سلطان المحمدي' },
       tags: ['Recurrences', 'Sorting', 'NP-completeness', 'Approximation', 'Randomized', 'Max flow'] },
-    { code: 'SWE 539', k: '測', url: 'https://ahmadrob.github.io/software-metrics-guide/', img: 'img/notes-metrics-guide.jpg', date: '2026-12-08',
+    { code: 'SWE 539', name: 'Metrics.guide', k: '測', url: 'https://ahmadrob.github.io/software-metrics-guide/', img: 'img/notes-metrics-guide.jpg', date: '2026-12-08',
       en: { t: 'Software Metrics', s: 'The complete guide', d: 'Twenty-five teachings in five parts, from what measurement is to detecting smells: every formula explained, twelve tools to try, 62 trials with full answers, a 132-term glossary, a book and a four-page cheat sheet.', who: 'Sensei · Dr. Mohammad Alshayeb' },
       ar: { t: 'مقاييس البرمجيات', s: 'الدليل الكامل', d: 'خمسة وعشرون درسًا في خمسة أجزاء، من معنى القياس حتى كشف روائح الشيفرة: كل معادلة مشروحة، واثنتا عشرة أداة للتجربة، و62 نزالًا بحلول كاملة، ومسرد من 132 مصطلحًا، وكتاب، وورقة مراجعة من أربع صفحات.', who: 'السينسي · د. محمد الشايب' },
       tags: ['Measurement theory', 'C&K', 'Cohesion', 'Complexity', 'Function points', 'Smell detection'] }
@@ -2351,47 +2289,27 @@ window.SamuraiAudio = function (ac) {
     if (scOpen) setTimeout(() => { const r = scDet.getBoundingClientRect(); if (r.top > innerHeight * .6) scrollBy({ top: r.top - innerHeight * .25, behavior: reduce ? 'auto' : 'smooth' }); }, 60);
     setTimeout(() => { try { measurePin(); measureStops(); } catch (_) {} }, 1000);
   });
-  const notesList = $('notesList'), npv = $('npv');
+  const notesList = $('notesList');
   function renderNotes() {
     if (!notesList) return;
     const ar = LANG === 'ar', newest = NOTES.reduce((m, x) => x.date > m ? x.date : m, '');
-    const month = d => { const [y, m] = d.split('-').map(Number); return new Date(y, m - 1, 1).toLocaleDateString(ar ? 'ar' : 'en-GB', { month: 'short', year: 'numeric' }); };
     const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    const seen = notesList.dataset.seen ? ' in' : '';
-    notesList.innerHTML = NOTES.map((n, i) => { const L = ar ? n.ar : n.en; return `
-      <li class="note${seen}" style="--j:${i}">
-        <a href="${n.url}" target="_blank" rel="noopener" data-img="${n.img}" data-cur="${ar ? 'ادرس' : 'Study'}" data-cur-ar="ادرس">
-          <span class="nn mono">${String(i + 1).padStart(2, '0')}</span>
-          <span class="nc" dir="ltr">${n.code}${n.date === newest ? `<em class="mono">${ar ? 'حبر جديد' : 'Fresh ink'}</em>` : ''}</span>
-          <span class="nb">
-            <span class="nt">${esc(L.t)} <small class="mono">${esc(L.s)}</small></span>
-            <span class="nd">${esc(L.d)}</span>
-            <span class="ng mono" dir="ltr">${n.tags.map(esc).join(' · ')}</span>
-          </span>
-          <span class="nm mono"><span>${month(n.date)}</span><span>${ar ? 'جامعة الملك فهد' : 'KFUPM'}</span><span>${esc(L.who)}</span></span>
-          <span class="nk" aria-hidden="true">${n.k}<b>${ar ? '↖' : '↗'}</b></span>
-        </a>
-      </li>`; }).join('');
+    notesList.innerHTML = `
+      <div class="gf-h">
+        <span class="gf-k" aria-hidden="true">伝</span>
+        <h3>${ar ? 'عائلة <bdi dir="ltr">.guide</bdi>' : 'The .guide family'}</h3>
+        <p>${ar ? 'لكل مقرّر درسته دليل كامل: كل فكرة مشروحة ببساطة، وأدوات للتجربة، ونزالات محلولة، وكتاب للطباعة.' : 'One full guide for each course I took: every idea in plain words, tools to try, solved trials and a book to print.'}</p>
+      </div>
+      <ul>${NOTES.map(n => { const L = ar ? n.ar : n.en; return `
+        <li><a href="${n.url}" target="_blank" rel="noopener" data-cur="${ar ? 'ادرس' : 'Study'}" data-cur-ar="ادرس">
+          <img src="${n.img}" width="960" height="600" loading="lazy" decoding="async" alt="">
+          <span class="gf-n"><bdi>${n.name}</bdi> ${ar ? '↖' : '↗'}${n.date === newest ? `<em>${ar ? 'حبر جديد' : 'Fresh ink'}</em>` : ''}</span>
+          <span class="gf-t">${esc(L.t)}</span>
+          <span class="gf-m"><bdi>${n.code}</bdi><br>${esc(L.who)}</span>
+        </a></li>`; }).join('')}</ul>`;
     $('noCount').textContent = String(NOTES.length).padStart(2, '0');
   }
   renderNotes();
-  if (notesList) {
-    // rows rise in one after another the first time the list is reached
-    const show = () => { notesList.dataset.seen = 1; notesList.querySelectorAll('.note').forEach(el => el.classList.add('in')); };
-    if ('IntersectionObserver' in window && !reduce) new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { show(); o.disconnect(); } }), { threshold: .15 }).observe(notesList);
-    else show();
-    // the preview: one floating frame that follows the cursor and swaps to the hovered note
-    const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if (fine && npv) {
-      const inner = npv.firstElementChild; let tx = 0, ty = 0, x = 0, y = 0, on = false, raf = 0, cur = '';
-      const tick = () => { x += (tx - x) * .14; y += (ty - y) * .14; npv.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${((tx - x) * .02).toFixed(2)}deg)`; raf = on || Math.abs(tx - x) > .5 ? requestAnimationFrame(tick) : 0; };
-      notesList.addEventListener('pointermove', e => { tx = e.clientX + 64; ty = e.clientY - 120; if (tx + npv.offsetWidth > innerWidth) tx = e.clientX - 64 - npv.offsetWidth; if (!raf) raf = requestAnimationFrame(tick); });
-      notesList.addEventListener('pointerover', e => { const a = e.target.closest('.note a'); if (!a) return;
-        if (!on) { x = tx = e.clientX + 64; y = ty = e.clientY - 120; }
-        on = true; npv.classList.add('on'); if (a.dataset.img !== cur) { cur = a.dataset.img; inner.style.backgroundImage = `url(${cur})`; npv.classList.remove('swap'); void npv.offsetWidth; npv.classList.add('swap'); } });
-      notesList.addEventListener('pointerleave', () => { on = false; npv.classList.remove('on'); });
-    }
-  }
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     e.target.classList.add('in'); io.unobserve(e.target);
