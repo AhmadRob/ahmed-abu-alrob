@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taahad brand identity · Ahmed Abu Alrob</title>
+<meta name="description" content="How the Taahad identity was built: two dots of one Arabic letter, brought together, from the logo to the app.">
+<link rel="canonical" href="https://ahmadrob.github.io/ahmed-abu-alrob/taahad.html">
+<link rel="alternate" hreflang="en" href="https://ahmadrob.github.io/ahmed-abu-alrob/taahad.html">
+<link rel="alternate" hreflang="ar" href="https://ahmadrob.github.io/ahmed-abu-alrob/taahad.html?lang=ar">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Taahad: two dots, kept close">
+<meta property="og:description" content="The brand identity of a Quran revision app, from one Arabic letter to the screen.">
+<meta property="og:url" content="https://ahmadrob.github.io/ahmed-abu-alrob/taahad.html">
+<meta property="og:image" content="https://ahmadrob.github.io/ahmed-abu-alrob/img/taahad/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#004D40">
+<link rel="icon" type="image/svg+xml" href="img/taahad/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&display=swap">
+<script>
+(() => { let l = new URLSearchParams(location.search).get('lang'); try { l = l || localStorage.getItem('aya-lang'); } catch (_) {}
+  if (l === 'ar') { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('still'); })();
+</script>
+<style>
+/* The Taahad case study: the portfolio's type and spacing, in Taahad's own colours.
+   One moment carries it: the two dots meet, and the place where they meet opens into the name. */
+:root { --deep: #004D40; --teal: #0F6B5F; --dot: #62BBB0; --mist: #CFE8E4; --page: #F4F8F7; --ink: #06302A; --soft: #35564F;
+  --f: 'Archivo', 'Helvetica Neue', Arial, sans-serif; --fd: var(--f);
+  --gut: max(clamp(22px, 4vw, 72px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); --top: clamp(96px, 16vh, 180px); }
+html[lang="ar"] { --f: 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', Tahoma, sans-serif; --fd: 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', sans-serif; }
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--page); color: var(--ink); font: 17px/1.6 var(--f); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+html[lang="ar"] body { line-height: 1.85; }
+html[lang="en"] .ar, html[lang="ar"] .en { display: none !important; }
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--dot); outline-offset: 5px; border-radius: 2px; }
+::selection { background: var(--deep); color: #fff; }
+.tb-w { padding-inline: var(--gut); }
+h1, h2 { font-family: var(--fd); font-weight: 800; font-stretch: 125%; letter-spacing: -.035em; line-height: .94; text-transform: uppercase; text-wrap: balance; color: var(--deep); }
+h2 { font-size: clamp(2.1rem, 5.4vw, 5.4rem); }
+html[lang="ar"] :is(h1, h2) { letter-spacing: 0; font-stretch: normal; line-height: 1.35; font-weight: 700; }
+html[lang="ar"] h2 { font-size: clamp(1.8rem, 4.3vw, 4.1rem); }
+.tb-lede { max-width: 40ch; color: var(--soft); font-size: clamp(1.02rem, 1.25vw, 1.22rem); }
+.tb-head { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 28px clamp(28px, 6vw, 110px); align-items: end; }
+.tb-green { background: var(--deep); color: var(--mist); }
+.tb-green h2 { color: #fff; }
+.tb-green .tb-lede { color: var(--mist); }
+
+.tb-bar { position: absolute; inset: 0 0 auto; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: max(20px, env(safe-area-inset-top)) var(--gut) 0; font-weight: 600; color: var(--deep); }
+.tb-bar a, .tb-bar button { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; padding: 0; min-width: 44px; justify-content: center; }
+.tb-bar a:hover, .tb-bar button:hover { text-decoration: underline; }
+
+/* the opening */
+.tb-stage { height: 340vh; position: relative; }
+.tb-pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 330px; overflow: hidden; }
+.tb-open { position: absolute; inset: 0; padding: 84px var(--gut) clamp(28px, 6vh, 64px); display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 0 4vw; align-items: end; }
+.tb-open h1 { font-size: clamp(1.7rem, 4.9vw, 7rem); }
+html[lang="ar"] .tb-open h1 { font-size: clamp(2.1rem, 5.2vw, 5.6rem); }
+.tb-cap { position: relative; margin-top: 24px; font-size: clamp(1.05rem, 1.5vw, 1.4rem); color: var(--teal); min-height: 1.9em; }
+.tb-cap > span { position: absolute; inset: 0 0 auto; opacity: 0; transition: opacity .35s; }
+.tb-cap > span.on { opacity: 1; }
+.tb-ta { align-self: center; width: 100%; max-height: calc(100svh - 170px); overflow: visible; position: relative; z-index: 2; }
+.tb-name { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: clamp(26px, 5vh, 52px); text-align: center; color: var(--mist); opacity: 0; visibility: hidden; padding: 0 var(--gut); }
+.tb-name img { width: min(76vw, 860px); max-height: 46svh; object-fit: contain; }
+.tb-name p { font-size: clamp(1.05rem, 1.5vw, 1.4rem); max-width: 44ch; }
+.still .tb-stage { height: auto; }
+.still .tb-pin { position: relative; height: auto; }
+.still .tb-open { position: relative; min-height: 100svh; }
+.still .tb-name { position: relative; inset: auto; opacity: 1; visibility: visible; background: var(--deep); min-height: 80svh; }
+
+/* the hadith */
+.tb-word { padding-block: clamp(70px, 14vh, 150px) var(--top); }
+.tb-word blockquote { font: 500 clamp(1.7rem, 3.9vw, 3.7rem)/1.85 'IBM Plex Sans Arabic', Tahoma, sans-serif; color: #fff; max-width: 24em; text-wrap: balance; }
+.tb-src { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(28px, 6vw, 110px); margin-top: clamp(32px, 6vh, 64px); }
+.tb-src p { max-width: 46ch; }
+.tb-src cite { font-style: normal; display: block; margin-top: 10px; color: #9CD0C8; font-size: .95rem; }
+
+/* the logo */
+.tb-logo { padding-top: var(--top); background: #fff; }
+.tb-draw { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 110px); align-items: center; padding-block: clamp(40px, 8vh, 96px); }
+.tb-draw ol { list-style: none; padding: 0; display: grid; gap: 26px; max-width: 40ch; }
+.tb-draw b { display: block; font-weight: 700; color: var(--deep); font-size: 1.2rem; }
+.tb-draw li { color: var(--soft); }
+.tb-tiles { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #DDEAE7; }
+.tb-tiles div { position: relative; aspect-ratio: 4 / 3.4; display: grid; place-items: center; }
+.tb-tiles img { width: 58%; }
+.tb-tiles span span { position: absolute; inset-inline-start: 20px; bottom: 14px; font-size: .92rem; }
+
+/* colour */
+.tb-colour { padding-top: var(--top); background: #fff; }
+.tb-bands { list-style: none; padding: 0; display: flex; margin-top: clamp(40px, 8vh, 90px); height: clamp(420px, 74vh, 760px); }
+.tb-bands li { flex: var(--g) 1 0; min-width: 0; background: var(--c); color: var(--t); padding: 26px clamp(12px, 1.5vw, 26px); display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; line-height: 1.45; font-size: .95rem; }
+.tb-bands b { font-size: clamp(1.05rem, 1.5vw, 1.45rem); line-height: 1.25; }
+.tb-bands code { font: 500 .95rem var(--f); }
+html[lang="ar"] .tb-bands code { text-align: right; }
+.tb-bands li > span { min-height: 3em; }
+
+/* pattern */
+.tb-pat { padding-top: var(--top); overflow: hidden; }
+.tb-chain { margin-top: clamp(40px, 8vh, 90px); height: clamp(110px, 17vw, 260px); background: url(img/taahad/band.svg) calc(var(--x, 0) * 1px) 50% / auto 100% repeat-x; }
+.tb-field { margin-top: clamp(40px, 8vh, 90px); height: clamp(260px, 52vh, 560px); background: var(--mist) url(img/taahad/field-teal.svg) center / max(1500px, 100%) auto; }
+
+/* mockups */
+.tb-mock { display: grid; grid-template-columns: 1fr 1fr; }
+.tb-mock img:first-child { grid-column: 1 / -1; width: 100%; }
+.tb-mock p { grid-column: 1 / -1; padding: 14px var(--gut); font-size: .92rem; color: var(--soft); }
+
+/* the app */
+.tb-app { padding-block: var(--top); background: var(--deep); }
+.tb-phs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 6vw, 110px); margin-top: clamp(48px, 9vh, 110px); }
+.tb-ph .scr { max-width: 330px; margin-inline: auto; border-radius: 30px; padding: 9px; background: #012A23; }
+.tb-ph .scr img { border-radius: 21px; width: 100%; }
+.tb-ph figcaption { max-width: 330px; margin: 30px auto 0; }
+.tb-ph h3 { color: #fff; font-size: 1.3rem; line-height: 1.35; font-weight: 700; margin-bottom: 8px; }
+
+/* end */
+.tb-end { padding-block: var(--top) clamp(48px, 9vh, 100px); }
+.tb-end .big { font-family: var(--fd); display: inline-block; font-weight: 800; font-stretch: 125%; letter-spacing: -.035em; line-height: 1; text-transform: uppercase; font-size: clamp(1.6rem, 7.4vw, 7.6rem); color: var(--deep); text-decoration: none; }
+html[lang="ar"] .tb-end .big { letter-spacing: 0; line-height: 1.4; font-size: clamp(2.1rem, 6vw, 6rem); font-weight: 700; }
+.tb-end .big:hover { color: var(--teal); }
+.tb-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 40px; margin-top: clamp(56px, 11vh, 130px); padding-top: 20px; border-top: 1px solid #BCD8D3; color: var(--soft); }
+.tb-foot a { padding-block: 8px; }
+
+@media (max-width: 820px) {
+  .tb-head, .tb-draw, .tb-src { grid-template-columns: minmax(0, 1fr); }
+  .tb-tiles { grid-template-columns: 1fr 1fr; }
+  .tb-bands { flex-direction: column; height: auto; }
+  .tb-bands li { flex: none; padding: 20px var(--gut); min-height: calc(74px + var(--g) * 22px); }
+  .tb-bands li > span { min-height: 0; }
+  .tb-mock { grid-template-columns: 1fr; }
+  .tb-phs { grid-template-columns: minmax(0, 1fr); gap: 72px; }
+}
+@media (max-width: 820px) and (orientation: portrait) {
+  .tb-open { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .tb-open > div { order: 2; }
+  .tb-open h1 { font-size: clamp(2rem, 10vw, 4.6rem); }
+  .tb-ta { width: min(84%, 460px); margin-inline: auto; max-height: 100%; }
+}
+</style>
+</head>
+<body>
+<nav class="tb-bar">
+  <a href="./#work" data-home><span class="en" lang="en">← Ahmed Abu Alrob</span><span class="ar" lang="ar">→ أَحْمَد أَبُوالرُّب</span></a>
+  <button type="button" id="lang"><span class="en" lang="ar">عربي</span><span class="ar" lang="en">English</span></button>
+</nav>
+<main>
+<section class="tb-stage" id="stage">
+  <div class="tb-pin">
+    <div class="tb-open">
+      <div>
+        <h1><span class="en" lang="en">Two dots, kept close</span><span class="ar" lang="ar">نقطتان تبقيان قريبتين</span></h1>
+        <p class="tb-cap" id="cap"><span class="on"><span class="en" lang="en">An Arabic letter, ta. Two dots sit above it.</span><span class="ar" lang="ar">حرف التاء، وفوقه نقطتان.</span></span><span><span class="en" lang="en">Revise a little each day, and they come closer.</span><span class="ar" lang="ar">راجع قليلًا كل يوم، فتقتربان.</span></span><span><span class="en" lang="en">Where they hold each other, the colour is strongest.</span><span class="ar" lang="ar">وحيث تتماسكان، يكون اللون أقوى ما يكون.</span></span></p>
+      </div>
+      <svg class="tb-ta" viewBox="0 0 380 330" role="img" aria-label="The Arabic letter ta, its two dots drawn as diamonds">
+        <path transform="translate(20 149.4) scale(.53125)" fill="#004D40" d="M310.7 339.7Q223.8 339.7 164.6 330.5Q105.5 321.2 68.8 299.9Q32.2 278.5 16.1 243.9Q0.0 209.3 0.0 159.4Q0.0 127.2 8.5 89.8Q16.9 52.3 33.0 13.7L102.2 33.8Q87.7 63.6 79.7 90.2Q71.6 116.7 71.6 137.7Q71.6 161.8 81.7 178.3Q91.8 194.8 114.3 204.9Q136.9 214.9 172.7 219.8Q208.5 224.6 260.0 224.6H372.7Q426.7 224.6 463.3 221.8Q499.9 219.0 522.5 212.5Q545.0 206.1 554.3 195.2Q563.5 184.4 563.5 168.3Q563.5 156.2 561.5 136.5Q559.5 116.7 553.9 85.3L540.2 12.9L619.1 0.0L630.3 72.5Q634.4 99.0 637.2 124.4Q640.0 149.7 640.0 168.3Q640.0 219.0 624.7 252.0Q609.4 285.0 572.0 304.3Q534.5 323.6 470.9 331.7Q407.3 339.7 310.7 339.7Z"/>
+        <g transform="translate(96 0) scale(.2923) translate(-187 -212)">
+          <defs><clipPath id="k"><rect id="ka" x="255.45" y="392.45" width="311.1" height="311.1" rx="28.6" transform="rotate(45 411 548)"/></clipPath></defs>
+          <rect id="a" x="255.45" y="392.45" width="311.1" height="311.1" rx="28.6" transform="rotate(45 411 548)" fill="#62BBB0"/>
+          <rect id="b" x="457.45" y="320.45" width="311.1" height="311.1" rx="28.6" transform="rotate(45 613 476)" fill="#3FA195"/>
+          <g clip-path="url(#k)"><rect id="c" x="457.45" y="320.45" width="311.1" height="311.1" rx="28.6" transform="rotate(45 613 476)" fill="#004D40"/></g>
+          <rect id="flood" x="402.4" y="453.3" width="219.2" height="117.4" rx="6" transform="translate(512 512) scale(0) rotate(45) translate(-512 -512)" fill="#004D40"/>
+        </g>
+      </svg>
+    </div>
+    <div class="tb-name" id="name">
+      <img src="img/taahad/word-reverse.svg" width="1180" height="402" alt="تعاهَد">
+      <p><span class="en" lang="en">Taahad, the Quran revision app I designed and built. This is how its identity came together.</span><span class="ar" lang="ar">تعاهَد، تطبيق مراجعة القرآن الذي صمّمته وبنيته. وهذه قصة هويته.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="tb-green tb-word"><div class="tb-w">
+  <blockquote lang="ar" dir="rtl">«تعاهدوا القرآنَ؛ فوالذي نفسي بيده لَهو أشدُّ تفصِّيًا من الإبلِ في عُقُلِها»</blockquote>
+  <div class="tb-src">
+    <p><span class="en" lang="en">“Keep on reviewing the Quran, for by the One in whose hand is my soul, it slips away faster than camels from their ropes.”<cite>Agreed upon: al-Bukhari 5033, Muslim 791</cite></span><span class="ar" lang="ar">من هذا الحديث جاء الاسم.<cite>متفق عليه: البخاري (٥٠٣٣) ومسلم (٧٩١)</cite></span></p>
+    <p><span class="en" lang="en">The name comes from this hadith. Taahad means to keep going back to something so it is not lost. The mark had to say the same thing without a word.</span><span class="ar" lang="ar">والتعاهد أن تعود إلى الشيء مرة بعد مرة حتى لا يضيع. وكان على الشعار أن يقول المعنى نفسه بلا كلام.</span></p>
+  </div>
+</div></section>
+
+<section class="tb-logo"><div class="tb-w">
+  <h2><span class="en" lang="en">Drawn from one square</span><span class="ar" lang="ar">من مربّع واحد</span></h2>
+  <div class="tb-draw">
+    <svg viewBox="150 180 730 664" aria-hidden="true">
+      <defs><pattern id="gr" width="36" height="36" patternUnits="userSpaceOnUse" x="151" y="188"><path d="M36 0H0V36" fill="none" stroke="#D5E8E4" stroke-width="1.6"/></pattern><clipPath id="k2"><rect x="255.45" y="392.45" width="311.1" height="311.1" rx="28.6" transform="rotate(45 411 548)"/></clipPath></defs>
+      <rect x="150" y="180" width="730" height="664" fill="url(#gr)"/>
+      <rect x="255.45" y="392.45" width="311.1" height="311.1" rx="28.6" transform="rotate(45 411 548)" fill="#62BBB0"/><rect x="457.45" y="320.45" width="311.1" height="311.1" rx="28.6" transform="rotate(45 613 476)" fill="#3FA195"/>
+      <g clip-path="url(#k2)"><rect x="457.45" y="320.45" width="311.1" height="311.1" rx="28.6" transform="rotate(45 613 476)" fill="#004D40"/></g>
+      <g fill="none" stroke="#06302A" stroke-width="2.4" stroke-dasharray="9 7"><rect x="255.45" y="392.45" width="311.1" height="311.1" rx="28.6" transform="rotate(45 411 548)"/><rect x="457.45" y="320.45" width="311.1" height="311.1" rx="28.6" transform="rotate(45 613 476)"/></g>
+      <path d="M411 548 613 476" stroke="#fff" stroke-width="2.6" stroke-dasharray="7 6"/><circle cx="411" cy="548" r="8" fill="#fff"/><circle cx="613" cy="476" r="8" fill="#fff"/>
+    </svg>
+    <ol>
+      <li><b><span class="en" lang="en">Turn it</span><span class="ar" lang="ar">أدِره</span></b><span class="en" lang="en">A square with soft corners, turned 45 degrees. This is the shape a dot takes in Arabic calligraphy.</span><span class="ar" lang="ar">مربّع بزوايا ناعمة، مُدار ٤٥ درجة. وهو شكل النقطة في الخط العربي.</span></li>
+      <li><b><span class="en" lang="en">Step it forward</span><span class="ar" lang="ar">تقدّم به خطوة</span></b><span class="en" lang="en">The second one moves across and slightly up, so the pair reads as a step ahead.</span><span class="ar" lang="ar">ينتقل الثاني جانبًا وإلى أعلى قليلًا، فيبدو الاثنان خطوة إلى الأمام.</span></li>
+      <li><b><span class="en" lang="en">Let them hold</span><span class="ar" lang="ar">دعهما يتماسكان</span></b><span class="en" lang="en">The overlap takes the darkest green. That is what revision does to what you memorized.</span><span class="ar" lang="ar">يأخذ موضع الالتقاء أعمق درجات الأخضر، وهذا ما تفعله المراجعة بالحفظ.</span></li>
+    </ol>
+  </div></div>
+  <div class="tb-tiles"><div style="background:#fff;color:#0F6B5F"><img src="img/taahad/word-primary.svg" width="1180" height="402" alt=""><span><span class="en" lang="en">Main</span><span class="ar" lang="ar">الأساسي</span></span></div><div style="background:#004D40;color:#CFE8E4"><img src="img/taahad/word-reverse.svg" width="1180" height="402" alt=""><span><span class="en" lang="en">On dark green</span><span class="ar" lang="ar">على الأخضر الداكن</span></span></div><div style="background:#0F6B5F;color:#fff"><img src="img/taahad/word-white.svg" width="1180" height="402" alt=""><span><span class="en" lang="en">One colour</span><span class="ar" lang="ar">بلون واحد</span></span></div><div style="background:#fff;color:#0F6B5F"><img src="img/taahad/word-gold.svg" width="1180" height="402" alt=""><span><span class="en" lang="en">Gold, for milestones</span><span class="ar" lang="ar">بالذهبي، عند الإنجاز</span></span></div></div>
+</section>
+
+<section class="tb-colour"><div class="tb-w tb-head">
+  <h2><span class="en" lang="en">Green does the work, gold is earned</span><span class="ar" lang="ar">الأخضر للعمل، والذهبي للإنجاز</span></h2>
+  <p class="tb-lede"><span class="en" lang="en">Every day in the app is green. Gold appears only when you finish a juz or the whole Quran, so it still means something when it comes.</span><span class="ar" lang="ar">كل يوم في التطبيق أخضر. ولا يظهر الذهبي إلا عند إتمام جزء أو ختمة، فيبقى له معنى حين يأتي.</span></p>
+</div><ul class="tb-bands"><li style="--c:#004D40;--t:#fff;--g:5"><b><span class="en" lang="en">Thabat green</span><span class="ar" lang="ar">أخضر الثبات</span></b><code dir="ltr">#004D40</code><span><span class="en" lang="en">The overlap, headlines and covers</span><span class="ar" lang="ar">التقاء النقطتين والعناوين والأغلفة</span></span></li><li style="--c:#0F6B5F;--t:#fff;--g:3.3"><b><span class="en" lang="en">Taahad teal</span><span class="ar" lang="ar">أخضر تعاهَد</span></b><code dir="ltr">#0F6B5F</code><span><span class="en" lang="en">Buttons and links</span><span class="ar" lang="ar">الأزرار والروابط</span></span></li><li style="--c:#62BBB0;--t:#06302A;--g:3.1"><b><span class="en" lang="en">Diamond</span><span class="ar" lang="ar">المعيّن</span></b><code dir="ltr">#62BBB0</code><span><span class="en" lang="en">The two dots</span><span class="ar" lang="ar">النقطتان</span></span></li><li style="--c:#CFE8E4;--t:#06302A;--g:2.7"><b><span class="en" lang="en">Mist</span><span class="ar" lang="ar">الندى</span></b><code dir="ltr">#CFE8E4</code><span><span class="en" lang="en">Quiet surfaces</span><span class="ar" lang="ar">المساحات الهادئة</span></span></li><li style="--c:#F4F8F7;--t:#06302A;--g:2.7"><b><span class="en" lang="en">Page</span><span class="ar" lang="ar">الصفحة</span></b><code dir="ltr">#F4F8F7</code><span><span class="en" lang="en">Backgrounds</span><span class="ar" lang="ar">الخلفيات</span></span></li><li style="--c:#F2B73F;--t:#2E2003;--g:2.2"><b><span class="en" lang="en">Khatm gold</span><span class="ar" lang="ar">ذهبي الختم</span></b><code dir="ltr">#F2B73F</code><span><span class="en" lang="en">A finished juz or khatma, nothing else</span><span class="ar" lang="ar">لإتمام جزء أو ختمة فقط</span></span></li></ul></section>
+
+<section class="tb-pat"><div class="tb-w tb-head">
+  <h2><span class="en" lang="en">Every day links to the last</span><span class="ar" lang="ar">كل يوم يتصل بما قبله</span></h2>
+  <p class="tb-lede"><span class="en" lang="en">Repeat the step and the mark becomes a chain. It is the pattern, the border, and the way the app counts your days.</span><span class="ar" lang="ar">كرّر الخطوة فيصير الشعار سلسلة. هي النقش والإطار، وبها يعدّ التطبيق أيامك.</span></p>
+</div><div class="tb-chain" id="chain" aria-hidden="true"></div>
+<div class="tb-mock">
+  <img src="img/taahad/notebook.webp" srcset="img/taahad/notebook-1200.webp 1200w, img/taahad/notebook.webp 2400w" sizes="100vw" width="2400" height="1500" loading="lazy" alt="Mockup of a dark green notebook and three bookmarks with the diamond chain" data-alt-ar="نموذج لدفتر أخضر داكن وثلاث فواصل كتب عليها سلسلة المعيّنات">
+  <img src="img/taahad/merch.webp" srcset="img/taahad/merch-1200.webp 1200w, img/taahad/merch.webp 2400w" sizes="(max-width: 820px) 100vw, 50vw" width="2400" height="1500" loading="lazy" alt="Mockup of a tote bag, a mug and stickers with the Taahad mark" data-alt-ar="نموذج لحقيبة وكوب وملصقات عليها شعار تعاهَد">
+  <img src="img/taahad/poster.webp" srcset="img/taahad/poster-1200.webp 1200w, img/taahad/poster.webp 2400w" sizes="(max-width: 820px) 100vw, 50vw" width="2400" height="1500" loading="lazy" alt="Mockup of a poster and social posts in Arabic" data-alt-ar="نموذج لملصق ومنشورات بالعربية">
+  <p><span class="en" lang="en">Mockups from the brand book.</span><span class="ar" lang="ar">نماذج من كتاب الهوية.</span></p>
+</div></section>
+
+<section class="tb-app tb-green"><div class="tb-w">
+  <div class="tb-head"><h2><span class="en" lang="en">Then the app had to live by it</span><span class="ar" lang="ar">ثم عاش التطبيق بها</span></h2>
+  <p class="tb-lede"><span class="en" lang="en">The same two dots, the same greens, now doing a job. These are screens from the app as it runs today.</span><span class="ar" lang="ar">النقطتان نفسهما والأخضر نفسه، ولكلٍّ منهما الآن عمل. وهذه شاشات من التطبيق كما يعمل اليوم.</span></p></div>
+  <div class="tb-phs">
+  <figure class="tb-ph"><div class="scr"><img class="en" src="img/taahad/en-today-part.webp" width="780" height="1688" loading="lazy" alt="The Today screen, with the two dots still apart"><img class="ar" src="img/taahad/ar-today-part.webp" width="780" height="1688" loading="lazy" alt="شاشة اليوم والنقطتان لم تلتقيا بعد"></div><figcaption><h3><span class="en" lang="en">The dots are your day</span><span class="ar" lang="ar">النقطتان هما يومك</span></h3><p><span class="en" lang="en">They start apart. Each part you revise moves them closer.</span><span class="ar" lang="ar">تبدآن متباعدتين، وكل جزء تراجعه يقرّبهما.</span></p></figcaption></figure>
+  <figure class="tb-ph"><div class="scr"><img class="en" src="img/taahad/en-lens.webp" width="780" height="1688" loading="lazy" alt="A Mushaf page with each verse coloured by how well it is held"><img class="ar" src="img/taahad/ar-lens.webp" width="780" height="1688" loading="lazy" alt="صفحة من المصحف، كل آية فيها ملوّنة بحسب قوة حفظها"></div><figcaption><h3><span class="en" lang="en">The greens show your hifz</span><span class="ar" lang="ar">الأخضر يُريك حفظك</span></h3><p><span class="en" lang="en">The memory lens colours the Mushaf page verse by verse, by how well you hold it.</span><span class="ar" lang="ar">تلوّن عدسة الحفظ صفحة المصحف آية آية، بحسب قوة حفظك.</span></p></figcaption></figure>
+  <figure class="tb-ph"><div class="scr"><img class="en" src="img/taahad/en-day-complete.webp" width="780" height="1688" loading="lazy" alt="The day complete screen, where the two dots have met"><img class="ar" src="img/taahad/ar-day-complete.webp" width="780" height="1688" loading="lazy" alt="شاشة اكتمال اليوم وقد التقت النقطتان"></div><figcaption><h3><span class="en" lang="en">Done, and they meet</span><span class="ar" lang="ar">أتممت، فالتقتا</span></h3><p><span class="en" lang="en">Finish the day and the mark completes itself on a field of Thabat green.</span><span class="ar" lang="ar">أتمّ وِرد يومك فيكتمل الشعار على أخضر الثبات.</span></p></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="tb-end"><div class="tb-w">
+  <a class="big" href="https://ahmadrob.github.io/Taahad/site/?lang=en" data-site target="_blank" rel="noopener"><span class="en" lang="en">Meet Taahad ↗</span><span class="ar" lang="ar">تعرّف على تعاهَد ↖</span></a>
+  <div class="tb-foot">
+    <a href="taahad-brand-book.pdf" target="_blank" rel="noopener"><span class="en" lang="en">Download the full brand book (PDF, 15 pages) ↓</span><span class="ar" lang="ar">نزّل كتاب الهوية كاملًا (PDF، ١٥ صفحة) ↓</span></a>
+    <a href="./#work" data-home><span class="en" lang="en">Back to all work</span><span class="ar" lang="ar">العودة إلى كل الأعمال</span></a>
+  </div>
+</div></section>
+</main>
+<script>
+const $ = i => document.getElementById(i), root = document.documentElement, still = root.classList.contains('still');
+function lang(l, save) {
+  root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
+  document.title = l === 'ar' ? 'هوية تعاهَد · أَحْمَد أَبُوالرُّب' : 'Taahad brand identity · Ahmed Abu Alrob';
+  document.querySelectorAll('[data-home]').forEach(a => a.href = l === 'ar' ? './?lang=ar#work' : './?lang=en#work');
+  document.querySelector('[data-site]').href = 'https://ahmadrob.github.io/Taahad/site/?lang=' + l;
+  document.querySelectorAll('[data-alt-ar]').forEach(i => { i.dataset.altEn = i.dataset.altEn || i.alt; i.alt = l === 'ar' ? i.dataset.altAr : i.dataset.altEn; });
+  if (save) { try { localStorage.setItem('aya-lang', l); } catch (_) {} const u = new URL(location); u.searchParams.set('lang', l); history.replaceState(null, '', u); }
+}
+lang(root.lang); $('lang').onclick = () => { lang(root.lang === 'ar' ? 'en' : 'ar', true); draw(); };
+const ease = t => t * t * (3 - 2 * t), part = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
+let queued = false;
+function draw() {
+  queued = false;
+  const cr = $('chain').getBoundingClientRect();
+  if (!still && cr.top < innerHeight && cr.bottom > 0) $('chain').style.setProperty('--x', ((cr.top - innerHeight) * .35).toFixed(1));
+  const r = $('stage').getBoundingClientRect(), room = r.height - innerHeight, p = still || room <= 0 ? .56 : Math.min(1, Math.max(0, -r.top / room));
+  if (r.bottom < -50) return;
+  const g = 1.3 * (1 - ease(part(p, .03, .48)));
+  const a = `translate(${-114 * g} ${12 * g}) rotate(45 411 548)`, b = `translate(${108 * g} ${-12 * g}) rotate(45 613 476)`;
+  $('a').setAttribute('transform', a); $('ka').setAttribute('transform', a); $('b').setAttribute('transform', b); $('c').setAttribute('transform', b);
+  const step = p < .16 ? 0 : p < .42 ? 1 : 2; [...$('cap').children].forEach((s, i) => s.classList.toggle('on', i === step));
+  if (still) return;
+  // the meeting point opens until its short side covers the screen
+  const f = part(p, .58, .82), box = document.querySelector('.tb-ta').getScreenCTM().a * .2923;
+  const full = 3.2 * Math.hypot(innerWidth, innerHeight) / (117.4 * box), s = f ? .9 * Math.pow(full / .9, f) : 0;
+  $('flood').setAttribute('transform', `translate(512 512) scale(${s}) rotate(45) translate(-512 -512)`);
+  const n = ease(part(p, .8, .9)); $('name').style.opacity = n; $('name').style.visibility = n ? 'visible' : 'hidden';
+  document.querySelector('.tb-bar').style.visibility = f > .3 ? 'hidden' : '';
+}
+const ask = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); draw();
+</script>
+</body>
+</html>

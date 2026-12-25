@@ -1793,7 +1793,7 @@ window.SamuraiAudio = function (ac) {
 
   // ───────── projects ─────────
   const P = [
-    { k: '誦', t: 'Taahad', c: 'Quran revision app · Flutter · Android and web', y: '2026', fr: 'phone', shots: ['img/proj-taahad-lens.jpg', 'img/proj-taahad-day.jpg'], d: 'My own product, for people who have memorized Quran and want to keep it. A memory lens colours the printed Mushaf page by how well you hold each verse, and a spaced-repetition model picks what to revise each day. No account, no ads.', u: 'https://ahmadrob.github.io/Taahad/site/?lang=en' },
+    { k: '誦', t: 'Taahad', c: 'Quran revision app · Flutter · Android and web', y: '2026', fr: 'phone', shots: ['img/proj-taahad-lens.jpg', 'img/proj-taahad-day.jpg'], d: 'My own product, for people who have memorized Quran and want to keep it. A memory lens colours the printed Mushaf page by how well you hold each verse, and a spaced-repetition model picks what to revise each day. No account, no ads.', u: 'taahad.html?lang=en' },
     { k: '心', t: 'Sentient UI', c: 'Research · Flutter · IEEE Xplore', y: '2025', fr: 'phone', shots: ['img/proj-sentient-a.jpg', 'img/proj-sentient-b.jpg'], d: 'A privacy-first framework that adapts the interface to emotion, behavior and context in real time. Graduation project, graded A+, now a published paper.', u: 'https://github.com/AhmadRob/sentient_ui' },
     { k: '師', t: 'Rasheed AI Academy', c: 'Production platform · React', y: '2025', fr: 'phone', shots: ['img/proj-academy-a.jpg', 'img/proj-academy-b.jpg'], d: 'Twelve AI-narrated lessons in several languages, updated without a developer.', u: 'https://rasheed-ai-academy.onrender.com/' },
     { k: '算', t: 'ICS 553 Notes', c: 'KFUPM graduate algorithms · Course notes, retired', y: '2026', fr: 'web', shots: ['img/notes-ics553.jpg'], d: 'My first notes for KFUPM’s graduate algorithms course: search and sort visualizers, P vs NP and nine reductions stepped through visually, plus a proof template. Now retired in favour of the full guide.', u: 'https://ahmadrob.github.io/ics553-algorithms/' },
@@ -1895,7 +1895,7 @@ window.SamuraiAudio = function (ac) {
     }
   };
   const P_AR = [
-    { t: 'تعاهَد', c: 'تطبيق لمراجعة القرآن · Flutter · أندرويد والويب', d: 'منتجي الخاص، لمن حفظ من القرآن ويريد أن يبقى معه. تلوّن عدسة الحفظ صفحة المصحف المطبوعة آيةً آية بحسب قوة حفظك، ويختار نموذج للمراجعة المتباعدة ما تراجعه كل يوم. بلا حساب ولا إعلانات.', u: 'https://ahmadrob.github.io/Taahad/site/?lang=ar' },
+    { t: 'تعاهَد', c: 'تطبيق لمراجعة القرآن · Flutter · أندرويد والويب', d: 'منتجي الخاص، لمن حفظ من القرآن ويريد أن يبقى معه. تلوّن عدسة الحفظ صفحة المصحف المطبوعة آيةً آية بحسب قوة حفظك، ويختار نموذج للمراجعة المتباعدة ما تراجعه كل يوم. بلا حساب ولا إعلانات.', u: 'taahad.html?lang=ar' },
     { t: 'Sentient UI', c: 'بحث · Flutter · IEEE Xplore', d: 'إطار يضع الخصوصية أولًا، ويكيّف الواجهة مع المشاعر والسلوك والسياق لحظة بلحظة. مشروع تخرّج بتقدير A+، أصبح ورقة منشورة.' },
     { t: 'أكاديمية رشيد للذكاء الاصطناعي', c: 'منصة فعلية · React', d: 'اثنا عشر درسًا بعدة لغات يرويها الذكاء الاصطناعي، تُحدَّث دون مطوّر.' },
     { t: 'ملاحظات ICS 553', c: 'خوارزميات الدراسات العليا في KFUPM · ملاحظات مقرّر متقاعدة', d: 'ملاحظاتي الأولى لمقرّر الخوارزميات للدراسات العليا في KFUPM: محاكاة مرئية لخوارزميات البحث والترتيب، وP مقابل NP، وتسعة اختزالات (Reductions) مشروحة خطوة بخطوة، مع قالب لكتابة البراهين. تقاعدت الآن لصالح الدليل الكامل.' },
@@ -1907,7 +1907,7 @@ window.SamuraiAudio = function (ac) {
   const track = $('track');
   { const pt = document.getElementById('pt'); if (pt) pt.textContent = String(P.length).padStart(2, '0'); }
   track.innerHTML = P.map((p, i) => `
-    <a class="card" href="${p.u}" target="_blank" rel="noopener noreferrer" data-i="${i}" data-cur="Open ↗" data-cur-ar="افتح ↖">
+    <a class="card" href="${p.u}" ${/^http/.test(p.u) ? 'target="_blank" rel="noopener noreferrer" data-cur="Open ↗" data-cur-ar="افتح ↖"' : 'data-cur="Read" data-cur-ar="اقرأ"'} data-i="${i}">
       <div class="cover"><canvas></canvas></div>
       <div class="info">
         <span class="num">${String(i + 1).padStart(2, '0')}</span><h3>${p.t}</h3><span class="yr mono">${p.y}</span>
