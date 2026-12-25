@@ -1101,11 +1101,11 @@ html[lang="ar"] .scn .sct { font-family: var(--f-ar-d); font-stretch: normal; le
 .cinema .kamae::before { background: #c8102e; }
 .cinema.fan-open .kamae { color: #9e0b1e; }
 .cinema.fan-open .kamae::before { background: #f2e6e2; }
-/* ── Teachings: one dark card holds the whole .guide family ── */
+/* ── Teachings: one dark card holds the whole .guide dojo ── */
 .gf { position: relative; overflow: hidden; background: var(--night); color: var(--on-night); padding: clamp(24px, 3.4vw, 56px); }
 :root.cinema .gf { background: #160104; }
 .gf-h { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 38ch); gap: 12px clamp(18px, 2.4vw, 40px); align-items: center; }
-.gf-k { font-family: var(--f-jp); font-weight: 900; font-size: clamp(3rem, 5.4vw, 5.4rem); line-height: 1; color: #e0203e; }
+.gf-k { white-space: nowrap; font-family: var(--f-jp); font-weight: 900; font-size: clamp(3rem, 5.4vw, 5.4rem); line-height: 1; color: #e0203e; }
 .gf h3 { margin: 0; font-weight: 800; font-stretch: 125%; font-size: clamp(1.5rem, 2.9vw, 2.9rem); line-height: 1; letter-spacing: -.03em; }
 html[lang="ar"] .gf h3 { font-family: var(--f-ar-d); font-stretch: normal; letter-spacing: 0; line-height: 1.4; }
 .gf-h p { margin: 0; color: #b9b9be; font-size: .95rem; }
@@ -1120,7 +1120,7 @@ html[lang="ar"] .gf h3 { font-family: var(--f-ar-d); font-stretch: normal; lette
 html[lang="ar"] .gf-n em { font-family: var(--f-ar); }
 .gf-t { font-size: 1rem; }
 .gf-m { color: #a3a3a9; font-size: .88rem; }
-@media (max-width: 899px) { .gf-h { grid-template-columns: auto minmax(0, 1fr); } .gf-h p { grid-column: 1 / -1; } }
+@media (max-width: 899px) { .gf-h { grid-template-columns: auto minmax(0, 1fr); } .gf-k { font-size: clamp(2.1rem, 9vw, 3rem); } .gf-h p { grid-column: 1 / -1; } }
 @media (max-width: 640px) { .gf ul { grid-template-columns: minmax(0, 1fr); gap: 34px; } }
 @media (prefers-reduced-motion: reduce) { .gf img { transition: none; } .gf a:hover img { transform: none; } }
 @media (max-width: 380px) { .sec .shead h2 { font-size: 2rem; } }
@@ -2056,7 +2056,7 @@ window.SamuraiAudio = function (ac) {
 
   // ───────── reveal on view ─────────
 
-  // ───────── Teachings: one group, the .guide family ─────────
+  // ───────── Teachings: one group, the .guide dojo ─────────
   // To add a guide, add one entry here (newest first). The newest one is marked "Fresh ink".
   const NOTES = [
     { code: 'ICS 500', name: 'Research.guide', k: '験', url: 'https://ahmadrob.github.io/research-guide/', img: 'img/notes-research-guide.jpg', date: '2026-12-19',
@@ -2296,9 +2296,9 @@ window.SamuraiAudio = function (ac) {
     const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     notesList.innerHTML = `
       <div class="gf-h">
-        <span class="gf-k" aria-hidden="true">伝</span>
-        <h3>${ar ? 'عائلة <bdi dir="ltr">.guide</bdi>' : 'The .guide family'}</h3>
-        <p>${ar ? 'لكل مقرّر درسته دليل كامل: كل فكرة مشروحة ببساطة، وأدوات للتجربة، ونزالات محلولة، وكتاب للطباعة.' : 'One full guide for each course I took: every idea in plain words, tools to try, solved trials and a book to print.'}</p>
+        <span class="gf-k" aria-hidden="true">道場</span>
+        <h3>${ar ? 'دوجو <bdi dir="ltr">.guide</bdi>' : 'The .guide dojo'}</h3>
+        <p>${ar ? 'كل مقرّر خضته صار دليلًا كاملًا: كل فكرة بكلام بسيط، وأدوات للتدرّب، ونزالات محلولة، وكتاب تحمله معك.' : 'Each course I took became one full guide: every idea in plain words, tools to train with, solved trials and a book to carry.'}</p>
       </div>
       <ul>${NOTES.map(n => { const L = ar ? n.ar : n.en; return `
         <li><a href="${n.url}" target="_blank" rel="noopener" data-cur="${ar ? 'ادرس' : 'Study'}" data-cur-ar="ادرس">
