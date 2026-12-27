@@ -59,6 +59,7 @@ h1, h2, h3, p, ol, ul, dl, dd, figure, blockquote { margin: 0; } ol, ul { paddin
 /* header */
 .top { position: fixed; inset: 0 0 auto; z-index: 50; background: var(--paper); border-bottom: 1px solid var(--hair); transition: background .35s, color .35s, border-color .35s; }
 .top.over { background: transparent; color: #fff; border-color: transparent; }
+.top.over.moved { background: var(--stage); border-color: var(--stage-hair); } .top.over.moved .brand { opacity: 1; pointer-events: auto; }
 .top-in { display: flex; align-items: center; gap: 28px; height: 68px; }
 .top .wrap { max-width: none; }
 .brand { text-decoration: none; font-weight: 750; font-stretch: 116%; white-space: nowrap; transition: opacity .3s; }
@@ -125,6 +126,7 @@ html[lang="ar"] h3 { font-family: var(--ard); font-stretch: normal; letter-spaci
 .proj .meta { font-size: .92rem; opacity: .82; } .proj .ds { max-width: 34em; }
 .proj .go { font-weight: 650; } .proj .go span { border-bottom: 1px solid currentColor; padding-bottom: 2px; }
 .proj .im { margin-top: auto; padding: clamp(28px, 3.4vw, 50px) clamp(20px, 3vw, 46px) 0; display: flex; gap: clamp(12px, 1.6vw, 24px); justify-content: center; }
+.phone .im img { outline: 1px solid rgba(255,255,255,.16); outline-offset: -1px; }
 .proj .im img { transition: transform .9s var(--ease); box-shadow: 0 20px 50px -20px rgba(0,0,0,.45); }
 .proj:hover .im img { transform: translateY(-10px); } .proj:hover .im img + img { transform: translateY(-20px); }
 .phone .im { height: clamp(280px, 27vw, 410px); align-items: start; } .phone .im img { width: min(46%, 250px); height: auto; border-radius: 22px 22px 0 0; } .phone .im img + img { margin-top: 40px; }
@@ -145,6 +147,7 @@ html[lang="ar"] .thesis { letter-spacing: 0; line-height: 1.75; font-size: clamp
 .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .why { min-height: 5.2em; border-top: 1px solid var(--hair); padding-top: 16px; }
 .view { display: grid; place-items: center; padding: clamp(24px, 3vw, 44px) 20px; background: var(--red); min-height: 500px; }
+.app.swap > * { animation: swap .45s var(--ease); } @keyframes swap { from { opacity: 0; transform: translateY(8px); } }
 .app { --a-b: #fff; --a-c: #14151a; --a-m: #63646c; --a-l: #e4e4e8; --z: 1; width: min(100%, 330px); min-height: 430px; background: var(--a-b); color: var(--a-c); border-radius: 28px; padding: 24px 22px; display: flex; flex-direction: column; gap: 14px; font-size: calc(15px * var(--z)); line-height: 1.45; transition: background .5s, color .5s, font-size .5s var(--ease); box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
 .app.night { --a-b: #14161c; --a-c: #e9e4da; --a-m: #a09b91; --a-l: #2c2f38; } .app.walk { --z: 1.24; }
 .app h4 { margin: 0; font-size: 1.5em; line-height: 1.15; font-weight: 750; letter-spacing: -.02em; } html[lang="ar"] .app h4 { letter-spacing: 0; line-height: 1.45; }
@@ -166,6 +169,15 @@ html[lang="ar"] .thesis { letter-spacing: 0; line-height: 1.75; font-size: clamp
 .tl li:first-child { border-top-color: var(--ink); } .tl .y { color: var(--mid); } .tl b { font-weight: 700; font-size: 1.12rem; } .tl .d { color: var(--mid); } .tl .hot b { color: var(--red); }
 .skills { border-top: 1px solid var(--ink); } .skill { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid var(--hair); align-items: baseline; }
 .skill h3 { font-size: 1.12rem; letter-spacing: -.01em; } .skill p { font-size: clamp(1.05rem, 1.5vw, 1.35rem); line-height: 1.5; }
+
+/* education sits on the stage colour: a change of light in the middle of the page */
+#education { background: var(--stage); color: #fff; margin-top: clamp(84px, 13vh, 150px); padding-bottom: clamp(70px, 11vh, 120px); }
+#education .tl li { border-color: var(--stage-hair); } #education .tl li:first-child { border-top-color: #fff; } #education .y, #education .d { color: var(--stage-mid); } #education .hot b { color: var(--hot); }
+#education :focus-visible { outline-color: #fff; }
+/* headings rise into place once */
+.js .rise h2 { opacity: 0; transform: translateY(26px); } .js h2 { transition: opacity .8s ease-out, transform 1s var(--ease); }
+
+@media print { .js .rise h2 { opacity: 1; transform: none; } }
 
 /* guides, lectures */
 .guides { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 44px); }
@@ -193,15 +205,17 @@ html[lang="ar"] .thesis { letter-spacing: 0; line-height: 1.75; font-size: clamp
 
 @media (max-width: 1080px) { .nav { gap: 18px; } .nav a { font-size: .88rem; } .guides { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 860px) {
-  .menu { display: block; margin-inline-start: auto; } .top.over .brand { opacity: 0; } .top-in { gap: 8px; height: 60px; } .lang { order: 3; }
+  .menu { display: block; margin-inline-start: auto; }   .top.over:not(.moved) .brand { opacity: 0; } .top-in { gap: 8px; height: 60px; } .lang { order: 3; }
   html[dir="rtl"] .nav { margin: 0; }
   .nav { position: absolute; top: 60px; inset-inline: 0; flex-direction: column; gap: 0; padding: 6px var(--gut) 18px; background: var(--paper); color: var(--ink); border-bottom: 1px solid var(--hair); visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s; } .nav.open { visibility: visible; opacity: 1; }
   .nav a { font-size: 1.12rem; padding: 12px 0; border-bottom: 1px solid var(--hair); opacity: 1; } .nav a.on { box-shadow: none; color: var(--red); }
   .stage { min-height: 0; display: block; } .photo { position: relative; width: 100%; height: min(112vw, 62svh); } .photo img { object-position: 50% 4%; -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 99%); mask-image: linear-gradient(180deg, #000 62%, transparent 99%); }
   .stage-in { width: 100%; padding-top: 0; margin-top: -74px; } .name { font-size: min(14.2vw, 7rem); } html[lang="ar"] .name { font-size: min(13vw, 6.4rem); } .lede { min-height: 0; }
+  .opts { gap: 0 18px; } .opts button { font-size: min(1.06rem, 4.1vw); font-stretch: 105%; } html[lang="ar"] .opts button { font-size: min(1rem, 3.9vw); }
   .proof .wrap { grid-template-columns: 1fr 1fr; gap: 24px; }
   .wall { grid-template-columns: minmax(0, 1fr); } .proj, .big, .p-sentient { grid-column: auto; } .phone .im, .big .im, .p-sentient .im { height: 88vw; max-height: 480px; } .phone .im img, .big .im img, .p-sentient .im img { width: 45%; max-width: 260px; } .web .im { height: 54vw; }
   .demo, .paper, .job, .lin { grid-template-columns: minmax(0, 1fr); } .tl li { grid-template-columns: minmax(0, 1fr); padding: 16px 0; } .skill { grid-template-columns: minmax(0, 1fr); }
+  .pl a, .cg a { min-height: 44px; display: inline-flex; align-items: center; } .cg li { padding: 0; min-height: 44px; display: flex; align-items: center; } .cg a { border: 0; text-decoration: underline; text-decoration-color: var(--stage-hair); text-underline-offset: 6px; }
   .guides, .cg { grid-template-columns: minmax(0, 1fr); } .lect > button { grid-template-columns: 96px minmax(0, 1fr) 32px; gap: 0 14px; }
 }
 @media (max-width: 420px) { .row { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
@@ -349,7 +363,7 @@ const DATA = {"P": [{"t": "Taahad", "c": "Quran revision app · Flutter · Andro
     document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', S[b.dataset.k] === (b.dataset.v === '1')));
     const on = Object.keys(S).filter(k => S[k]); $('why').textContent = on.length ? on.map(k => tx('dm.' + k)).join(' ') : tx('dm.none');
   }
-  document.querySelector('.ctl').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { S[b.dataset.k] = b.dataset.v === '1'; demo(); } });
+  document.querySelector('.ctl').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { const v = b.dataset.v === '1'; if (S[b.dataset.k] === v) return; S[b.dataset.k] = v; demo(); app.classList.remove('swap'); void app.offsetWidth; app.classList.add('swap'); } });
 
   // ───────── language ─────────
   const langEls = [...document.querySelectorAll('[data-l]')]; langEls.forEach(el => { el.dataset.en = el.innerHTML; });
@@ -371,13 +385,21 @@ const DATA = {"P": [{"t": "Taahad", "c": "Quran revision app · Flutter · Andro
 
   // ───────── header ─────────
   const top = $('top'), menu = $('menu'), stage = document.querySelector('.stage');
-  const onScroll = () => top.classList.toggle('over', stage.getBoundingClientRect().bottom > 90 && !nav.classList.contains('open'));
+  const nm = document.querySelector('.stage h1'); const onScroll = () => { top.classList.toggle('moved', nm.getBoundingClientRect().top < 74); top.classList.toggle('over', stage.getBoundingClientRect().bottom > 90 && !nav.classList.contains('open')); };
   addEventListener('scroll', onScroll, { passive: true });
   const setMenu = o => { nav.classList.toggle('open', o); menu.setAttribute('aria-expanded', o); onScroll(); };
   menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
   nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); }); addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); }); onScroll();
   const spy = new IntersectionObserver(es => es.forEach(e => { const a = nav.querySelector(`[href="#${e.target.id}"]`); if (a) a.classList.toggle('on', e.isIntersecting); }), { rootMargin: '-45% 0px -54% 0px' });
   document.querySelectorAll('main > .sec, .foot').forEach(s => spy.observe(s));
+
+  // headings rise once; anything already on screen, or reached with motion off, is simply there
+  if (!reduce && 'IntersectionObserver' in window) {
+    const rise = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.remove('rise'); rise.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.sh').forEach(h => { if (h.getBoundingClientRect().top > innerHeight) { h.classList.add('rise'); rise.observe(h); } });
+    // the photo drifts a little slower than the page
+    const ph = document.querySelector('.photo'); if (matchMedia('(min-width: 861px)').matches) addEventListener('scroll', () => { if (scrollY < innerHeight * 1.2) ph.style.transform = `translate3d(0,${(scrollY * .14).toFixed(1)}px,0)`; }, { passive: true });
+  }
 
   $('copy').addEventListener('click', async () => { const t = $('copytag'); try { await navigator.clipboard.writeText('ahmed.abualrob@gmail.com'); t.textContent = tx('ct.copied'); setTimeout(() => { t.textContent = LANG === 'ar' ? DATA.AR['ct.copy'] : t.dataset.en; }, 1600); } catch (_) {} });
 

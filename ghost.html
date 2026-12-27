@@ -1124,6 +1124,31 @@ html[lang="ar"] .gf-n em { font-family: var(--f-ar); }
 @media (max-width: 640px) { .gf ul { grid-template-columns: minmax(0, 1fr); gap: 34px; } }
 @media (prefers-reduced-motion: reduce) { .gf img { transition: none; } .gf a:hover img { transform: none; } }
 @media (max-width: 380px) { .sec .shead h2 { font-size: 2rem; } }
+
+/* ── final polish ── */
+/* the sword rail gets its own lane, so no text, card or hero panel runs into it */
+@media (min-width: 900px) {
+  :root { --gut-r: max(92px, 5.8vw, env(safe-area-inset-right, 0px)); }
+  html[dir="rtl"] { --gut: max(92px, 5.8vw, env(safe-area-inset-left, 0px)); --gut-r: max(64px, 4.6vw, env(safe-area-inset-right, 0px)); }
+}
+@media (min-width: 900px) { html[dir="rtl"] .seal { inset-inline-end: var(--gut); } }
+/* small print stays readable over the portrait and on the scroll */
+.badge small, .meta { color: color-mix(in srgb, var(--mid) 45%, var(--ink)); }
+html:not([lang="ar"]) .badge small, html:not([lang="ar"]) .rc-lab, html:not([lang="ar"]) .rc-yr, html:not([lang="ar"]) .rc-t, html:not([lang="ar"]) .scl .st small, html:not([lang="ar"]) .copy .tag { font-size: .69rem; }
+@media (min-width: 900px) { #mail { white-space: nowrap; } .copy { flex-wrap: wrap; } }
+.lk-formal { color: inherit; text-decoration: none; letter-spacing: .12em; text-transform: uppercase; transition: color .3s; } .lk-formal:hover { color: var(--red); }
+html[lang="ar"] .lk-formal { letter-spacing: 0; }
+@media (max-width: 899px) {
+  .shead h2 { font-size: min(2.8rem, 10vw); }
+  html[lang="ar"] .shead h2 { font-size: min(2.8rem, 11.4vw); }
+  .sec { padding-top: clamp(92px, 13vh, 130px); }
+  .track { scroll-padding-inline: var(--gut); }
+  .ars { margin-inline: 0; } .ars::before, .ar::after { inset-inline: 0; } .ar { padding-inline: 0; }
+  /* a finger-sized target for every link */
+  .pl a, .links a, .links li > span, .bottom button, .bottom a { min-height: 44px; display: inline-flex; align-items: center; }
+  .links li > span { gap: .3em; } .duel-hint { text-align: start; } html[dir="rtl"] .seal { inset-inline-end: auto; }
+  .links { gap: 0; } .bottom { justify-items: start; gap: 2px; }
+}
 </style>
 
 </head>
@@ -1387,6 +1412,7 @@ html[lang="ar"] .gf-n em { font-family: var(--f-ar); }
     <div class="bottom mono">
       <span data-l="ft.c">© 2026 Ahmed Yasser Abu Alrob</span>
       <button type="button" id="duelHint" class="duel-hint" data-l="ft.duel">斬 — A duel is hidden here. Type “katana”, or press here</button>
+      <a class="lk-formal" id="toFormal" href="./" data-l="ft.formal">Formal edition ↗</a>
       <button type="button" id="totop" data-l="ft.top">Back to top ↑</button>
     </div>
   </footer>
@@ -1811,7 +1837,7 @@ window.SamuraiAudio = function (ac) {
     'ft.cv': 'السيرة الذاتية الأكاديمية ↓', 'ft.res': 'السيرة الذاتية المهنية ↓',
     'ft.email': 'البريد', 'ft.else': 'تجدني أيضًا على', 'ft.now': 'الآن', 'ft.place': 'الظهران',
     'ft.n1': 'أبحاث الدكتوراه في KFUPM', 'ft.n2': 'التحول الرقمي في BZ International', 'ft.n3': 'منفتح على التعاون البحثي',
-    'ft.c': '© 2026 أَحْمَد يَاسِر أَبُوالرُّب', 'ft.duel': '斬 — في هذه الصفحة مبارزة مخفية. اكتب «katana» أو اضغط هنا', 'ft.top': 'العودة إلى الأعلى ↑'
+    'ft.c': '© 2026 أَحْمَد يَاسِر أَبُوالرُّب', 'ft.duel': '斬 — في هذه الصفحة مبارزة مخفية. اكتب «katana» أو اضغط هنا', 'ft.formal': 'النسخة الرسمية ↖', 'ft.top': 'العودة إلى الأعلى ↑'
   };
   const UI = {
     en: {
@@ -2312,11 +2338,14 @@ window.SamuraiAudio = function (ac) {
   renderNotes();
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
-    e.target.classList.add('in'); io.unobserve(e.target);
+    io.unobserve(e.target);
+    if (e.target._h) { e.target._h.forEach(h => h.classList.add('in')); if (!e.target.matches('[data-r]')) return; }
+    e.target.classList.add('in');
     e.target.querySelectorAll('[data-count]').forEach(countUp);
     if (e.target.matches('[data-count]')) countUp(e.target);
   }), { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('[data-r]').forEach(el => io.observe(el));
+  // a fully clipped heading has no area to observe (it only fired on whole-pixel edges), so its parent is watched instead
+  document.querySelectorAll('[data-r]').forEach(el => { if (el.matches('.sec h2')) { const p = el.parentElement; (p._h = p._h || []).push(el); io.observe(p); } else io.observe(el); });
   document.querySelectorAll('.sec h2[data-r]').forEach(h => { h.addEventListener('transitionend', e => { if (e.propertyName === 'clip-path' && h.classList.contains('in')) h.classList.add('done'); }); setTimeout(() => h.classList.contains('in') && h.classList.add('done'), 0); });
   function countUp(el) {
     if (el.dataset.done) return; el.dataset.done = 1;
@@ -3166,6 +3195,7 @@ window.SamuraiAudio = function (ac) {
       setTimeout(() => {
         loader.classList.add('cut'); document.body.classList.remove('loading'); doc.classList.add('ready');
         setTimeout(() => { loader.hidden = true; layout(); }, 1200);
+        addEventListener('scroll', () => { if (scrollY > 200) $('ktip').classList.remove('on'); }, { passive: true });
         setTimeout(() => { if (scrollY > 200) return; $('ktip').classList.add('on'); setTimeout(() => $('ktip').classList.remove('on'), 5200); }, 2200);
       }, reduce ? 0 : 380);
       return;
@@ -3177,10 +3207,12 @@ window.SamuraiAudio = function (ac) {
 
 <script>
 // the way back: typing "ghost" here returns to the professional edition
-(() => { let t = ''; addEventListener('keydown', e => {
+(() => { let t = ''; const formal = () => { location.href = './' + (document.documentElement.lang === 'ar' ? '?lang=ar' : ''); };
+document.getElementById('toFormal').addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); formal(); });
+addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
   t = (t + e.key.toLowerCase()).slice(-5);
-  if (t === 'ghost') location.href = 'index.html' + (document.documentElement.lang === 'ar' ? '?lang=ar' : '');
+  if (t === 'ghost') formal();
 }); })();
 </script>
 </body>
