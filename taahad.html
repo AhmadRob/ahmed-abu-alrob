@@ -241,7 +241,7 @@ const $ = i => document.getElementById(i), root = document.documentElement, stil
 function lang(l, save) {
   root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
   document.title = l === 'ar' ? 'هوية تعاهَد · أَحْمَد أَبُوالرُّب' : 'Taahad brand identity · Ahmed Abu Alrob';
-  document.querySelectorAll('[data-home]').forEach(a => a.href = l === 'ar' ? './?lang=ar#work' : './?lang=en#work');
+  document.querySelectorAll('[data-home]').forEach(a => a.href = (/[?&]from=ghost/.test(location.search) ? 'ghost.html' : './') + (l === 'ar' ? '?lang=ar#work' : '?lang=en#work'));
   document.querySelector('[data-site]').href = 'https://ahmadrob.github.io/Taahad/site/?lang=' + l;
   document.querySelectorAll('[data-alt-ar]').forEach(i => { i.dataset.altEn = i.dataset.altEn || i.alt; i.alt = l === 'ar' ? i.dataset.altAr : i.dataset.altEn; });
   if (save) { try { localStorage.setItem('aya-lang', l); } catch (_) {} const u = new URL(location); u.searchParams.set('lang', l); history.replaceState(null, '', u); }
